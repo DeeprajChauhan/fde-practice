@@ -4073,6 +4073,180 @@
     "source": "Listed for Scale AI in a GitHub prep repo"
   },
   {
+    "id": "C53",
+    "title": "Sliding Window Rate Limiter",
+    "difficulty": "Medium",
+    "module": "LeetCode Python",
+    "description": [
+      "request_timestamps holds the times of incoming requests in whole seconds, in order. For each one, decide if it is allowed.",
+      "",
+      "A request is allowed if the number of accepted requests in the window [current - window_size + 1, current], including this one, is not more than max_requests. Blocked requests do not count later.",
+      "",
+      "Return a list of True and False."
+    ],
+    "starter": [
+      "def is_allowed(request_timestamps: list[int], window_size: int, max_requests: int) -> list[bool]:",
+      "    # Write your solution here",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "is_allowed([1, 2, 5, 6], 5, 2)",
+        "expected": [
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "call": "is_allowed([1, 1, 1, 1], 2, 3)",
+        "expected": [
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "call": "is_allowed([10, 11, 12, 20, 21], 10, 2)",
+        "expected": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "call": "is_allowed([1, 2, 3, 4], 2, 1)",
+        "expected": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "call": "is_allowed([], 5, 2)",
+        "expected": []
+      },
+      {
+        "call": "sum(is_allowed(list(range(100000)), 50000, 50000))",
+        "expected": 100000
+      }
+    ],
+    "notes": [
+      "Keep the accepted times in a deque and drop the old ones from the front. O(n), because each time goes in and out once.",
+      "The edge is the usual bug: with a window of 5, a request at 1 no longer counts at 6.",
+      "Question B14 builds this as a class with a limit per customer."
+    ],
+    "solution": [
+      "from collections import deque",
+      "",
+      "",
+      "def is_allowed(request_timestamps: list[int], window_size: int, max_requests: int) -> list[bool]:",
+      "    accepted, out = deque(), []",
+      "    for now in request_timestamps:",
+      "        while accepted and accepted[0] <= now - window_size:",
+      "            accepted.popleft()",
+      "        ok = len(accepted) < max_requests",
+      "        if ok:",
+      "            accepted.append(now)",
+      "        out.append(ok)",
+      "    return out"
+    ],
+    "source": "Your own list of new questions"
+  },
+  {
+    "id": "C54",
+    "title": "Service Deployment Order",
+    "difficulty": "Hard",
+    "module": "LeetCode Python",
+    "description": [
+      "Before you deploy services for a customer, find an order that works.",
+      "",
+      "Each dependency (svc_a, svc_b) means svc_b depends on svc_a, so svc_a must be deployed first. If several services could be next, take the first one in alphabetical order. If the dependencies go round in a circle, return an empty list."
+    ],
+    "starter": [
+      "def get_deployment_order(services: list[str], dependencies: list[tuple[str, str]]) -> list[str]:",
+      "    # Write your solution here",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "get_deployment_order([\"api\", \"db\", \"cache\"], [(\"db\", \"api\"), (\"cache\", \"api\")])",
+        "expected": [
+          "cache",
+          "db",
+          "api"
+        ]
+      },
+      {
+        "call": "get_deployment_order([\"svc_a\", \"svc_b\"], [(\"svc_a\", \"svc_b\"), (\"svc_b\", \"svc_a\")])",
+        "expected": []
+      },
+      {
+        "call": "get_deployment_order([\"auth\", \"gateway\", \"billing\", \"db\"], [(\"db\", \"auth\"), (\"db\", \"billing\"), (\"auth\", \"gateway\"), (\"billing\", \"gateway\")])",
+        "expected": [
+          "db",
+          "auth",
+          "billing",
+          "gateway"
+        ]
+      },
+      {
+        "call": "get_deployment_order([\"c\", \"b\", \"a\"], [])",
+        "expected": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "call": "get_deployment_order([\"a\", \"b\", \"z\"], [(\"z\", \"a\")])",
+        "expected": [
+          "b",
+          "z",
+          "a"
+        ]
+      },
+      {
+        "call": "get_deployment_order([\"ok\", \"x\", \"y\"], [(\"x\", \"y\"), (\"y\", \"x\")])",
+        "expected": []
+      }
+    ],
+    "notes": [
+      "Topological sort (Kahn's algorithm) with a heap, so the first name in the alphabet comes out next. O((V + E) log V).",
+      "If some services never become ready, there is a circle. The last test has one service outside the circle: the answer is still an empty list.",
+      "Follow-up: which services can you deploy at the same time? Take all ready ones as one group. Question B10 adds workers and priorities."
+    ],
+    "solution": [
+      "import heapq",
+      "from collections import defaultdict",
+      "",
+      "",
+      "def get_deployment_order(services: list[str], dependencies: list[tuple[str, str]]) -> list[str]:",
+      "    waiting = {s: 0 for s in services}",
+      "    unlocks = defaultdict(list)",
+      "    for first, then in dependencies:",
+      "        unlocks[first].append(then)",
+      "        waiting[then] += 1",
+      "    ready = [s for s in services if waiting[s] == 0]",
+      "    heapq.heapify(ready)",
+      "    order = []",
+      "    while ready:",
+      "        service = heapq.heappop(ready)",
+      "        order.append(service)",
+      "        for other in unlocks[service]:",
+      "            waiting[other] -= 1",
+      "            if waiting[other] == 0:",
+      "                heapq.heappush(ready, other)",
+      "    return order if len(order) == len(services) else []"
+    ],
+    "source": "Your own list of new questions"
+  },
+  {
     "id": "B1",
     "title": "In-Memory Database, 4 Levels",
     "difficulty": "Hard",
@@ -8525,6 +8699,328 @@
       "        return [(c, round(good / n, 2), n) for c, (good, n) in sorted(counts.items())]"
     ],
     "source": "Delivery rates with follow-ups about speed are reported by an OpenAI FDE candidate"
+  },
+  {
+    "id": "D15",
+    "title": "Server Log Error Aggregator",
+    "difficulty": "Easy",
+    "module": "Data Cleanup and APIs",
+    "description": [
+      "You get a list of raw server log lines, each like this: \"<TIMESTAMP> | <SERVICE_NAME> | <STATUS_CODE>\".",
+      "",
+      "Return a dictionary from each service name to its number of 5xx errors (status codes from 500 to 599, both included). Services with no 5xx errors must not appear in the result."
+    ],
+    "starter": [
+      "def aggregate_errors(logs: list[str]) -> dict[str, int]:",
+      "    # Write your solution here",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "aggregate_errors([\"2026-03-31T10:00:00 | auth-service | 200\", \"2026-03-31T10:00:01 | payment-service | 502\", \"2026-03-31T10:00:02 | auth-service | 500\"])",
+        "expected": {
+          "payment-service": 1,
+          "auth-service": 1
+        }
+      },
+      {
+        "call": "aggregate_errors([\"2026-03-31T10:00:00 | ingest | 200\", \"2026-03-31T10:00:01 | ingest | 404\", \"2026-03-31T10:00:02 | ingest | 403\"])",
+        "expected": {}
+      },
+      {
+        "call": "aggregate_errors([\"2026-03-31T10:00:00 | db-proxy | 503\", \"2026-03-31T10:00:01 | db-proxy | 504\", \"2026-03-31T10:00:02 | db-proxy | 500\"])",
+        "expected": {
+          "db-proxy": 3
+        }
+      },
+      {
+        "call": "aggregate_errors([\"2026-03-31T10:00:00 | a | 499\", \"2026-03-31T10:00:01 | a | 599\", \"2026-03-31T10:00:02 | a | 600\"])",
+        "expected": {
+          "a": 1
+        }
+      },
+      {
+        "call": "aggregate_errors([])",
+        "expected": {}
+      }
+    ],
+    "notes": [
+      "One pass, O(n). A Counter only holds services you add, so services with no errors stay out.",
+      "Ask what to do with broken lines. Here every line is assumed to be good. In real life, skip them and report how many you skipped (question D3)."
+    ],
+    "solution": [
+      "from collections import Counter",
+      "",
+      "",
+      "def aggregate_errors(logs: list[str]) -> dict[str, int]:",
+      "    errors = Counter()",
+      "    for line in logs:",
+      "        _, service, status = line.split(\" | \")",
+      "        if 500 <= int(status) <= 599:",
+      "            errors[service] += 1",
+      "    return dict(errors)"
+    ],
+    "source": "Your own list of new questions"
+  },
+  {
+    "id": "D16",
+    "title": "Nested Configuration Flattener",
+    "difficulty": "Medium",
+    "module": "Data Cleanup and APIs",
+    "description": [
+      "FDEs often load nested JSON into the tables of a data warehouse. Turn a nested dictionary into one with a single level. Join the keys with a dot, or with another separator if one is given.",
+      "",
+      "Values that are not dictionaries (lists, simple values and None) stay as they are."
+    ],
+    "starter": [
+      "def flatten_dict(d: dict, separator: str = \".\") -> dict:",
+      "    # Write your solution here",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "flatten_dict({\"user\": {\"id\": 42, \"profile\": {\"name\": \"Alex\"}}, \"active\": True}, \".\")",
+        "expected": {
+          "user.id": 42,
+          "user.profile.name": "Alex",
+          "active": true
+        }
+      },
+      {
+        "call": "flatten_dict({\"db\": {\"host\": \"localhost\", \"port\": 5432}}, \"__\")",
+        "expected": {
+          "db__host": "localhost",
+          "db__port": 5432
+        }
+      },
+      {
+        "call": "flatten_dict({\"a\": 1, \"b\": [1, 2, 3]}, \".\")",
+        "expected": {
+          "a": 1,
+          "b": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "call": "flatten_dict({\"a\": {\"b\": {\"c\": None}}, \"list\": [{\"x\": 1}]})",
+        "expected": {
+          "a.b.c": null,
+          "list": [
+            {
+              "x": 1
+            }
+          ]
+        }
+      },
+      {
+        "call": "flatten_dict({})",
+        "expected": {}
+      }
+    ],
+    "notes": [
+      "Recursion: pass the key so far down to the next level. O(number of keys).",
+      "Ask about two cases the text leaves open. An empty dictionary disappears here, so ask if it should be kept. And {\"a.b\": 1, \"a\": {\"b\": 2}} gives the same key twice: the last one wins without a warning.",
+      "For very deep data, use a stack in place of recursion."
+    ],
+    "solution": [
+      "def flatten_dict(d: dict, separator: str = \".\") -> dict:",
+      "    out = {}",
+      "",
+      "    def walk(part, prefix):",
+      "        for key, value in part.items():",
+      "            name = f\"{prefix}{key}\"",
+      "            if isinstance(value, dict):",
+      "                walk(value, name + separator)",
+      "            else:",
+      "                out[name] = value",
+      "",
+      "    walk(d, \"\")",
+      "    return out"
+    ],
+    "source": "Your own list of new questions"
+  },
+  {
+    "id": "D17",
+    "title": "Record Reconciliation Diff Engine",
+    "difficulty": "Medium",
+    "module": "Data Cleanup and APIs",
+    "description": [
+      "You check if a client's CRM and an internal database hold the same data. Each system gives a list of records. A record is a dictionary with an \"id\" and other fields.",
+      "",
+      "Return a dictionary with three sorted lists of ids:",
+      "- \"missing_in_target\": ids in source but not in target",
+      "- \"missing_in_source\": ids in target but not in source",
+      "- \"mismatched\": ids in both, where at least one field that both records have is different"
+    ],
+    "starter": [
+      "def reconcile_records(source: list[dict], target: list[dict]) -> dict:",
+      "    # Write your solution here",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "reconcile_records([{\"id\": 1, \"status\": \"active\"}, {\"id\": 2, \"status\": \"pending\"}], [{\"id\": 1, \"status\": \"active\"}, {\"id\": 3, \"status\": \"closed\"}])",
+        "expected": {
+          "missing_in_target": [
+            2
+          ],
+          "missing_in_source": [
+            3
+          ],
+          "mismatched": []
+        }
+      },
+      {
+        "call": "reconcile_records([{\"id\": 10, \"val\": \"A\"}, {\"id\": 20, \"val\": \"B\"}], [{\"id\": 10, \"val\": \"A_MODIFIED\"}, {\"id\": 20, \"val\": \"B\"}])",
+        "expected": {
+          "missing_in_target": [],
+          "missing_in_source": [],
+          "mismatched": [
+            10
+          ]
+        }
+      },
+      {
+        "call": "reconcile_records([{\"id\": 1, \"k\": \"v\"}], [{\"id\": 1, \"k\": \"v\"}])",
+        "expected": {
+          "missing_in_target": [],
+          "missing_in_source": [],
+          "mismatched": []
+        }
+      },
+      {
+        "call": "reconcile_records([{\"id\": 1, \"a\": 1, \"old\": 5}], [{\"id\": 1, \"a\": 1, \"new\": 6}])",
+        "expected": {
+          "missing_in_target": [],
+          "missing_in_source": [],
+          "mismatched": []
+        }
+      },
+      {
+        "call": "reconcile_records([{\"id\": 9}, {\"id\": 2}, {\"id\": 5, \"x\": None}], [{\"id\": 5, \"x\": 0}])",
+        "expected": {
+          "missing_in_target": [
+            2,
+            9
+          ],
+          "missing_in_source": [],
+          "mismatched": [
+            5
+          ]
+        }
+      }
+    ],
+    "notes": [
+      "Put each list in a dict by id, then compare the sets of ids. O(n) plus the sort. Comparing every pair is O(n^2).",
+      "Only fields in both records count, so a new column is not a mismatch.",
+      "Ask about the same id twice in one list. Here the last one wins, which could hide a real problem. Question D5 does this with CSV files and shows what changed."
+    ],
+    "solution": [
+      "def reconcile_records(source: list[dict], target: list[dict]) -> dict:",
+      "    a = {r[\"id\"]: r for r in source}",
+      "    b = {r[\"id\"]: r for r in target}",
+      "    return {",
+      "        \"missing_in_target\": sorted(a.keys() - b.keys()),",
+      "        \"missing_in_source\": sorted(b.keys() - a.keys()),",
+      "        \"mismatched\": sorted(",
+      "            id for id in a.keys() & b.keys()",
+      "            if any(a[id][field] != b[id][field] for field in a[id].keys() & b[id].keys())),",
+      "    }"
+    ],
+    "source": "Your own list of new questions"
+  },
+  {
+    "id": "D18",
+    "title": "Telemetry Time Series Forward Fill",
+    "difficulty": "Medium",
+    "module": "Data Cleanup and APIs",
+    "description": [
+      "Sensor data often has gaps because the connection was lost. readings is a sorted list of {\"timestamp\": int, \"value\": float}.",
+      "",
+      "Return a regular series that starts at the first timestamp, has one entry every interval_seconds, and does not go past the last timestamp. If there is no reading at a time, use the value of the most recent reading before it.",
+      "",
+      "There is always at least one reading."
+    ],
+    "starter": [
+      "def forward_fill_telemetry(readings: list[dict], interval_seconds: int) -> list[dict]:",
+      "    # Write your solution here",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "forward_fill_telemetry([{\"timestamp\": 0, \"value\": 10.0}, {\"timestamp\": 30, \"value\": 25.0}], 10)",
+        "expected": [
+          {
+            "timestamp": 0,
+            "value": 10.0
+          },
+          {
+            "timestamp": 10,
+            "value": 10.0
+          },
+          {
+            "timestamp": 20,
+            "value": 10.0
+          },
+          {
+            "timestamp": 30,
+            "value": 25.0
+          }
+        ]
+      },
+      {
+        "call": "forward_fill_telemetry([{\"timestamp\": 100, \"value\": 5.5}], 10)",
+        "expected": [
+          {
+            "timestamp": 100,
+            "value": 5.5
+          }
+        ]
+      },
+      {
+        "call": "forward_fill_telemetry([{\"timestamp\": 0, \"value\": 1.0}, {\"timestamp\": 13, \"value\": 2.0}, {\"timestamp\": 17, \"value\": 3.0}, {\"timestamp\": 30, \"value\": 4.0}], 10)",
+        "expected": [
+          {
+            "timestamp": 0,
+            "value": 1.0
+          },
+          {
+            "timestamp": 10,
+            "value": 1.0
+          },
+          {
+            "timestamp": 20,
+            "value": 3.0
+          },
+          {
+            "timestamp": 30,
+            "value": 4.0
+          }
+        ]
+      },
+      {
+        "call": "len(forward_fill_telemetry([{\"timestamp\": i, \"value\": 1.0} for i in range(50000)], 1))",
+        "expected": 50000
+      }
+    ],
+    "notes": [
+      "Two pointers: move through the readings while you step through time. O(readings + entries). Searching the list again for each step is too slow on the last test.",
+      "Readings can fall between two steps, as in the third test. A solution that only looks for exact timestamps gets that wrong.",
+      "Ask how long a value may be repeated. After an hour without data, \"no data\" is more honest than an old number."
+    ],
+    "solution": [
+      "def forward_fill_telemetry(readings: list[dict], interval_seconds: int) -> list[dict]:",
+      "    out, i = [], 0",
+      "    for now in range(readings[0][\"timestamp\"], readings[-1][\"timestamp\"] + 1, interval_seconds):",
+      "        while i + 1 < len(readings) and readings[i + 1][\"timestamp\"] <= now:",
+      "            i += 1",
+      "        out.append({\"timestamp\": now, \"value\": readings[i][\"value\"]})",
+      "    return out"
+    ],
+    "source": "Your own list of new questions"
   },
   {
     "id": "F1",
