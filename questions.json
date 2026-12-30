@@ -3,7 +3,7 @@
     "id": "C1",
     "title": "Two Sum",
     "difficulty": "Easy",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Given a list of integers nums and an integer target, return the indices of the two numbers that add up to target.",
       "",
@@ -37,7 +37,7 @@
     "id": "C2",
     "title": "Minimum Cars / Meeting Rooms",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "You get a list of rental requests as (start, end) pairs. Return the smallest number of cars needed to serve all of them.",
       "",
@@ -75,7 +75,7 @@
     "id": "C3",
     "title": "Decode String",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Decode a string where k[text] means text repeated k times. Brackets can be nested, and k can have more than one digit. The input is always valid."
     ],
@@ -114,7 +114,7 @@
     "id": "C4",
     "title": "Weighted Job Scheduling",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Each job is (start, end, profit). Pick jobs that do not overlap so that total profit is as large as possible. Return that profit.",
       "",
@@ -151,7 +151,7 @@
     "id": "C5",
     "title": "Earliest Time Everyone Is Connected",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "There are n people, numbered 0 to n-1. Each log is (time, a, b): at that time, a and b became connected. Connections carry over: if a knows b and b knows c, all three are in one group.",
       "",
@@ -207,7 +207,7 @@
     "id": "C6",
     "title": "First Removal That Disconnects the Graph",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "A graph has n nodes (0 to n-1) and a list of edges (a, b). removals is a list of different edge indices, removed one by one in that order.",
       "",
@@ -299,7 +299,7 @@
     "id": "C7",
     "title": "Merge Subsequences Into One Order",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Each list in seqs shows items in the order they must appear. Return one list with every item once that respects all the lists. Return [] if that is impossible because of a cycle.",
       "",
@@ -358,7 +358,7 @@
     "id": "C8",
     "title": "Subarrays With Exactly K Distinct Integers",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return how many contiguous subarrays of nums contain exactly k different integers. k is at least 1."
     ],
@@ -398,7 +398,7 @@
     "id": "C9",
     "title": "Combined People Schedule",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Each entry is (name, start, end). Return the time segments in order as (start, end, names), where names is the sorted list of people present.",
       "",
@@ -444,7 +444,7 @@
     "id": "C10",
     "title": "Top K Largest Files",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "files gives (path, size) pairs and may be a stream too big to hold in memory. Return the k largest as (path, size), biggest first. Sizes are all different."
     ],
@@ -480,7 +480,7 @@
     "id": "C11",
     "title": "LRU Cache",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Build a cache that holds at most capacity items (capacity is at least 1).",
       "",
@@ -561,7 +561,7 @@
     "id": "C12",
     "title": "Logger Rate Limiter",
     "difficulty": "Easy",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "should_print(ts, msg) returns True if msg was not printed in the last 10 seconds, else False. A message printed at time t may print again at t + 10.",
       "",
@@ -610,7 +610,7 @@
     "id": "C13",
     "title": "Time-Based Key-Value Store",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "set(key, value, ts) stores a value at a time. For each key, ts always goes up.",
       "",
@@ -670,7 +670,7 @@
     "id": "C14",
     "title": "Number of Islands",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "grid is a list of rows. \"1\" is land and \"0\" is water. An island is land joined up, down, left or right (not diagonally). Return the number of islands."
     ],
@@ -714,7 +714,7 @@
     "id": "C15",
     "title": "Trapping Rain Water",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "h is a list of bar heights, each bar 1 wide. Return how much rain water is trapped between the bars."
     ],
@@ -752,7 +752,7 @@
     "id": "C16",
     "title": "Sliding Window Maximum",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return the largest value in every window of size k as it moves across nums. k is between 1 and len(nums)."
     ],
@@ -790,7 +790,7 @@
     "id": "C17",
     "title": "Minimum Window Substring",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return the shortest part of s that contains every character of t, counting repeats. Return \"\" if there is none. The tests have only one shortest answer."
     ],
@@ -834,7 +834,7 @@
     "id": "C18",
     "title": "Find Words in a Letter Grid",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return the words that can be spelled in the grid by moving up, down, left or right. One word may not use the same cell twice. Return each word once, in any order."
     ],
@@ -894,7 +894,7 @@
     "id": "C19",
     "title": "Longest Consecutive Sequence",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return the length of the longest run of consecutive integers (like 4, 5, 6) found in nums. The numbers can be in any order. Aim for O(n)."
     ],
@@ -928,7 +928,7 @@
     "id": "C20",
     "title": "Subarray Sum Equals K",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return how many contiguous subarrays of nums add up to k. Numbers can be negative."
     ],
@@ -960,7 +960,7 @@
     "id": "C21",
     "title": "Network Delay Time (Dijkstra)",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "A network has n nodes, numbered 1 to n. times has (u, v, w): a signal takes w to go from u to v, one way. Weights are never negative.",
       "",
@@ -1003,7 +1003,7 @@
     "id": "C22a",
     "title": "Lowest Common Ancestor",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "p and q are two nodes in a binary tree. Return the lowest node that has both of them below it. A node counts as being below itself."
     ],
@@ -1057,7 +1057,7 @@
     "id": "C22b",
     "title": "Serialize a Binary Tree",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Write serialize(root), which turns a binary tree into a string, and deserialize(data), which turns the string back into the same tree. Node values are integers. The string format is up to you."
     ],
@@ -1150,7 +1150,7 @@
     "id": "C23",
     "title": "Median From a Data Stream",
     "difficulty": "Hard",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "add(x) adds a number. median() returns the median of all numbers so far. With an even count, that is the average of the two middle numbers.",
       "",
@@ -1197,7 +1197,7 @@
     "id": "C24a",
     "title": "Coin Change",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return the fewest coins that add up to amount, or -1 if it cannot be done. You can use each coin value as many times as you like."
     ],
@@ -1228,7 +1228,7 @@
     "id": "C24b",
     "title": "Edit Distance",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "Return the fewest single-character inserts, deletes or replaces needed to turn string a into string b."
     ],
@@ -1260,7 +1260,7 @@
     "id": "C25",
     "title": "Evaluate a Prefix Expression",
     "difficulty": "Medium",
-    "group": "Google-style coding",
+    "module": "LeetCode Python",
     "description": [
       "In a prefix expression the operator comes first: \"+ 2 3\" means 2 + 3. Tokens are integers and + - * /, split by spaces. Division drops the decimal part (rounds toward zero). The input is valid and never divides by zero."
     ],
@@ -1299,10 +1299,147 @@
     ]
   },
   {
+    "id": "W1",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "module": "LeetCode Python",
+    "description": [
+      "s contains only ( ) { } [ ]. Return True if every bracket is closed by the same type and in the right order. An empty string is valid."
+    ],
+    "starter": [
+      "def is_valid(s):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "is_valid(\"()[]{}\")", "expected": true},
+      {"call": "is_valid(\"(]\")", "expected": false},
+      {"call": "is_valid(\"([{}])\")", "expected": true},
+      {"call": "is_valid(\"([)]\")", "expected": false},
+      {"call": "is_valid(\"((\")", "expected": false},
+      {"call": "is_valid(\"]\")", "expected": false}
+    ],
+    "notes": [
+      "Push opening brackets on a stack. Each closing one must match the top. The stack must end empty. O(n) time and space."
+    ],
+    "solution": [
+      "def is_valid(s):",
+      "    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
+      "    stack = []",
+      "    for ch in s:",
+      "        if ch not in pairs:",
+      "            stack.append(ch)",
+      "        elif not stack or stack.pop() != pairs[ch]:",
+      "            return False",
+      "    return not stack"
+    ]
+  },
+  {
+    "id": "W2",
+    "title": "Longest Substring Without Repeats",
+    "difficulty": "Medium",
+    "module": "LeetCode Python",
+    "description": [
+      "Return the length of the longest part of s that has no repeated character."
+    ],
+    "starter": [
+      "def longest_unique(s):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "longest_unique(\"abcabcbb\")", "expected": 3},
+      {"call": "longest_unique(\"bbbbb\")", "expected": 1},
+      {"call": "longest_unique(\"\")", "expected": 0},
+      {"call": "longest_unique(\"abba\")", "expected": 2},
+      {"call": "longest_unique(\"pwwkew\")", "expected": 3}
+    ],
+    "notes": [
+      "Sliding window. Remember where each character was last seen and move the left edge past it, never backwards. O(n)."
+    ],
+    "solution": [
+      "def longest_unique(s):",
+      "    last, left, best = {}, 0, 0",
+      "    for right, ch in enumerate(s):",
+      "        if last.get(ch, -1) >= left:",
+      "            left = last[ch] + 1",
+      "        last[ch] = right",
+      "        best = max(best, right - left + 1)",
+      "    return best"
+    ]
+  },
+  {
+    "id": "W3",
+    "title": "Level Order Traversal",
+    "difficulty": "Medium",
+    "module": "LeetCode Python",
+    "description": [
+      "Return the values of a binary tree level by level, top to bottom and left to right, as a list of lists. An empty tree gives []."
+    ],
+    "starter": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def level_order(root):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "level_order(Node(3, Node(9), Node(20, Node(15), Node(7))))", "expected": [[3], [9, 20], [15, 7]]},
+      {"call": "level_order(None)", "expected": []},
+      {"call": "level_order(Node(1, None, Node(2, Node(3))))", "expected": [[1], [2], [3]]}
+    ],
+    "notes": [
+      "BFS, one level at a time. O(n)."
+    ],
+    "solution": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def level_order(root):",
+      "    level, out = [root] if root else [], []",
+      "    while level:",
+      "        out.append([node.val for node in level])",
+      "        level = [kid for node in level for kid in (node.left, node.right) if kid]",
+      "    return out"
+    ]
+  },
+  {
+    "id": "W4",
+    "title": "Maximum Sum Subarray",
+    "difficulty": "Medium",
+    "module": "LeetCode Python",
+    "description": [
+      "Return the largest sum of any contiguous subarray of nums. The subarray must have at least one number."
+    ],
+    "starter": [
+      "def max_subarray(nums):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4])", "expected": 6},
+      {"call": "max_subarray([-3, -1, -2])", "expected": -1},
+      {"call": "max_subarray([5])", "expected": 5},
+      {"call": "max_subarray([5, 4, -1, 7, 8])", "expected": 23}
+    ],
+    "notes": [
+      "Kadane's algorithm: at each number, either extend the last subarray or start a new one. O(n) time, O(1) space."
+    ],
+    "solution": [
+      "def max_subarray(nums):",
+      "    best = current = nums[0]",
+      "    for x in nums[1:]:",
+      "        current = max(x, current + x)",
+      "        best = max(best, current)",
+      "    return best"
+    ]
+  },
+  {
     "id": "P1",
     "title": "Rate Limiter With User and Global Limits",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "Build a token-bucket rate limiter. Each user has a bucket, and one global bucket is shared by all. A bucket starts full, holds at most its cap, and refills at rate tokens per second.",
       "",
@@ -1433,7 +1570,7 @@
     "id": "P2",
     "title": "Retry With Backoff and Jitter",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "Call fn() and return its result. If it raises TransientError, wait and try again, up to attempts calls in total. After the last failed call, let the error through. Do not retry any other error.",
       "",
@@ -1527,7 +1664,7 @@
     "id": "P3",
     "title": "Chunk Text With Overlap",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "Split text into chunks of size words. Each chunk starts with the last overlap words of the one before. Stop once a chunk reaches the end of the text. Join words with one space.",
       "",
@@ -1564,7 +1701,7 @@
     "id": "P4",
     "title": "Hybrid Search With Rank Fusion",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "Merge several ranked lists of document ids with Reciprocal Rank Fusion. For each list a document is in, it scores 1 / (k + rank), where the first rank is 1. Add up the scores.",
       "",
@@ -1596,7 +1733,7 @@
     "id": "P5",
     "title": "Permission-Aware Retrieval",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "docs is a list of dicts with \"id\", \"vec\" (a list of numbers) and \"acl\" (a list of groups). Return the top docs closest to query_vec by cosine similarity, best first.",
       "",
@@ -1689,7 +1826,7 @@
     "id": "P6",
     "title": "A Safe Agent Tool Loop",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "Write the loop that runs an agent. history starts as [(\"user\", task)].",
       "",
@@ -1916,7 +2053,7 @@
     "id": "P7",
     "title": "Retrieval Evaluation",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "dataset is a list of (question, relevant), where relevant is a set of document ids with at least one id. retrieve(question) returns a ranked list of ids. Look only at the first k.",
       "",
@@ -1970,7 +2107,7 @@
     "id": "P8",
     "title": "Parse Messy Records",
     "difficulty": "Practical",
-    "group": "FDE practical coding",
+    "module": "FDE Python",
     "description": [
       "Each line should be a JSON object with \"id\" and \"text\". Return (good, bad).",
       "",
@@ -2072,140 +2209,2126 @@
     ]
   },
   {
-    "id": "W1",
-    "title": "Valid Parentheses",
+    "id": "I1",
+    "title": "Terraform-Style Plan",
     "difficulty": "Easy",
-    "group": "Warm-ups",
+    "module": "IaC: Terraform, Docker, Git",
     "description": [
-      "s contains only ( ) { } [ ]. Return True if every bracket is closed by the same type and in the right order. An empty string is valid."
+      "state is what exists now and config is what you want. Both map a resource name to a dict of settings.",
+      "",
+      "Return {\"create\": [...], \"update\": [...], \"delete\": [...]} with sorted resource names:",
+      "- create: only in config",
+      "- delete: only in state",
+      "- update: in both, but the settings differ"
     ],
     "starter": [
-      "def is_valid(s):",
+      "def plan(state, config):",
       "    pass"
     ],
     "tests": [
-      {"call": "is_valid(\"()[]{}\")", "expected": true},
-      {"call": "is_valid(\"(]\")", "expected": false},
-      {"call": "is_valid(\"([{}])\")", "expected": true},
-      {"call": "is_valid(\"([)]\")", "expected": false},
-      {"call": "is_valid(\"((\")", "expected": false},
-      {"call": "is_valid(\"]\")", "expected": false}
+      {
+        "setup": [
+          "state = {\"vm\": {\"size\": \"s\"}, \"net\": {\"cidr\": \"10.0.0.0/16\"}, \"old\": {}}",
+          "config = {\"vm\": {\"size\": \"m\"}, \"net\": {\"cidr\": \"10.0.0.0/16\"}, \"db\": {}}"
+        ],
+        "call": "plan(state, config)",
+        "expected": {
+          "create": [
+            "db"
+          ],
+          "update": [
+            "vm"
+          ],
+          "delete": [
+            "old"
+          ]
+        }
+      },
+      {"call": "plan({}, {\"b\": {}, \"a\": {}})", "expected": {"create": ["a", "b"], "update": [], "delete": []}},
+      {"call": "plan({\"a\": {\"x\": 1}}, {\"a\": {\"x\": 1}})", "expected": {"create": [], "update": [], "delete": []}},
+      {"call": "plan({\"a\": {}}, {})", "expected": {"create": [], "update": [], "delete": ["a"]}}
     ],
     "notes": [
-      "Push opening brackets on a stack. Each closing one must match the top. The stack must end empty. O(n) time and space."
+      "O(n log n) for the sorting. Real Terraform also refreshes state first, and some changes force a delete and re-create.",
+      "Follow-up: how do you stop two people applying at once? State locking."
     ],
     "solution": [
-      "def is_valid(s):",
-      "    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
-      "    stack = []",
-      "    for ch in s:",
-      "        if ch not in pairs:",
-      "            stack.append(ch)",
-      "        elif not stack or stack.pop() != pairs[ch]:",
+      "def plan(state, config):",
+      "    return {",
+      "        \"create\": sorted(config.keys() - state.keys()),",
+      "        \"update\": sorted(n for n in config.keys() & state.keys() if config[n] != state[n]),",
+      "        \"delete\": sorted(state.keys() - config.keys()),",
+      "    }"
+    ]
+  },
+  {
+    "id": "I2",
+    "title": "Terraform Apply Order",
+    "difficulty": "Medium",
+    "module": "IaC: Terraform, Docker, Git",
+    "description": [
+      "deps maps each resource to the list of resources it depends on. Every resource appears as a key.",
+      "",
+      "Return a list of waves. Each wave is a sorted list of resources that can be created at the same time, because everything they depend on is in an earlier wave. Put each resource in the earliest wave it can go in.",
+      "",
+      "Raise ValueError if there is a cycle."
+    ],
+    "starter": [
+      "def apply_waves(deps):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "call": "apply_waves({\"vpc\": [], \"subnet\": [\"vpc\"], \"db\": [\"subnet\"], \"vm\": [\"subnet\"], \"bucket\": []})",
+        "expected": [
+          [
+            "bucket",
+            "vpc"
+          ],
+          [
+            "subnet"
+          ],
+          [
+            "db",
+            "vm"
+          ]
+        ]
+      },
+      {"call": "apply_waves({\"a\": [\"b\"], \"b\": [\"a\"]})", "raises": "ValueError"},
+      {"call": "apply_waves({})", "expected": []},
+      {"call": "apply_waves({\"a\": [], \"b\": [\"a\"], \"c\": [\"a\", \"b\"]})", "expected": [["a"], ["b"], ["c"]]}
+    ],
+    "notes": [
+      "Topological sort, one level at a time. This simple version is O(waves x (V + E)). Keep a count of open dependencies to make it O(V + E). Destroy runs in the reverse order."
+    ],
+    "solution": [
+      "def apply_waves(deps):",
+      "    left = {name: set(needs) for name, needs in deps.items()}",
+      "    waves = []",
+      "    while left:",
+      "        ready = sorted(name for name, needs in left.items() if not needs)",
+      "        if not ready:",
+      "            raise ValueError(\"dependency cycle\")",
+      "        waves.append(ready)",
+      "        for name in ready:",
+      "            del left[name]",
+      "        for needs in left.values():",
+      "            needs.difference_update(ready)",
+      "    return waves"
+    ]
+  },
+  {
+    "id": "I3",
+    "title": "Docker Layer Cache",
+    "difficulty": "Easy",
+    "module": "IaC: Terraform, Docker, Git",
+    "description": [
+      "A Docker build has steps. Each step is (instruction, content_hash). A step can reuse the cache only if it is the same as in the last build and every step before it also reused the cache.",
+      "",
+      "Return the list of instructions that must run again."
+    ],
+    "starter": [
+      "def steps_to_rerun(last_build, this_build):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "old = [(\"FROM python\", \"a\"), (\"COPY req.txt\", \"b\"), (\"RUN pip\", \"c\"), (\"COPY . .\", \"d\"), (\"RUN test\", \"e\")]",
+          "new = [(\"FROM python\", \"a\"), (\"COPY req.txt\", \"b\"), (\"RUN pip\", \"c\"), (\"COPY . .\", \"CHANGED\"), (\"RUN test\", \"e\")]"
+        ],
+        "call": "steps_to_rerun(old, new)",
+        "expected": [
+          "COPY . .",
+          "RUN test"
+        ]
+      },
+      {"call": "steps_to_rerun([], [(\"FROM x\", \"a\")])", "expected": ["FROM x"]},
+      {"call": "steps_to_rerun([(\"FROM x\", \"a\")], [(\"FROM x\", \"a\")])", "expected": []},
+      {"call": "steps_to_rerun([(\"A\", \"1\"), (\"B\", \"2\")], [(\"Z\", \"0\"), (\"A\", \"1\"), (\"B\", \"2\")])", "expected": ["Z", "A", "B"]},
+      {"call": "steps_to_rerun([(\"A\", \"1\")], [(\"A\", \"1\"), (\"B\", \"2\")])", "expected": ["B"]}
+    ],
+    "notes": [
+      "O(n). This is why a Dockerfile copies the requirements file and installs packages before it copies the rest of the code. LLM prompt caching follows the same prefix rule."
+    ],
+    "solution": [
+      "def steps_to_rerun(last_build, this_build):",
+      "    same = 0",
+      "    for old, new in zip(last_build, this_build):",
+      "        if old != new:",
+      "            break",
+      "        same += 1",
+      "    return [instruction for instruction, _ in this_build[same:]]"
+    ]
+  },
+  {
+    "id": "I4",
+    "title": "Git Merge Base",
+    "difficulty": "Medium",
+    "module": "IaC: Terraform, Docker, Git",
+    "description": [
+      "parents maps each commit to a list of its parent commits. A merge commit has two parents, and the first commit has none.",
+      "",
+      "Return the set of best common ancestors of commits a and b: commits reachable from both, leaving out any that is an ancestor of another common one. A commit counts as reachable from itself."
+    ],
+    "starter": [
+      "def merge_base(parents, a, b):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "# A - B - C - D",
+          "#      \\ E",
+          "parents = {\"A\": [], \"B\": [\"A\"], \"C\": [\"B\"], \"D\": [\"C\"], \"E\": [\"B\"]}"
+        ],
+        "call": "merge_base(parents, \"D\", \"E\")",
+        "expected": [
+          "B"
+        ]
+      },
+      {"call": "merge_base({\"A\": [], \"B\": [\"A\"]}, \"A\", \"B\")", "expected": ["A"]},
+      {"call": "merge_base({\"A\": [], \"X\": []}, \"A\", \"X\")", "expected": []},
+      {
+        "setup": [
+          "parents = {\"A\": [], \"B\": [\"A\"], \"E\": [\"A\"], \"M\": [\"B\", \"E\"], \"F\": [\"E\"]}"
+        ],
+        "call": "merge_base(parents, \"M\", \"F\")",
+        "expected": [
+          "E"
+        ]
+      },
+      {
+        "setup": [
+          "parents = {\"A\": [], \"B\": [\"A\"], \"C\": [\"A\"], \"M\": [\"B\", \"C\"], \"N\": [\"C\", \"B\"]}"
+        ],
+        "call": "merge_base(parents, \"M\", \"N\")",
+        "expected": [
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "notes": [
+      "Find all ancestors of each commit, take what they share, then drop any that is an ancestor of another. The last test is a criss-cross merge, which has two best answers."
+    ],
+    "solution": [
+      "def merge_base(parents, a, b):",
+      "    def reachable(commit):",
+      "        seen, stack = set(), [commit]",
+      "        while stack:",
+      "            c = stack.pop()",
+      "            if c not in seen:",
+      "                seen.add(c)",
+      "                stack.extend(parents[c])",
+      "        return seen",
+      "    common = reachable(a) & reachable(b)",
+      "    older = set()",
+      "    for c in common:",
+      "        older |= reachable(c) - {c}",
+      "    return common - older"
+    ]
+  },
+  {
+    "id": "M1",
+    "title": "One Reader for Three Model APIs",
+    "difficulty": "Medium",
+    "module": "Models: Frontier and Open",
+    "description": [
+      "Your customer uses GPT, Claude and Gemini. Turn each raw response into {\"text\": str, \"input\": int, \"output\": int}.",
+      "",
+      "The three shapes (Chat Completions, Messages, generateContent) are in the examples below and in the third test. Tell them apart by their top-level key: \"choices\", \"content\" or \"candidates\".",
+      "",
+      "Claude and Gemini return a list of parts. Join the text of all text parts and skip other parts, such as tool calls. Raise ValueError for an unknown shape."
+    ],
+    "starter": [
+      "def read_response(raw):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "gpt = {\"choices\": [{\"message\": {\"role\": \"assistant\", \"content\": \"Hello\"}}],",
+          "       \"usage\": {\"prompt_tokens\": 10, \"completion_tokens\": 2}}"
+        ],
+        "call": "read_response(gpt)",
+        "expected": {
+          "text": "Hello",
+          "input": 10,
+          "output": 2
+        }
+      },
+      {
+        "setup": [
+          "claude = {\"content\": [{\"type\": \"text\", \"text\": \"Hello \"}, {\"type\": \"tool_use\", \"id\": \"t1\", \"name\": \"x\", \"input\": {}},",
+          "                      {\"type\": \"text\", \"text\": \"there\"}],",
+          "          \"usage\": {\"input_tokens\": 10, \"output_tokens\": 5}}"
+        ],
+        "call": "read_response(claude)",
+        "expected": {
+          "text": "Hello there",
+          "input": 10,
+          "output": 5
+        }
+      },
+      {
+        "setup": [
+          "gemini = {\"candidates\": [{\"content\": {\"role\": \"model\", \"parts\": [{\"text\": \"Hi \"}, {\"functionCall\": {\"name\": \"x\"}}, {\"text\": \"all\"}]}}],",
+          "          \"usageMetadata\": {\"promptTokenCount\": 7, \"candidatesTokenCount\": 3}}"
+        ],
+        "call": "read_response(gemini)",
+        "expected": {
+          "text": "Hi all",
+          "input": 7,
+          "output": 3
+        }
+      },
+      {"call": "read_response({\"error\": \"bad\"})", "raises": "ValueError"}
+    ],
+    "notes": [
+      "This is what a gateway like LiteLLM does for you. Open models served by vLLM or Ollama can use the same shape as GPT, through their OpenAI-compatible endpoints.",
+      "Follow-up: Claude's input_tokens leaves out cached tokens, which are in separate usage fields."
+    ],
+    "solution": [
+      "def read_response(raw):",
+      "    if \"choices\" in raw:",
+      "        usage = raw[\"usage\"]",
+      "        return {\"text\": raw[\"choices\"][0][\"message\"][\"content\"] or \"\",",
+      "                \"input\": usage[\"prompt_tokens\"], \"output\": usage[\"completion_tokens\"]}",
+      "    if \"content\" in raw:",
+      "        usage = raw[\"usage\"]",
+      "        text = \"\".join(p[\"text\"] for p in raw[\"content\"] if p[\"type\"] == \"text\")",
+      "        return {\"text\": text, \"input\": usage[\"input_tokens\"], \"output\": usage[\"output_tokens\"]}",
+      "    if \"candidates\" in raw:",
+      "        usage = raw[\"usageMetadata\"]",
+      "        parts = raw[\"candidates\"][0][\"content\"][\"parts\"]",
+      "        return {\"text\": \"\".join(p.get(\"text\", \"\") for p in parts),",
+      "                \"input\": usage[\"promptTokenCount\"], \"output\": usage[\"candidatesTokenCount\"]}",
+      "    raise ValueError(\"unknown response shape\")"
+    ]
+  },
+  {
+    "id": "M2",
+    "title": "Pick the Cheapest Model That Passes",
+    "difficulty": "Easy",
+    "module": "Models: Frontier and Open",
+    "description": [
+      "models is a list of dicts with \"name\", \"open\" (True if the weights are open), \"score\" (from your own eval, 0 to 1), \"p95\" (seconds) and \"cost\" (per task).",
+      "",
+      "Return the name of the cheapest model with score >= min_score and p95 <= max_p95. If self_host is True, only open models count. If costs tie, pick the higher score. Return None if nothing fits."
+    ],
+    "starter": [
+      "def pick_model(models, min_score, max_p95, self_host=False):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "models = [",
+          "    {\"name\": \"big-hosted\", \"open\": False, \"score\": 0.95, \"p95\": 6.0, \"cost\": 0.030},",
+          "    {\"name\": \"small-hosted\", \"open\": False, \"score\": 0.86, \"p95\": 1.5, \"cost\": 0.002},",
+          "    {\"name\": \"big-open\", \"open\": True, \"score\": 0.90, \"p95\": 4.0, \"cost\": 0.012},",
+          "    {\"name\": \"small-open\", \"open\": True, \"score\": 0.80, \"p95\": 1.0, \"cost\": 0.002},",
+          "]"
+        ],
+        "call": "pick_model(models, 0.85, 5)",
+        "expected": "small-hosted"
+      },
+      {
+        "setup": [
+          "models = [",
+          "    {\"name\": \"big-hosted\", \"open\": False, \"score\": 0.95, \"p95\": 6.0, \"cost\": 0.030},",
+          "    {\"name\": \"small-hosted\", \"open\": False, \"score\": 0.86, \"p95\": 1.5, \"cost\": 0.002},",
+          "    {\"name\": \"big-open\", \"open\": True, \"score\": 0.90, \"p95\": 4.0, \"cost\": 0.012},",
+          "    {\"name\": \"small-open\", \"open\": True, \"score\": 0.80, \"p95\": 1.0, \"cost\": 0.002},",
+          "]"
+        ],
+        "call": "pick_model(models, 0.85, 5, self_host=True)",
+        "expected": "big-open"
+      },
+      {
+        "setup": [
+          "models = [",
+          "    {\"name\": \"big-hosted\", \"open\": False, \"score\": 0.95, \"p95\": 6.0, \"cost\": 0.030},",
+          "    {\"name\": \"small-hosted\", \"open\": False, \"score\": 0.86, \"p95\": 1.5, \"cost\": 0.002},",
+          "    {\"name\": \"big-open\", \"open\": True, \"score\": 0.90, \"p95\": 4.0, \"cost\": 0.012},",
+          "    {\"name\": \"small-open\", \"open\": True, \"score\": 0.80, \"p95\": 1.0, \"cost\": 0.002},",
+          "]"
+        ],
+        "call": "pick_model(models, 0.75, 5)",
+        "expected": "small-hosted"
+      },
+      {
+        "setup": [
+          "models = [",
+          "    {\"name\": \"big-hosted\", \"open\": False, \"score\": 0.95, \"p95\": 6.0, \"cost\": 0.030},",
+          "    {\"name\": \"small-hosted\", \"open\": False, \"score\": 0.86, \"p95\": 1.5, \"cost\": 0.002},",
+          "    {\"name\": \"big-open\", \"open\": True, \"score\": 0.90, \"p95\": 4.0, \"cost\": 0.012},",
+          "    {\"name\": \"small-open\", \"open\": True, \"score\": 0.80, \"p95\": 1.0, \"cost\": 0.002},",
+          "]"
+        ],
+        "call": "pick_model(models, 0.99, 10)",
+        "expected": null
+      },
+      {
+        "setup": [
+          "models = [",
+          "    {\"name\": \"big-hosted\", \"open\": False, \"score\": 0.95, \"p95\": 6.0, \"cost\": 0.030},",
+          "    {\"name\": \"small-hosted\", \"open\": False, \"score\": 0.86, \"p95\": 1.5, \"cost\": 0.002},",
+          "    {\"name\": \"big-open\", \"open\": True, \"score\": 0.90, \"p95\": 4.0, \"cost\": 0.012},",
+          "    {\"name\": \"small-open\", \"open\": True, \"score\": 0.80, \"p95\": 1.0, \"cost\": 0.002},",
+          "]"
+        ],
+        "call": "pick_model(models, 0.90, 4.0)",
+        "expected": "big-open"
+      }
+    ],
+    "notes": [
+      "Choose with an eval on the customer's own task, not a public leaderboard. The names and numbers in the tests are made up."
+    ],
+    "solution": [
+      "def pick_model(models, min_score, max_p95, self_host=False):",
+      "    fits = [m for m in models",
+      "            if m[\"score\"] >= min_score and m[\"p95\"] <= max_p95 and (m[\"open\"] or not self_host)]",
+      "    if not fits:",
+      "        return None",
+      "    return min(fits, key=lambda m: (m[\"cost\"], -m[\"score\"]))[\"name\"]"
+    ]
+  },
+  {
+    "id": "M3",
+    "title": "Fallback Across Models",
+    "difficulty": "Medium",
+    "module": "Models: Frontier and Open",
+    "description": [
+      "providers is a list of (name, call). Try them in order: return (name, call(prompt)) from the first one that works.",
+      "",
+      "- If call raises Overloaded, move on to the next provider.",
+      "- If it raises any other error, let it through. A bad request will fail everywhere.",
+      "- If a provider has failed with Overloaded 3 times in a row over the life of this Router, skip it from then on. A success sets its count back to 0.",
+      "- If no provider is left, raise AllDown."
+    ],
+    "starter": [
+      "class Overloaded(Exception):",
+      "    pass",
+      "",
+      "",
+      "class AllDown(Exception):",
+      "    pass",
+      "",
+      "",
+      "class Router:",
+      "    def __init__(self, providers):",
+      "        pass",
+      "",
+      "    def ask(self, prompt):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "calls = []",
+          "def down(p):",
+          "    calls.append(\"down\")",
+          "    raise Overloaded()",
+          "def echo(p):",
+          "    return p.upper()",
+          "def bad(p):",
+          "    raise ValueError(\"bad request\")",
+          "r = Router([(\"a\", down), (\"b\", echo)])"
+        ],
+        "call": "r.ask(\"hi\")",
+        "expected": [
+          "b",
+          "HI"
+        ]
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def down(p):",
+          "    calls.append(\"down\")",
+          "    raise Overloaded()",
+          "def echo(p):",
+          "    return p.upper()",
+          "def bad(p):",
+          "    raise ValueError(\"bad request\")",
+          "r = Router([(\"a\", down), (\"b\", echo)])"
+        ],
+        "call": "[[r.ask(\"x\")[0] for _ in range(5)], len(calls)]",
+        "expected": [
+          [
+            "b",
+            "b",
+            "b",
+            "b",
+            "b"
+          ],
+          3
+        ]
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def down(p):",
+          "    calls.append(\"down\")",
+          "    raise Overloaded()",
+          "def echo(p):",
+          "    return p.upper()",
+          "def bad(p):",
+          "    raise ValueError(\"bad request\")"
+        ],
+        "call": "Router([(\"a\", bad), (\"b\", echo)]).ask(\"hi\")",
+        "raises": "ValueError"
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def down(p):",
+          "    calls.append(\"down\")",
+          "    raise Overloaded()",
+          "def echo(p):",
+          "    return p.upper()",
+          "def bad(p):",
+          "    raise ValueError(\"bad request\")"
+        ],
+        "call": "Router([(\"a\", down)]).ask(\"hi\")",
+        "raises": "AllDown"
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def down(p):",
+          "    calls.append(\"down\")",
+          "    raise Overloaded()",
+          "def echo(p):",
+          "    return p.upper()",
+          "def bad(p):",
+          "    raise ValueError(\"bad request\")",
+          "count = [0]",
+          "def flaky(p):",
+          "    count[0] += 1",
+          "    if count[0] % 3:",
+          "        raise Overloaded()",
+          "    return p",
+          "r = Router([(\"a\", flaky), (\"b\", echo)])"
+        ],
+        "call": "[[r.ask(\"x\")[0] for _ in range(8)], count[0]]",
+        "expected": [
+          [
+            "b",
+            "b",
+            "a",
+            "b",
+            "b",
+            "a",
+            "b",
+            "b"
+          ],
+          8
+        ]
+      }
+    ],
+    "notes": [
+      "This is a small circuit breaker. A real one lets a test request through after a wait, so a provider can come back.",
+      "Run your eval set on the fallback model before you need it: prompts do not always carry over."
+    ],
+    "solution": [
+      "class Overloaded(Exception):",
+      "    pass",
+      "",
+      "",
+      "class AllDown(Exception):",
+      "    pass",
+      "",
+      "",
+      "class Router:",
+      "    def __init__(self, providers):",
+      "        self.providers = providers",
+      "        self.fails = {name: 0 for name, _ in providers}",
+      "",
+      "    def ask(self, prompt):",
+      "        for name, call in self.providers:",
+      "            if self.fails[name] >= 3:",
+      "                continue",
+      "            try:",
+      "                answer = call(prompt)",
+      "            except Overloaded:",
+      "                self.fails[name] += 1",
+      "                continue",
+      "            self.fails[name] = 0",
+      "            return name, answer",
+      "        raise AllDown(\"no provider could answer\")"
+    ]
+  },
+  {
+    "id": "T1",
+    "title": "Trim Chat History to a Budget",
+    "difficulty": "Medium",
+    "module": "Token Optimization",
+    "description": [
+      "messages is a list of {\"role\", \"text\"}. The first one is always the system message. count(text) gives the number of tokens in a text.",
+      "",
+      "Return the system message plus as many of the newest messages as fit in budget tokens in total, in the original order. Stop at the first message that does not fit: never leave a gap.",
+      "",
+      "The first message after the system message must have the role \"user\", so drop messages from the front until it does.",
+      "",
+      "Raise ValueError if the system message alone is over budget."
+    ],
+    "starter": [
+      "def trim(messages, budget, count):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "count = lambda text: len(text.split())",
+          "chat = [{\"role\": r, \"text\": x} for r, x in [",
+          "    (\"system\", \"be kind\"), (\"user\", \"one two three\"), (\"assistant\", \"ok\"),",
+          "    (\"user\", \"four five\"), (\"assistant\", \"yes sure\")]]",
+          "def texts(found):",
+          "    return [m[\"text\"] for m in found]"
+        ],
+        "call": "texts(trim(chat, 6, count))",
+        "expected": [
+          "be kind",
+          "four five",
+          "yes sure"
+        ]
+      },
+      {
+        "setup": [
+          "count = lambda text: len(text.split())",
+          "chat = [{\"role\": r, \"text\": x} for r, x in [",
+          "    (\"system\", \"be kind\"), (\"user\", \"one two three\"), (\"assistant\", \"ok\"),",
+          "    (\"user\", \"four five\"), (\"assistant\", \"yes sure\")]]",
+          "def texts(found):",
+          "    return [m[\"text\"] for m in found]"
+        ],
+        "call": "texts(trim(chat, 100, count))",
+        "expected": [
+          "be kind",
+          "one two three",
+          "ok",
+          "four five",
+          "yes sure"
+        ]
+      },
+      {
+        "setup": [
+          "count = lambda text: len(text.split())",
+          "chat = [{\"role\": r, \"text\": x} for r, x in [",
+          "    (\"system\", \"be kind\"), (\"user\", \"one two three\"), (\"assistant\", \"ok\"),",
+          "    (\"user\", \"four five\"), (\"assistant\", \"yes sure\")]]",
+          "def texts(found):",
+          "    return [m[\"text\"] for m in found]"
+        ],
+        "call": "texts(trim(chat, 7, count))",
+        "expected": [
+          "be kind",
+          "four five",
+          "yes sure"
+        ]
+      },
+      {
+        "setup": [
+          "count = lambda text: len(text.split())",
+          "chat = [{\"role\": r, \"text\": x} for r, x in [",
+          "    (\"system\", \"be kind\"), (\"user\", \"one two three\"), (\"assistant\", \"ok\"),",
+          "    (\"user\", \"four five\"), (\"assistant\", \"yes sure\")]]",
+          "def texts(found):",
+          "    return [m[\"text\"] for m in found]"
+        ],
+        "call": "texts(trim(chat, 4, count))",
+        "expected": [
+          "be kind"
+        ]
+      },
+      {
+        "setup": [
+          "count = lambda text: len(text.split())",
+          "chat = [{\"role\": r, \"text\": x} for r, x in [",
+          "    (\"system\", \"be kind\"), (\"user\", \"one two three\"), (\"assistant\", \"ok\"),",
+          "    (\"user\", \"four five\"), (\"assistant\", \"yes sure\")]]",
+          "def texts(found):",
+          "    return [m[\"text\"] for m in found]"
+        ],
+        "call": "trim(chat, 1, count)",
+        "raises": "ValueError"
+      },
+      {
+        "setup": [
+          "count = lambda text: len(text.split())",
+          "chat = [{\"role\": \"system\", \"text\": \"be kind\"}, {\"role\": \"user\", \"text\": \"a\"},",
+          "        {\"role\": \"user\", \"text\": \"far too long to fit\"}, {\"role\": \"user\", \"text\": \"c\"}]",
+          "def texts(found):",
+          "    return [m[\"text\"] for m in found]"
+        ],
+        "call": "texts(trim(chat, 6, count))",
+        "expected": [
+          "be kind",
+          "c"
+        ]
+      }
+    ],
+    "notes": [
+      "O(n). Dropping old turns also breaks the prompt cache, so trim in big steps and not on every turn.",
+      "Other options: summarize old turns, or clear old tool results."
+    ],
+    "solution": [
+      "def trim(messages, budget, count):",
+      "    system, rest = messages[0], messages[1:]",
+      "    left = budget - count(system[\"text\"])",
+      "    if left < 0:",
+      "        raise ValueError(\"system message is over budget\")",
+      "    start = len(rest)",
+      "    while start > 0 and count(rest[start - 1][\"text\"]) <= left:",
+      "        start -= 1",
+      "        left -= count(rest[start][\"text\"])",
+      "    while start < len(rest) and rest[start][\"role\"] != \"user\":",
+      "        start += 1",
+      "    return [system] + rest[start:]"
+    ]
+  },
+  {
+    "id": "T2",
+    "title": "Monthly Cost With Prompt Caching",
+    "difficulty": "Easy",
+    "module": "Token Optimization",
+    "description": [
+      "Work out the cost of a month of requests, in dollars.",
+      "",
+      "Each request has prefix tokens (the same every time), fresh tokens (new input) and output tokens. price has dollars per million tokens for \"input\", \"cached\" (reading cached input), \"write\" (saving to the cache) and \"output\".",
+      "",
+      "hit_rate is the share of requests that find the prefix in the cache. A hit pays the cached price for the prefix. A miss pays the write price for the prefix. Fresh tokens always pay the input price.",
+      "",
+      "Return the cost rounded to 2 decimals."
+    ],
+    "starter": [
+      "def monthly_cost(requests, prefix, fresh, output, price, hit_rate):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "price = {\"input\": 1.0, \"cached\": 0.1, \"write\": 1.25, \"output\": 5.0}"
+        ],
+        "call": "monthly_cost(1_000_000, 3000, 350, 200, price, 0.8)",
+        "expected": 2340.0
+      },
+      {
+        "setup": [
+          "price = {\"input\": 1.0, \"cached\": 0.1, \"write\": 1.25, \"output\": 5.0}"
+        ],
+        "call": "monthly_cost(1000, 1000, 0, 0, price, 0)",
+        "expected": 1.25
+      },
+      {
+        "setup": [
+          "price = {\"input\": 1.0, \"cached\": 0.1, \"write\": 1.25, \"output\": 5.0}"
+        ],
+        "call": "monthly_cost(1000, 1000, 0, 0, price, 1)",
+        "expected": 0.1
+      },
+      {
+        "setup": [
+          "price = {\"input\": 1.0, \"cached\": 0.1, \"write\": 1.25, \"output\": 5.0}"
+        ],
+        "call": "monthly_cost(0, 1000, 10, 10, price, 0.5)",
+        "expected": 0
+      }
+    ],
+    "notes": [
+      "In the first test, the same traffic with no caching at all would cost 4,350.00. Caching brings it to 2,340.00.",
+      "The prices are made up. Check the current price list, and note that not every provider charges extra for cache writes."
+    ],
+    "solution": [
+      "def monthly_cost(requests, prefix, fresh, output, price, hit_rate):",
+      "    prefix_price = hit_rate * price[\"cached\"] + (1 - hit_rate) * price[\"write\"]",
+      "    per_request = prefix * prefix_price + fresh * price[\"input\"] + output * price[\"output\"]",
+      "    return round(requests * per_request / 1_000_000, 2)"
+    ]
+  },
+  {
+    "id": "T3",
+    "title": "Order a Prompt for Caching",
+    "difficulty": "Medium",
+    "module": "Token Optimization",
+    "description": [
+      "Prompt caches match from the start: the first difference ends the match.",
+      "",
+      "Each request is a dict that maps a block name to its text. All requests have the same block names. Return the block names in the best order for caching: blocks whose text is the same in every request come first, then the rest. Within each group, sort by name.",
+      "",
+      "Then write cached_blocks(a, b, order): how many blocks at the start of request b match request a, in that order."
+    ],
+    "starter": [
+      "def cache_order(requests):",
+      "    pass",
+      "",
+      "",
+      "def cached_blocks(a, b, order):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "r1 = {\"date\": \"Mon\", \"tools\": \"T\", \"question\": \"hi\", \"rules\": \"R\"}",
+          "r2 = {\"date\": \"Tue\", \"tools\": \"T\", \"question\": \"yo\", \"rules\": \"R\"}"
+        ],
+        "call": "cache_order([r1, r2])",
+        "expected": [
+          "rules",
+          "tools",
+          "date",
+          "question"
+        ]
+      },
+      {
+        "setup": [
+          "r1 = {\"date\": \"Mon\", \"tools\": \"T\", \"question\": \"hi\", \"rules\": \"R\"}",
+          "r2 = {\"date\": \"Tue\", \"tools\": \"T\", \"question\": \"yo\", \"rules\": \"R\"}"
+        ],
+        "call": "cached_blocks(r1, r2, [\"rules\", \"tools\", \"date\", \"question\"])",
+        "expected": 2
+      },
+      {
+        "setup": [
+          "r1 = {\"date\": \"Mon\", \"tools\": \"T\", \"question\": \"hi\", \"rules\": \"R\"}",
+          "r2 = {\"date\": \"Tue\", \"tools\": \"T\", \"question\": \"yo\", \"rules\": \"R\"}"
+        ],
+        "call": "cached_blocks(r1, r2, [\"date\", \"rules\", \"tools\", \"question\"])",
+        "expected": 0
+      },
+      {
+        "setup": [
+          "r1 = {\"date\": \"Mon\", \"tools\": \"T\", \"question\": \"hi\", \"rules\": \"R\"}",
+          "r2 = {\"date\": \"Tue\", \"tools\": \"T\", \"question\": \"yo\", \"rules\": \"R\"}"
+        ],
+        "call": "cached_blocks(r1, r1, [\"date\", \"rules\", \"tools\", \"question\"])",
+        "expected": 4
+      }
+    ],
+    "notes": [
+      "Put tools and the system prompt first, and dates, user names and the question last. A timestamp at the top of the prompt means nothing is ever cached.",
+      "Real APIs often fix the order of the big parts: tools, then system, then messages."
+    ],
+    "solution": [
+      "def cache_order(requests):",
+      "    def changes(name):",
+      "        return len({r[name] for r in requests}) > 1",
+      "    return sorted(requests[0], key=lambda name: (changes(name), name))",
+      "",
+      "",
+      "def cached_blocks(a, b, order):",
+      "    same = 0",
+      "    for name in order:",
+      "        if a[name] != b[name]:",
+      "            break",
+      "        same += 1",
+      "    return same"
+    ]
+  },
+  {
+    "id": "H1",
+    "title": "Safe Edit Tool",
+    "difficulty": "Easy",
+    "module": "Agent Harness",
+    "description": [
+      "Coding agents change files with a \"replace this text\" tool. Write it.",
+      "",
+      "edit(files, path, old, new) changes files (a dict of path to text) and returns \"ok\". Otherwise it changes nothing and returns one of these messages, checked in this order:",
+      "- \"error: file not found\"",
+      "- \"error: old text is empty\"",
+      "- \"error: old text not found\"",
+      "- \"error: old text found N times\" (when N is 2 or more)"
+    ],
+    "starter": [
+      "def edit(files, path, old, new):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "files = {\"a.py\": \"x = 1\\ny = 1\"}"
+        ],
+        "call": "[edit(files, \"a.py\", \"x = 1\", \"x = 2\"), files]",
+        "expected": [
+          "ok",
+          {
+            "a.py": "x = 2\ny = 1"
+          }
+        ]
+      },
+      {
+        "setup": [
+          "files = {\"a.py\": \"x = 1\\ny = 1\"}"
+        ],
+        "call": "[edit(files, \"a.py\", \"= 1\", \"= 2\"), files]",
+        "expected": [
+          "error: old text found 2 times",
+          {
+            "a.py": "x = 1\ny = 1"
+          }
+        ]
+      },
+      {"call": "edit({}, \"a.py\", \"\", \"y\")", "expected": "error: file not found"},
+      {"call": "edit({\"a\": \"b\"}, \"a\", \"z\", \"y\")", "expected": "error: old text not found"},
+      {"call": "edit({\"a\": \"b\"}, \"a\", \"\", \"y\")", "expected": "error: old text is empty"}
+    ],
+    "notes": [
+      "Return errors as text the model can read, so it can fix its own mistake. Asking for exactly one match stops it from changing the wrong place."
+    ],
+    "solution": [
+      "def edit(files, path, old, new):",
+      "    if path not in files:",
+      "        return \"error: file not found\"",
+      "    if not old:",
+      "        return \"error: old text is empty\"",
+      "    found = files[path].count(old)",
+      "    if found == 0:",
+      "        return \"error: old text not found\"",
+      "    if found > 1:",
+      "        return f\"error: old text found {found} times\"",
+      "    files[path] = files[path].replace(old, new)",
+      "    return \"ok\""
+    ]
+  },
+  {
+    "id": "H2",
+    "title": "Tool Permission Rules",
+    "difficulty": "Easy",
+    "module": "Agent Harness",
+    "description": [
+      "Before a harness runs a command, it checks rules. Each rule is (action, pattern), where action is \"allow\", \"ask\" or \"deny\". In a pattern, * matches any text.",
+      "",
+      "Return the action for the command. If several rules match, the strictest wins: deny, then ask, then allow. If none match, return \"ask\".",
+      "",
+      "Matching is case-sensitive and must cover the whole command."
+    ],
+    "starter": [
+      "def decide(rules, command):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "rules = [(\"allow\", \"git *\"), (\"ask\", \"git push*\"), (\"deny\", \"*--force*\"), (\"allow\", \"ls\")]"
+        ],
+        "call": "decide(rules, \"git status\")",
+        "expected": "allow"
+      },
+      {
+        "setup": [
+          "rules = [(\"allow\", \"git *\"), (\"ask\", \"git push*\"), (\"deny\", \"*--force*\"), (\"allow\", \"ls\")]"
+        ],
+        "call": "decide(rules, \"git push origin main\")",
+        "expected": "ask"
+      },
+      {
+        "setup": [
+          "rules = [(\"allow\", \"git *\"), (\"ask\", \"git push*\"), (\"deny\", \"*--force*\"), (\"allow\", \"ls\")]"
+        ],
+        "call": "decide(rules, \"git push --force\")",
+        "expected": "deny"
+      },
+      {
+        "setup": [
+          "rules = [(\"allow\", \"git *\"), (\"ask\", \"git push*\"), (\"deny\", \"*--force*\"), (\"allow\", \"ls\")]"
+        ],
+        "call": "decide(rules, \"npm install\")",
+        "expected": "ask"
+      },
+      {
+        "setup": [
+          "rules = [(\"allow\", \"git *\"), (\"ask\", \"git push*\"), (\"deny\", \"*--force*\"), (\"allow\", \"ls\")]"
+        ],
+        "call": "decide(rules, \"ls -la\")",
+        "expected": "ask"
+      },
+      {
+        "setup": [
+          "rules = [(\"allow\", \"git *\"), (\"ask\", \"git push*\"), (\"deny\", \"*--force*\"), (\"allow\", \"ls\")]"
+        ],
+        "call": "decide(rules, \"git status && rm file\")",
+        "expected": "allow"
+      }
+    ],
+    "notes": [
+      "fnmatchcase does the * matching (it also gives ? and [ ] a special meaning).",
+      "Patterns on command text are easy to get around: the last test shows \"git status\" allowing a second command after &&. Real harnesses parse the command, and also run it in a sandbox."
+    ],
+    "solution": [
+      "from fnmatch import fnmatchcase",
+      "",
+      "",
+      "def decide(rules, command):",
+      "    matched = {action for action, pattern in rules if fnmatchcase(command, pattern)}",
+      "    for action in (\"deny\", \"ask\", \"allow\"):",
+      "        if action in matched:",
+      "            return action",
+      "    return \"ask\""
+    ]
+  },
+  {
+    "id": "H3",
+    "title": "Read a Streaming Response",
+    "difficulty": "Medium",
+    "module": "Agent Harness",
+    "description": [
+      "Servers such as vLLM, Ollama, llama.cpp and LiteLLM can stream answers in the OpenAI format. Text arrives in pieces that can be cut at any point, even in the middle of a line.",
+      "",
+      "Each full line ends with \"\\n\". Lines that start with \"data: \" hold JSON, or the text [DONE] at the end. Skip every other line, including blank ones. The new text is at choices[0].delta.content, which can be missing or null. choices can also be an empty list.",
+      "",
+      "Yield each piece of new text as soon as its line is complete. Skip empty text. Stop at [DONE]."
+    ],
+    "starter": [
+      "import json",
+      "",
+      "",
+      "def read_stream(pieces):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "import json",
+          "def line(text):",
+          "    return \"data: \" + json.dumps({\"choices\": [{\"delta\": {\"content\": text}}]}) + \"\\n\\n\""
+        ],
+        "call": "list(read_stream([line(\"Hel\"), line(\"lo\"), \"data: [DONE]\\n\"]))",
+        "expected": [
+          "Hel",
+          "lo"
+        ]
+      },
+      {
+        "setup": [
+          "import json",
+          "def line(text):",
+          "    return \"data: \" + json.dumps({\"choices\": [{\"delta\": {\"content\": text}}]}) + \"\\n\\n\""
+        ],
+        "call": "list(read_stream(list(line(\"Hel\") + line(\"lo\") + \"data: [DONE]\\n\")))",
+        "expected": [
+          "Hel",
+          "lo"
+        ]
+      },
+      {
+        "setup": [
+          "import json",
+          "def line(text):",
+          "    return \"data: \" + json.dumps({\"choices\": [{\"delta\": {\"content\": text}}]}) + \"\\n\\n\""
+        ],
+        "call": "list(read_stream([line(\"a\") + line(\"b\") + \"data: [DONE]\\n\" + line(\"late\")]))",
+        "expected": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "setup": [
+          "import json",
+          "def line(text):",
+          "    return \"data: \" + json.dumps({\"choices\": [{\"delta\": {\"content\": text}}]}) + \"\\n\\n\""
+        ],
+        "call": "list(read_stream([\": keep-alive\\n\", line(None), 'data: {\"choices\": []}\\n', line(\"x\")]))",
+        "expected": [
+          "x"
+        ]
+      },
+      {
+        "setup": [
+          "import json",
+          "def line(text):",
+          "    return \"data: \" + json.dumps({\"choices\": [{\"delta\": {\"content\": text}}]}) + \"\\n\\n\"",
+          "sent = []",
+          "def pieces():",
+          "    for text in [\"a\", \"b\"]:",
+          "        sent.append(text)",
+          "        yield line(text)",
+          "stream = read_stream(pieces())"
+        ],
+        "call": "[next(stream), len(sent)]",
+        "expected": [
+          "a",
+          1
+        ]
+      }
+    ],
+    "notes": [
+      "Keep a buffer of unfinished text. The usual bug is to parse each network piece as if it were a whole line. An empty choices list often comes with the final usage numbers."
+    ],
+    "solution": [
+      "import json",
+      "",
+      "",
+      "def read_stream(pieces):",
+      "    buffer = \"\"",
+      "    for piece in pieces:",
+      "        buffer += piece",
+      "        while \"\\n\" in buffer:",
+      "            line, buffer = buffer.split(\"\\n\", 1)",
+      "            line = line.strip()",
+      "            if not line.startswith(\"data: \"):",
+      "                continue",
+      "            data = line[len(\"data: \"):]",
+      "            if data == \"[DONE]\":",
+      "                return",
+      "            choices = json.loads(data).get(\"choices\")",
+      "            text = choices[0].get(\"delta\", {}).get(\"content\") if choices else None",
+      "            if text:",
+      "                yield text"
+    ]
+  },
+  {
+    "id": "S1",
+    "title": "Read a SKILL.md File",
+    "difficulty": "Easy",
+    "module": "Agent Skills",
+    "description": [
+      "A skill is a folder with a SKILL.md file. The file starts with a header between two lines of ---, then has the instructions.",
+      "",
+      "Return {\"name\", \"description\", \"body\"}. Header lines look like \"key: value\". Split at the first colon only, and strip spaces. Ignore other keys. Strip blank space around the body.",
+      "",
+      "Raise ValueError if the first line is not ---, if the header is never closed, or if name or description is missing or empty."
+    ],
+    "starter": [
+      "def read_skill(text):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "text = \"\"\"---",
+          "name: pdf-forms",
+          "description: Fill PDF forms. Use when: a user has a form.",
+          "license: MIT",
+          "---",
+          "",
+          "# Steps",
+          "1. Open it",
+          "\"\"\""
+        ],
+        "call": "read_skill(text)",
+        "expected": {
+          "name": "pdf-forms",
+          "description": "Fill PDF forms. Use when: a user has a form.",
+          "body": "# Steps\n1. Open it"
+        }
+      },
+      {"call": "read_skill(\"name: x\")", "raises": "ValueError"},
+      {"call": "read_skill(\"---\\nname: x\\ndescription: y\\n\")", "raises": "ValueError"},
+      {"call": "read_skill(\"---\\nname: x\\n---\\nbody\")", "raises": "ValueError"},
+      {"call": "read_skill(\"---\\nname: x\\ndescription: y\\n---\\na\\n---\\nb\")[\"body\"]", "expected": "a\n---\nb"}
+    ],
+    "notes": [
+      "The header is YAML, so real code should use a YAML parser. This simple version is fine for one-line values."
+    ],
+    "solution": [
+      "def read_skill(text):",
+      "    lines = text.splitlines()",
+      "    if not lines or lines[0].strip() != \"---\":",
+      "        raise ValueError(\"no header\")",
+      "    fields = {}",
+      "    for i, line in enumerate(lines[1:], 1):",
+      "        if line.strip() == \"---\":",
+      "            break",
+      "        key, _, value = line.partition(\":\")",
+      "        fields[key.strip()] = value.strip()",
+      "    else:",
+      "        raise ValueError(\"header is not closed\")",
+      "    if not fields.get(\"name\") or not fields.get(\"description\"):",
+      "        raise ValueError(\"name and description are required\")",
+      "    return {\"name\": fields[\"name\"], \"description\": fields[\"description\"],",
+      "            \"body\": \"\\n\".join(lines[i + 1:]).strip()}"
+    ]
+  },
+  {
+    "id": "S2",
+    "title": "Load Skills Only When Needed",
+    "difficulty": "Medium",
+    "module": "Agent Skills",
+    "description": [
+      "Skills save tokens by loading in steps. At the start the model sees only names and descriptions. It gets the full instructions when it asks for a skill.",
+      "",
+      "read_file(path) returns the text of a file. skills maps a name to {\"description\", \"path\"}.",
+      "",
+      "- menu() returns one line per skill, sorted by name: \"- NAME: DESCRIPTION\"",
+      "- load(name) returns the file text the first time, and \"already loaded\" after that. For an unknown name, return \"error: no skill called NAME\"",
+      "",
+      "Do not read any file before it is asked for."
+    ],
+    "starter": [
+      "class SkillBox:",
+      "    def __init__(self, skills, read_file):",
+      "        pass",
+      "",
+      "    def menu(self):",
+      "        pass",
+      "",
+      "    def load(self, name):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "reads = []",
+          "def read_file(path):",
+          "    reads.append(path)",
+          "    return \"text of \" + path",
+          "box = SkillBox({\"sql\": {\"description\": \"Write SQL\", \"path\": \"sql/SKILL.md\"},",
+          "                \"pdf\": {\"description\": \"Read PDFs\", \"path\": \"pdf/SKILL.md\"}}, read_file)"
+        ],
+        "call": "[box.menu(), reads]",
+        "expected": [
+          "- pdf: Read PDFs\n- sql: Write SQL",
+          []
+        ]
+      },
+      {
+        "setup": [
+          "reads = []",
+          "def read_file(path):",
+          "    reads.append(path)",
+          "    return \"text of \" + path",
+          "box = SkillBox({\"sql\": {\"description\": \"Write SQL\", \"path\": \"sql/SKILL.md\"},",
+          "                \"pdf\": {\"description\": \"Read PDFs\", \"path\": \"pdf/SKILL.md\"}}, read_file)"
+        ],
+        "call": "[box.load(\"sql\"), box.load(\"sql\"), reads]",
+        "expected": [
+          "text of sql/SKILL.md",
+          "already loaded",
+          [
+            "sql/SKILL.md"
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "reads = []",
+          "def read_file(path):",
+          "    reads.append(path)",
+          "    return \"text of \" + path",
+          "box = SkillBox({\"sql\": {\"description\": \"Write SQL\", \"path\": \"sql/SKILL.md\"},",
+          "                \"pdf\": {\"description\": \"Read PDFs\", \"path\": \"pdf/SKILL.md\"}}, read_file)"
+        ],
+        "call": "box.load(\"x\")",
+        "expected": "error: no skill called x"
+      }
+    ],
+    "notes": [
+      "This is called progressive disclosure. The description decides if the skill gets used at all, so it should say both what the skill does and when to use it."
+    ],
+    "solution": [
+      "class SkillBox:",
+      "    def __init__(self, skills, read_file):",
+      "        self.skills, self.read_file, self.loaded = skills, read_file, set()",
+      "",
+      "    def menu(self):",
+      "        return \"\\n\".join(f\"- {name}: {self.skills[name]['description']}\" for name in sorted(self.skills))",
+      "",
+      "    def load(self, name):",
+      "        if name not in self.skills:",
+      "            return f\"error: no skill called {name}\"",
+      "        if name in self.loaded:",
+      "            return \"already loaded\"",
+      "        text = self.read_file(self.skills[name][\"path\"])",
+      "        self.loaded.add(name)",
+      "        return text"
+    ]
+  },
+  {
+    "id": "A1",
+    "title": "Find an Agent by Its Card",
+    "difficulty": "Easy",
+    "module": "A2A",
+    "description": [
+      "In A2A (Agent2Agent), each agent publishes a card that says what it can do. Here a card has \"name\", \"skills\" (each with an \"id\" and a list of \"tags\") and \"capabilities\" (a dict that may have \"streaming\": True).",
+      "",
+      "Return the names of agents with one skill that has all the wanted tags. If need_streaming is True, the agent must support streaming.",
+      "",
+      "Put agents whose matching skill has the fewest tags first, because they are the most specialized. Break ties by name."
+    ],
+    "starter": [
+      "def find_agents(cards, tags, need_streaming=False):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "cards = [",
+          "    {\"name\": \"travel\", \"capabilities\": {\"streaming\": True},",
+          "     \"skills\": [{\"id\": \"book\", \"tags\": [\"flight\", \"hotel\", \"car\"]}]},",
+          "    {\"name\": \"flights\", \"capabilities\": {}, \"skills\": [{\"id\": \"f\", \"tags\": [\"flight\"]}]},",
+          "    {\"name\": \"mixed\", \"skills\": [{\"id\": \"a\", \"tags\": [\"flight\"]}, {\"id\": \"b\", \"tags\": [\"hotel\"]}]},",
+          "]"
+        ],
+        "call": "find_agents(cards, [\"flight\"])",
+        "expected": [
+          "flights",
+          "mixed",
+          "travel"
+        ]
+      },
+      {
+        "setup": [
+          "cards = [",
+          "    {\"name\": \"travel\", \"capabilities\": {\"streaming\": True},",
+          "     \"skills\": [{\"id\": \"book\", \"tags\": [\"flight\", \"hotel\", \"car\"]}]},",
+          "    {\"name\": \"flights\", \"capabilities\": {}, \"skills\": [{\"id\": \"f\", \"tags\": [\"flight\"]}]},",
+          "    {\"name\": \"mixed\", \"skills\": [{\"id\": \"a\", \"tags\": [\"flight\"]}, {\"id\": \"b\", \"tags\": [\"hotel\"]}]},",
+          "]"
+        ],
+        "call": "find_agents(cards, [\"flight\", \"hotel\"])",
+        "expected": [
+          "travel"
+        ]
+      },
+      {
+        "setup": [
+          "cards = [",
+          "    {\"name\": \"travel\", \"capabilities\": {\"streaming\": True},",
+          "     \"skills\": [{\"id\": \"book\", \"tags\": [\"flight\", \"hotel\", \"car\"]}]},",
+          "    {\"name\": \"flights\", \"capabilities\": {}, \"skills\": [{\"id\": \"f\", \"tags\": [\"flight\"]}]},",
+          "    {\"name\": \"mixed\", \"skills\": [{\"id\": \"a\", \"tags\": [\"flight\"]}, {\"id\": \"b\", \"tags\": [\"hotel\"]}]},",
+          "]"
+        ],
+        "call": "find_agents(cards, [\"flight\"], need_streaming=True)",
+        "expected": [
+          "travel"
+        ]
+      },
+      {
+        "setup": [
+          "cards = [",
+          "    {\"name\": \"travel\", \"capabilities\": {\"streaming\": True},",
+          "     \"skills\": [{\"id\": \"book\", \"tags\": [\"flight\", \"hotel\", \"car\"]}]},",
+          "    {\"name\": \"flights\", \"capabilities\": {}, \"skills\": [{\"id\": \"f\", \"tags\": [\"flight\"]}]},",
+          "    {\"name\": \"mixed\", \"skills\": [{\"id\": \"a\", \"tags\": [\"flight\"]}, {\"id\": \"b\", \"tags\": [\"hotel\"]}]},",
+          "]"
+        ],
+        "call": "find_agents(cards, [\"visa\"])",
+        "expected": []
+      }
+    ],
+    "notes": [
+      "A2A connects agents to other agents. MCP connects an agent to tools and data. Many systems use both.",
+      "A card is only a claim: check who published it and use authentication before you send any data."
+    ],
+    "solution": [
+      "def find_agents(cards, tags, need_streaming=False):",
+      "    wanted, found = set(tags), []",
+      "    for card in cards:",
+      "        if need_streaming and not card.get(\"capabilities\", {}).get(\"streaming\"):",
+      "            continue",
+      "        sizes = [len(set(s[\"tags\"])) for s in card[\"skills\"] if wanted <= set(s[\"tags\"])]",
+      "        if sizes:",
+      "            found.append((min(sizes), card[\"name\"]))",
+      "    return [name for _, name in sorted(found)]"
+    ]
+  },
+  {
+    "id": "A2",
+    "title": "Track an A2A Task",
+    "difficulty": "Medium",
+    "module": "A2A",
+    "description": [
+      "An A2A task moves through states. In this simplified version, these moves are allowed:",
+      "",
+      "submitted -> working, rejected, canceled",
+      "working -> input-required, completed, failed, canceled",
+      "input-required -> working, canceled",
+      "",
+      "A task starts as \"submitted\". update(state) returns True and moves the task if the move is allowed. Getting the current state again returns True and changes nothing. Any other move returns False and changes nothing.",
+      "",
+      "history lists every state the task has been in, in order. done is True when the task can no longer move."
+    ],
+    "starter": [
+      "class Task:",
+      "    def __init__(self):",
+      "        self.history = [\"submitted\"]",
+      "",
+      "    def update(self, state):",
+      "        pass",
+      "",
+      "    @property",
+      "    def done(self):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "task = Task()"
+        ],
+        "call": "[[task.update(s) for s in [\"working\", \"input-required\", \"working\", \"completed\"]], task.history, task.done]",
+        "expected": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            "submitted",
+            "working",
+            "input-required",
+            "working",
+            "completed"
+          ],
+          true
+        ]
+      },
+      {"setup": ["task = Task()"], "call": "[task.update(\"completed\"), task.history, task.done]", "expected": [false, ["submitted"], false]},
+      {
+        "setup": [
+          "task = Task()"
+        ],
+        "call": "[task.update(\"working\"), task.update(\"working\"), task.history]",
+        "expected": [
+          true,
+          true,
+          [
+            "submitted",
+            "working"
+          ]
+        ]
+      },
+      {"setup": ["task = Task()"], "call": "[task.update(\"canceled\"), task.update(\"working\"), task.done]", "expected": [true, false, true]},
+      {"setup": ["task = Task()"], "call": "[task.update(\"nonsense\"), task.done]", "expected": [false, false]}
+    ],
+    "notes": [
+      "Networks repeat messages, so getting the same state twice must be safe. Finished states are final: follow-up work gets a new task.",
+      "The real protocol has a few more states, such as one for when sign-in is needed. Check the version of the spec your customer uses."
+    ],
+    "solution": [
+      "MOVES = {",
+      "    \"submitted\": {\"working\", \"rejected\", \"canceled\"},",
+      "    \"working\": {\"input-required\", \"completed\", \"failed\", \"canceled\"},",
+      "    \"input-required\": {\"working\", \"canceled\"},",
+      "}",
+      "",
+      "",
+      "class Task:",
+      "    def __init__(self):",
+      "        self.history = [\"submitted\"]",
+      "",
+      "    def update(self, state):",
+      "        now = self.history[-1]",
+      "        if state == now:",
+      "            return True",
+      "        if state not in MOVES.get(now, set()):",
       "            return False",
-      "    return not stack"
+      "        self.history.append(state)",
+      "        return True",
+      "",
+      "    @property",
+      "    def done(self):",
+      "        return self.history[-1] not in MOVES"
     ]
   },
   {
-    "id": "W2",
-    "title": "Longest Substring Without Repeats",
+    "id": "K1",
+    "title": "A Tiny MCP Server",
     "difficulty": "Medium",
-    "group": "Warm-ups",
+    "module": "MCP",
     "description": [
-      "Return the length of the longest part of s that has no repeated character."
+      "MCP messages use JSON-RPC 2.0. tools maps a name to {\"description\", \"schema\", \"fn\"}. Handle one request (a dict) and return the reply (a dict).",
+      "",
+      "A good reply is {\"jsonrpc\": \"2.0\", \"id\": ID, \"result\": RESULT}:",
+      "- \"tools/list\": RESULT is {\"tools\": [{\"name\", \"description\", \"inputSchema\"}, ...]}, sorted by name",
+      "- \"tools/call\", with params {\"name\", \"arguments\"}: RESULT is {\"content\": [{\"type\": \"text\", \"text\": str(output)}], \"isError\": False}",
+      "- If the tool raises, that is still a result: use the error message as the text and set \"isError\" to True",
+      "",
+      "An error reply is {\"jsonrpc\": \"2.0\", \"id\": ID, \"error\": {\"code\", \"message\"}}:",
+      "- Unknown method: -32601, \"Method not found\"",
+      "- Unknown tool: -32602, \"Unknown tool: NAME\"",
+      "",
+      "A request with no \"id\" is a notification: return None."
     ],
     "starter": [
-      "def longest_unique(s):",
+      "def handle(request, tools):",
       "    pass"
     ],
     "tests": [
-      {"call": "longest_unique(\"abcabcbb\")", "expected": 3},
-      {"call": "longest_unique(\"bbbbb\")", "expected": 1},
-      {"call": "longest_unique(\"\")", "expected": 0},
-      {"call": "longest_unique(\"abba\")", "expected": 2},
-      {"call": "longest_unique(\"pwwkew\")", "expected": 3}
+      {
+        "setup": [
+          "def fail():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {\"fail\": {\"description\": \"Fails\", \"schema\": {\"type\": \"object\"}, \"fn\": fail},",
+          "         \"add\": {\"description\": \"Adds\", \"schema\": {\"type\": \"object\"}, \"fn\": lambda a, b: a + b}}",
+          "def ask(method, **params):",
+          "    return handle({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": params}, tools)"
+        ],
+        "call": "ask(\"tools/call\", name=\"add\", arguments={\"a\": 2, \"b\": 3})",
+        "expected": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "5"
+              }
+            ],
+            "isError": false
+          }
+        }
+      },
+      {
+        "setup": [
+          "def fail():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {\"fail\": {\"description\": \"Fails\", \"schema\": {\"type\": \"object\"}, \"fn\": fail},",
+          "         \"add\": {\"description\": \"Adds\", \"schema\": {\"type\": \"object\"}, \"fn\": lambda a, b: a + b}}",
+          "def ask(method, **params):",
+          "    return handle({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": params}, tools)"
+        ],
+        "call": "ask(\"tools/list\")",
+        "expected": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "tools": [
+              {
+                "name": "add",
+                "description": "Adds",
+                "inputSchema": {
+                  "type": "object"
+                }
+              },
+              {
+                "name": "fail",
+                "description": "Fails",
+                "inputSchema": {
+                  "type": "object"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "setup": [
+          "def fail():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {\"fail\": {\"description\": \"Fails\", \"schema\": {\"type\": \"object\"}, \"fn\": fail},",
+          "         \"add\": {\"description\": \"Adds\", \"schema\": {\"type\": \"object\"}, \"fn\": lambda a, b: a + b}}",
+          "def ask(method, **params):",
+          "    return handle({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": params}, tools)"
+        ],
+        "call": "ask(\"tools/call\", name=\"fail\")",
+        "expected": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "db down"
+              }
+            ],
+            "isError": true
+          }
+        }
+      },
+      {
+        "setup": [
+          "def fail():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {\"fail\": {\"description\": \"Fails\", \"schema\": {\"type\": \"object\"}, \"fn\": fail},",
+          "         \"add\": {\"description\": \"Adds\", \"schema\": {\"type\": \"object\"}, \"fn\": lambda a, b: a + b}}",
+          "def ask(method, **params):",
+          "    return handle({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": params}, tools)"
+        ],
+        "call": "ask(\"nope\")",
+        "expected": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "error": {
+            "code": -32601,
+            "message": "Method not found"
+          }
+        }
+      },
+      {
+        "setup": [
+          "def fail():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {\"fail\": {\"description\": \"Fails\", \"schema\": {\"type\": \"object\"}, \"fn\": fail},",
+          "         \"add\": {\"description\": \"Adds\", \"schema\": {\"type\": \"object\"}, \"fn\": lambda a, b: a + b}}",
+          "def ask(method, **params):",
+          "    return handle({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": params}, tools)"
+        ],
+        "call": "ask(\"tools/call\", name=\"zip\")",
+        "expected": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "error": {
+            "code": -32602,
+            "message": "Unknown tool: zip"
+          }
+        }
+      },
+      {
+        "setup": [
+          "def fail():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {\"fail\": {\"description\": \"Fails\", \"schema\": {\"type\": \"object\"}, \"fn\": fail},",
+          "         \"add\": {\"description\": \"Adds\", \"schema\": {\"type\": \"object\"}, \"fn\": lambda a, b: a + b}}",
+          "def ask(method, **params):",
+          "    return handle({\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": method, \"params\": params}, tools)"
+        ],
+        "call": "handle({\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}, tools)",
+        "expected": null
+      }
     ],
     "notes": [
-      "Sliding window. Remember where each character was last seen and move the left edge past it, never backwards. O(n)."
+      "Tool failures go in the result so the model can read them and try again. Protocol errors are for a broken request. A real server also handles initialize, and checks arguments against the schema."
     ],
     "solution": [
-      "def longest_unique(s):",
-      "    last, left, best = {}, 0, 0",
-      "    for right, ch in enumerate(s):",
-      "        if last.get(ch, -1) >= left:",
-      "            left = last[ch] + 1",
-      "        last[ch] = right",
-      "        best = max(best, right - left + 1)",
-      "    return best"
+      "def handle(request, tools):",
+      "    if \"id\" not in request:",
+      "        return None",
+      "",
+      "    def reply(**body):",
+      "        return {\"jsonrpc\": \"2.0\", \"id\": request[\"id\"], **body}",
+      "",
+      "    method, params = request[\"method\"], request.get(\"params\", {})",
+      "    if method == \"tools/list\":",
+      "        return reply(result={\"tools\": [",
+      "            {\"name\": n, \"description\": tools[n][\"description\"], \"inputSchema\": tools[n][\"schema\"]}",
+      "            for n in sorted(tools)]})",
+      "    if method != \"tools/call\":",
+      "        return reply(error={\"code\": -32601, \"message\": \"Method not found\"})",
+      "    name = params.get(\"name\")",
+      "    if name not in tools:",
+      "        return reply(error={\"code\": -32602, \"message\": f\"Unknown tool: {name}\"})",
+      "    try:",
+      "        text, failed = str(tools[name][\"fn\"](**params.get(\"arguments\", {}))), False",
+      "    except Exception as exc:",
+      "        text, failed = str(exc), True",
+      "    return reply(result={\"content\": [{\"type\": \"text\", \"text\": text}], \"isError\": failed})"
     ]
   },
   {
-    "id": "W3",
-    "title": "Level Order Traversal",
+    "id": "K2",
+    "title": "Check Tool Arguments",
     "difficulty": "Medium",
-    "group": "Warm-ups",
+    "module": "MCP",
     "description": [
-      "Return the values of a binary tree level by level, top to bottom and left to right, as a list of lists. An empty tree gives []."
+      "Before you run a tool, check the arguments the model sent. schema is a small part of JSON Schema: \"properties\" (name to {\"type\"} and maybe \"enum\"), and maybe \"required\" (a list of names).",
+      "",
+      "Types are \"string\", \"integer\", \"number\", \"boolean\", \"array\" and \"object\". True and False are not numbers. A \"number\" can be an int or a float.",
+      "",
+      "Return a sorted list of problems, or [] if all is fine:",
+      "- \"NAME: missing\"",
+      "- \"NAME: unknown\"",
+      "- \"NAME: expected TYPE\"",
+      "- \"NAME: not an allowed value\" (only if the type is right)"
     ],
     "starter": [
-      "class Node:",
-      "    def __init__(self, val, left=None, right=None):",
-      "        self.val, self.left, self.right = val, left, right",
-      "",
-      "",
-      "def level_order(root):",
+      "def check_args(schema, args):",
       "    pass"
     ],
     "tests": [
-      {"call": "level_order(Node(3, Node(9), Node(20, Node(15), Node(7))))", "expected": [[3], [9, 20], [15, 7]]},
-      {"call": "level_order(None)", "expected": []},
-      {"call": "level_order(Node(1, None, Node(2, Node(3))))", "expected": [[1], [2], [3]]}
+      {
+        "setup": [
+          "schema = {\"properties\": {\"order\": {\"type\": \"integer\"}, \"amount\": {\"type\": \"number\"},",
+          "                         \"reason\": {\"type\": \"string\", \"enum\": [\"late\", \"broken\"]}},",
+          "          \"required\": [\"order\", \"reason\"]}"
+        ],
+        "call": "check_args(schema, {\"order\": 7, \"reason\": \"late\", \"amount\": 9.5})",
+        "expected": []
+      },
+      {
+        "setup": [
+          "schema = {\"properties\": {\"order\": {\"type\": \"integer\"}, \"amount\": {\"type\": \"number\"},",
+          "                         \"reason\": {\"type\": \"string\", \"enum\": [\"late\", \"broken\"]}},",
+          "          \"required\": [\"order\", \"reason\"]}"
+        ],
+        "call": "check_args(schema, {\"order\": \"7\", \"extra\": 1})",
+        "expected": [
+          "extra: unknown",
+          "order: expected integer",
+          "reason: missing"
+        ]
+      },
+      {
+        "setup": [
+          "schema = {\"properties\": {\"order\": {\"type\": \"integer\"}, \"amount\": {\"type\": \"number\"},",
+          "                         \"reason\": {\"type\": \"string\", \"enum\": [\"late\", \"broken\"]}},",
+          "          \"required\": [\"order\", \"reason\"]}"
+        ],
+        "call": "check_args(schema, {\"order\": True, \"reason\": \"bored\"})",
+        "expected": [
+          "order: expected integer",
+          "reason: not an allowed value"
+        ]
+      },
+      {
+        "setup": [
+          "schema = {\"properties\": {\"order\": {\"type\": \"integer\"}, \"amount\": {\"type\": \"number\"},",
+          "                         \"reason\": {\"type\": \"string\", \"enum\": [\"late\", \"broken\"]}},",
+          "          \"required\": [\"order\", \"reason\"]}"
+        ],
+        "call": "check_args(schema, {\"order\": 1, \"reason\": \"late\", \"amount\": 3})",
+        "expected": []
+      },
+      {"call": "check_args({\"properties\": {\"on\": {\"type\": \"boolean\"}}}, {\"on\": False})", "expected": []}
     ],
     "notes": [
-      "BFS, one level at a time. O(n)."
+      "The trap: in Python, True is an int, so isinstance(True, int) is True.",
+      "In real code use the jsonschema or pydantic package. Checking the shape is not enough: also check that this user may do this action."
     ],
     "solution": [
-      "class Node:",
-      "    def __init__(self, val, left=None, right=None):",
-      "        self.val, self.left, self.right = val, left, right",
+      "TYPES = {\"string\": str, \"integer\": int, \"number\": (int, float),",
+      "         \"boolean\": bool, \"array\": list, \"object\": dict}",
       "",
       "",
-      "def level_order(root):",
-      "    level, out = [root] if root else [], []",
-      "    while level:",
-      "        out.append([node.val for node in level])",
-      "        level = [kid for node in level for kid in (node.left, node.right) if kid]",
+      "def check_args(schema, args):",
+      "    props = schema[\"properties\"]",
+      "    problems = [f\"{name}: missing\" for name in schema.get(\"required\", []) if name not in args]",
+      "    for name, value in args.items():",
+      "        if name not in props:",
+      "            problems.append(f\"{name}: unknown\")",
+      "            continue",
+      "        kind = props[name][\"type\"]",
+      "        right = isinstance(value, TYPES[kind]) and (kind == \"boolean\" or not isinstance(value, bool))",
+      "        if not right:",
+      "            problems.append(f\"{name}: expected {kind}\")",
+      "        elif \"enum\" in props[name] and value not in props[name][\"enum\"]:",
+      "            problems.append(f\"{name}: not an allowed value\")",
+      "    return sorted(problems)"
+    ]
+  },
+  {
+    "id": "O1",
+    "title": "p95 Latency per Route",
+    "difficulty": "Easy",
+    "module": "Observability",
+    "description": [
+      "logs is a list of (route, milliseconds). Return a dict of route to its p-th percentile, using the nearest-rank method: sort the values, then take the one at position ceil(p / 100 * n), counting from 1.",
+      "",
+      "p is a whole number from 1 to 100."
+    ],
+    "starter": [
+      "def percentile_by_route(logs, p=95):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "percentile_by_route([(\"/chat\", ms) for ms in range(1, 101)])", "expected": {"/chat": 95}},
+      {"call": "percentile_by_route([(\"/a\", 10), (\"/b\", 5), (\"/a\", 900)])", "expected": {"/a": 900, "/b": 5}},
+      {"call": "percentile_by_route([(\"/a\", 3), (\"/a\", 1), (\"/a\", 2), (\"/a\", 4)], p=50)", "expected": {"/a": 2}},
+      {"call": "percentile_by_route([])", "expected": {}},
+      {"call": "percentile_by_route([(\"/a\", ms) for ms in range(1, 21)], p=95)", "expected": {"/a": 19}}
+    ],
+    "notes": [
+      "O(n log n). Averages hide slow requests, so teams watch p95 and p99. You cannot average the p95 of two servers: merge the raw data or histograms.",
+      "Using p * n / 100 with whole numbers avoids float rounding errors in ceil."
+    ],
+    "solution": [
+      "from collections import defaultdict",
+      "",
+      "",
+      "def percentile_by_route(logs, p=95):",
+      "    times = defaultdict(list)",
+      "    for route, ms in logs:",
+      "        times[route].append(ms)",
+      "    out = {}",
+      "    for route, values in times.items():",
+      "        values.sort()",
+      "        rank = (p * len(values) + 99) // 100      # ceil, in whole numbers",
+      "        out[route] = values[rank - 1]",
       "    return out"
     ]
   },
   {
-    "id": "W4",
-    "title": "Maximum Sum Subarray",
+    "id": "O2",
+    "title": "Where Did the Time Go?",
     "difficulty": "Medium",
-    "group": "Warm-ups",
+    "module": "Observability",
     "description": [
-      "Return the largest sum of any contiguous subarray of nums. The subarray must have at least one number."
+      "A trace is a list of spans: {\"id\", \"parent\" (None for the root), \"name\", \"start\", \"end\"}. Children of the same span can overlap, because calls can run in parallel. Children always stay inside their parent's time.",
+      "",
+      "Self time is the time in a span when none of its children were running. Return a list of (name, self_time) for all spans, longest first. Break ties by name. Names are all different."
     ],
     "starter": [
-      "def max_subarray(nums):",
+      "def self_times(spans):",
       "    pass"
     ],
     "tests": [
-      {"call": "max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4])", "expected": 6},
-      {"call": "max_subarray([-3, -1, -2])", "expected": -1},
-      {"call": "max_subarray([5])", "expected": 5},
-      {"call": "max_subarray([5, 4, -1, 7, 8])", "expected": 23}
+      {
+        "setup": [
+          "def span(id, parent, name, start, end):",
+          "    return {\"id\": id, \"parent\": parent, \"name\": name, \"start\": start, \"end\": end}",
+          "spans = [span(1, None, \"request\", 0, 100), span(2, 1, \"search\", 5, 25), span(3, 1, \"llm\", 30, 100)]"
+        ],
+        "call": "self_times(spans)",
+        "expected": [
+          [
+            "llm",
+            70
+          ],
+          [
+            "search",
+            20
+          ],
+          [
+            "request",
+            10
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "def span(id, parent, name, start, end):",
+          "    return {\"id\": id, \"parent\": parent, \"name\": name, \"start\": start, \"end\": end}",
+          "spans = [span(1, None, \"request\", 0, 100), span(2, 1, \"a\", 10, 50), span(3, 1, \"b\", 30, 70)]"
+        ],
+        "call": "self_times(spans)",
+        "expected": [
+          [
+            "a",
+            40
+          ],
+          [
+            "b",
+            40
+          ],
+          [
+            "request",
+            40
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "def span(id, parent, name, start, end):",
+          "    return {\"id\": id, \"parent\": parent, \"name\": name, \"start\": start, \"end\": end}",
+          "spans = [span(1, None, \"request\", 0, 100), span(2, 1, \"agent\", 10, 90), span(3, 2, \"tool\", 20, 70)]"
+        ],
+        "call": "self_times(spans)",
+        "expected": [
+          [
+            "tool",
+            50
+          ],
+          [
+            "agent",
+            30
+          ],
+          [
+            "request",
+            20
+          ]
+        ]
+      },
+      {"call": "self_times([])", "expected": []}
     ],
     "notes": [
-      "Kadane's algorithm: at each number, either extend the last subarray or start a new one. O(n) time, O(1) space."
+      "The trap is adding up the children's durations: with parallel calls that counts the same time twice. Merge the overlapping intervals instead. O(n log n).",
+      "OpenTelemetry uses this span model, and tracing tools for LLM apps are often built on it."
     ],
     "solution": [
-      "def max_subarray(nums):",
-      "    best = current = nums[0]",
-      "    for x in nums[1:]:",
-      "        current = max(x, current + x)",
-      "        best = max(best, current)",
-      "    return best"
+      "from collections import defaultdict",
+      "",
+      "",
+      "def self_times(spans):",
+      "    children = defaultdict(list)",
+      "    for s in spans:",
+      "        children[s[\"parent\"]].append((s[\"start\"], s[\"end\"]))",
+      "    out = []",
+      "    for s in spans:",
+      "        busy, reached = 0, s[\"start\"]",
+      "        for start, end in sorted(children[s[\"id\"]]):",
+      "            if end > reached:",
+      "                busy += end - max(start, reached)",
+      "                reached = end",
+      "        out.append((s[\"name\"], s[\"end\"] - s[\"start\"] - busy))",
+      "    return sorted(out, key=lambda pair: (-pair[1], pair[0]))"
+    ]
+  },
+  {
+    "id": "V1",
+    "title": "Vector Search From Scratch",
+    "difficulty": "Easy",
+    "module": "Embeddings, RAG, Vectors",
+    "description": [
+      "index maps a document id to its vector. Return the ids of the k documents closest to query by cosine similarity, best first. Break ties by id. A vector of all zeros has similarity 0.",
+      "",
+      "Do not use numpy."
+    ],
+    "starter": [
+      "def search(index, query, k=3):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "search({\"a\": [1, 0], \"b\": [0, 1], \"c\": [1, 1]}, [1, 0.1], 2)", "expected": ["a", "c"]},
+      {"call": "search({\"small\": [1, 1], \"big\": [100, 0]}, [1, 1], 1)", "expected": ["small"]},
+      {"call": "search({\"z\": [0, 0], \"neg\": [-1, 0], \"pos\": [2, 0]}, [1, 0])", "expected": ["pos", "z", "neg"]},
+      {"call": "search({\"b\": [2, 0], \"a\": [2, 0]}, [1, 0])", "expected": ["a", "b"]},
+      {"call": "search({}, [1, 0])", "expected": []}
+    ],
+    "notes": [
+      "O(n x d) to score, plus sorting. For many vectors, use an approximate index such as HNSW: faster, but it can miss some results. If vectors are normalized first, cosine is just the dot product."
+    ],
+    "solution": [
+      "def search(index, query, k=3):",
+      "    def cosine(a, b):",
+      "        dot = sum(x * y for x, y in zip(a, b))",
+      "        size = (sum(x * x for x in a) * sum(y * y for y in b)) ** 0.5",
+      "        return dot / size if size else 0.0",
+      "    return sorted(index, key=lambda doc: (-cosine(index[doc], query), doc))[:k]"
+    ]
+  },
+  {
+    "id": "V2",
+    "title": "Avoid Near-Duplicate Results (MMR)",
+    "difficulty": "Medium",
+    "module": "Embeddings, RAG, Vectors",
+    "description": [
+      "The top search results often say the same thing. Maximal Marginal Relevance picks results that are useful but different.",
+      "",
+      "relevance maps an id to its score. similar(a, b) gives how alike two documents are. Pick k ids one at a time. Each time, take the id with the highest",
+      "",
+      "weight * relevance[id] - (1 - weight) * (highest similar(id, p) over the ids p already picked)",
+      "",
+      "For the first pick, the second part is 0. Break ties by id. Return the ids in the order picked."
+    ],
+    "starter": [
+      "def mmr(relevance, similar, k, weight=0.5):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "relevance = {\"a\": 0.9, \"a-copy\": 0.88, \"b\": 0.6}",
+          "def similar(x, y):",
+          "    return 1.0 if x[0] == y[0] else 0.1"
+        ],
+        "call": "mmr(relevance, similar, 2)",
+        "expected": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "setup": [
+          "relevance = {\"a\": 0.9, \"a-copy\": 0.88, \"b\": 0.6}",
+          "def similar(x, y):",
+          "    return 1.0 if x[0] == y[0] else 0.1"
+        ],
+        "call": "mmr(relevance, similar, 2, weight=1)",
+        "expected": [
+          "a",
+          "a-copy"
+        ]
+      },
+      {
+        "setup": [
+          "relevance = {\"a\": 0.9, \"a-copy\": 0.88, \"b\": 0.6}",
+          "def similar(x, y):",
+          "    return 1.0 if x[0] == y[0] else 0.1"
+        ],
+        "call": "mmr(relevance, similar, 10)",
+        "expected": [
+          "a",
+          "b",
+          "a-copy"
+        ]
+      },
+      {
+        "setup": [
+          "relevance = {\"a\": 0.9, \"a-copy\": 0.88, \"b\": 0.6}",
+          "def similar(x, y):",
+          "    return 1.0 if x[0] == y[0] else 0.1"
+        ],
+        "call": "mmr({}, similar, 3)",
+        "expected": []
+      }
+    ],
+    "notes": [
+      "This simple version makes up to O(n x k^2) calls to similar. Store the highest similarity for each id to get O(n x k). It saves tokens too: no paying for the same passage twice."
+    ],
+    "solution": [
+      "def mmr(relevance, similar, k, weight=0.5):",
+      "    picked, left = [], set(relevance)",
+      "",
+      "    def score(doc):",
+      "        overlap = max((similar(doc, p) for p in picked), default=0)",
+      "        return weight * relevance[doc] - (1 - weight) * overlap",
+      "",
+      "    while left and len(picked) < k:",
+      "        best = min(left, key=lambda doc: (-score(doc), doc))",
+      "        picked.append(best)",
+      "        left.remove(best)",
+      "    return picked"
+    ]
+  },
+  {
+    "id": "V3",
+    "title": "Keep a Vector Index in Sync",
+    "difficulty": "Medium",
+    "module": "Embeddings, RAG, Vectors",
+    "description": [
+      "docs maps a document id to its text now. index maps a document id to {\"hash\", \"vector\"} from the last run. embed(list_of_texts) returns a list of vectors, and costs money.",
+      "",
+      "Update index in place so it matches docs:",
+      "- Embed only new or changed documents. Use make_hash(text) to spot changes.",
+      "- Send at most batch texts in each embed call, in sorted order of document id. Never call embed with an empty list.",
+      "- Remove documents that are gone.",
+      "",
+      "Return (number embedded, number removed)."
+    ],
+    "starter": [
+      "import hashlib",
+      "",
+      "",
+      "def make_hash(text):",
+      "    return hashlib.sha256(text.encode()).hexdigest()",
+      "",
+      "",
+      "def sync(docs, index, embed, batch=2):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "calls = []",
+          "def embed(texts):",
+          "    calls.append(list(texts))",
+          "    return [[len(text)] for text in texts]",
+          "def vectors(index):",
+          "    return {doc: item[\"vector\"] for doc, item in index.items()}",
+          "index = {}",
+          "first = sync({\"a\": \"one\", \"b\": \"three\", \"c\": \"x\"}, index, embed)"
+        ],
+        "call": "[first, calls, vectors(index)]",
+        "expected": [
+          [
+            3,
+            0
+          ],
+          [
+            [
+              "one",
+              "three"
+            ],
+            [
+              "x"
+            ]
+          ],
+          {
+            "a": [
+              3
+            ],
+            "b": [
+              5
+            ],
+            "c": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def embed(texts):",
+          "    calls.append(list(texts))",
+          "    return [[len(text)] for text in texts]",
+          "def vectors(index):",
+          "    return {doc: item[\"vector\"] for doc, item in index.items()}",
+          "index = {}",
+          "first = sync({\"a\": \"one\", \"b\": \"three\", \"c\": \"x\"}, index, embed)",
+          "calls.clear()"
+        ],
+        "call": "[sync({\"a\": \"one\", \"b\": \"changed\"}, index, embed), calls, vectors(index)]",
+        "expected": [
+          [
+            1,
+            1
+          ],
+          [
+            [
+              "changed"
+            ]
+          ],
+          {
+            "a": [
+              3
+            ],
+            "b": [
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def embed(texts):",
+          "    calls.append(list(texts))",
+          "    return [[len(text)] for text in texts]",
+          "def vectors(index):",
+          "    return {doc: item[\"vector\"] for doc, item in index.items()}",
+          "index = {}",
+          "first = sync({\"a\": \"one\", \"b\": \"three\", \"c\": \"x\"}, index, embed)",
+          "calls.clear()"
+        ],
+        "call": "[sync({\"a\": \"one\", \"b\": \"three\", \"c\": \"x\"}, index, embed), calls]",
+        "expected": [
+          [
+            0,
+            0
+          ],
+          []
+        ]
+      },
+      {
+        "setup": [
+          "calls = []",
+          "def embed(texts):",
+          "    calls.append(list(texts))",
+          "    return [[len(text)] for text in texts]",
+          "def vectors(index):",
+          "    return {doc: item[\"vector\"] for doc, item in index.items()}",
+          "index = {}",
+          "first = sync({\"a\": \"one\", \"b\": \"three\", \"c\": \"x\"}, index, embed)"
+        ],
+        "call": "[sync({}, index, embed), index]",
+        "expected": [
+          [
+            0,
+            3
+          ],
+          {}
+        ]
+      }
+    ],
+    "notes": [
+      "Forgetting the deletes is a common production bug: the bot keeps quoting documents that no longer exist.",
+      "If you change the embedding model, every vector must be made again, so store the model name with the hash."
+    ],
+    "solution": [
+      "import hashlib",
+      "",
+      "",
+      "def make_hash(text):",
+      "    return hashlib.sha256(text.encode()).hexdigest()",
+      "",
+      "",
+      "def sync(docs, index, embed, batch=2):",
+      "    gone = [doc for doc in index if doc not in docs]",
+      "    for doc in gone:",
+      "        del index[doc]",
+      "    todo = sorted(doc for doc, text in docs.items()",
+      "                  if doc not in index or index[doc][\"hash\"] != make_hash(text))",
+      "    for i in range(0, len(todo), batch):",
+      "        group = todo[i:i + batch]",
+      "        for doc, vector in zip(group, embed([docs[d] for d in group])):",
+      "            index[doc] = {\"hash\": make_hash(docs[doc]), \"vector\": vector}",
+      "    return len(todo), len(gone)"
     ]
   }
 ]

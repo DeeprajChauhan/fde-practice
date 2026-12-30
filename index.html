@@ -29,6 +29,17 @@
   .muted { color: #999; font-size: 13px; }
   pre { background: #222; padding: 10px; border-radius: 6px; margin: 6px 0 14px;
         white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  dialog { width: min(720px, 94vw); max-height: 90vh; background: #1b1b1b; color: #ddd;
+           border: 1px solid #444; border-radius: 10px; padding: 12px 24px 24px; }
+  dialog::backdrop { background: #000a; }
+  dialog h2 { margin: 0; } dialog h3 { margin: 26px 0 8px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  #modules label { display: flex; gap: 8px; align-items: center; padding: 3px 0; cursor: pointer; }
+  #form label { display: block; margin: 10px 0; }
+  #form input, #form textarea { display: block; width: 100%; margin-top: 4px; background: #111; color: #ddd;
+                                border: 1px solid #444; border-radius: 6px; padding: 8px; font: inherit; }
+  #form select { display: block; margin-top: 4px; }
+  #form .code { font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre; }
   #description { white-space: pre-wrap; }
   .pass { color: #4cc77a; } .fail { color: #ff7b72; }
   @media (max-width: 800px) {
@@ -42,7 +53,9 @@
   <select id="picker" aria-label="Question"></select>
   <button id="prev">Prev</button>
   <button id="next">Next</button>
+  <button id="random" title="Pick a random question you have not solved yet">Random</button>
   <span class="space"></span>
+  <button id="admin">Admin</button>
   <button id="timer" title="Click to start, click again to reset">Start timer</button>
   <button id="reset">Reset code</button>
   <button id="run" title="Ctrl+Enter or Cmd+Enter">Run tests</button>
@@ -63,10 +76,50 @@
   </section>
 </main>
 
+<dialog id="panel" aria-label="Admin">
+  <div class="row"><h2>Admin</h2><span class="space"></span><button id="close">Close</button></div>
+
+  <h3>Modules to practice</h3>
+  <div id="modules"></div>
+  <div class="row"><button id="all">Select all</button><button id="none">Clear all</button></div>
+
+  <h3>Add or edit a question</h3>
+  <p class="muted">To start a new topic, type a new module name. Your changes are saved in this browser only, until you put them on GitHub (see below).</p>
+  <div class="row"><button id="new">New question</button><button id="edit">Edit the open question</button></div>
+  <form id="form">
+    <label>Module <input id="f-module" list="module-names" required></label>
+    <datalist id="module-names"></datalist>
+    <label>Title <input id="f-title" required></label>
+    <label>Difficulty <select id="f-difficulty"><option>Easy<option>Medium<option>Hard<option>Practical</select></label>
+    <label>Description <textarea id="f-description" rows="4" required></textarea></label>
+    <label>Starter code <textarea id="f-starter" class="code" rows="4" required></textarea></label>
+    <label>Tests, as a JSON list. "setup" lines are optional. Use "raises" in place of "expected" to test for an error.
+      <textarea id="f-tests" class="code" rows="8" required></textarea></label>
+    <label>Solution. It must pass the tests. Leave it empty to skip that check.
+      <textarea id="f-solution" class="code" rows="5"></textarea></label>
+    <label>Notes, shown with the solution <textarea id="f-notes" rows="2"></textarea></label>
+    <div class="row"><button id="save">Check and save</button>
+      <button type="button" id="undo" hidden></button></div>
+    <pre id="form-message" role="status" hidden></pre>
+  </form>
+
+  <h3>Back up, or put your changes on GitHub</h3>
+  <p class="muted">Download the file, then upload it to your GitHub repository in place of questions.json. Your changes then show up on every device.</p>
+  <div class="row"><button id="download">Download questions.json</button>
+    <button id="import">Import a file</button><input type="file" id="file" accept=".json" hidden></div>
+  <p id="file-message" role="status"></p>
+</dialog>
+
 <script>
 const $ = id => document.getElementById(id);
 const text = lines => (lines || []).join("\n");
 let questions = [], current = null, ticking = null;
+let original = [];  // questions.json as loaded. questions = original + your changes.
+const stored = (key, empty) => JSON.parse(localStorage[key] || empty);
+let changes = stored("changes", "{}");        // your added and edited questions, by id
+let hidden = new Set(stored("hidden", "[]")); // modules switched off in Admin
+const shown = () => questions.filter(q => !hidden.has(q.module));
+const moduleNames = () => [...new Set(questions.map(q => q.module))];
 
 const editor = CodeMirror($("editor"), {
   mode: "python", theme: "material-darker", lineNumbers: true, indentUnit: 4,
@@ -97,10 +150,10 @@ function python(v) {  // show JSON values the way Python prints them
 
 function fillPicker() {
   $("picker").innerHTML = "";
-  for (const group of new Set(questions.map(q => q.group))) {
+  for (const name of new Set(shown().map(q => q.module))) {
     const box = document.createElement("optgroup");
-    box.label = group;
-    for (const q of questions.filter(q => q.group === group)) {
+    box.label = name;
+    for (const q of shown().filter(q => q.module === name)) {
       const done = localStorage["solved:" + q.id] ? "✓ " : "";
       box.append(new Option(`${done}${q.id}. ${q.title} (${q.difficulty})`, q.id));
     }
@@ -205,9 +258,188 @@ function showResults(q, data) {
 }
 
 function step(n) {
-  const i = questions.indexOf(current) + n;
-  if (questions[i]) open(questions[i]);
+  const next = shown()[shown().indexOf(current) + n];
+  if (next) open(next);
 }
+
+function random() {
+  const others = shown().filter(q => q !== current);
+  const unsolved = others.filter(q => !localStorage["solved:" + q.id]);
+  const pool = unsolved.length ? unsolved : others;
+  if (pool.length) open(pool[Math.floor(Math.random() * pool.length)]);
+}
+
+// ---- Admin ----
+function rebuild() {  // apply your changes on top of questions.json
+  questions = original.map(q => changes[q.id] || q);
+  const known = new Set(original.map(q => q.id));
+  questions.push(...Object.values(changes).filter(q => !known.has(q.id)));
+}
+
+function refresh(id = current && current.id) {  // redraw after modules or questions change
+  fillPicker();
+  const list = shown();
+  const q = list.find(q => q.id === id) || list[0];
+  if (q !== current) open(q);
+  else $("picker").value = q.id;
+  drawModules();
+}
+
+function drawModules() {
+  $("modules").innerHTML = "";
+  $("module-names").innerHTML = "";
+  for (const name of moduleNames()) {
+    const inside = questions.filter(q => q.module === name);
+    const solved = inside.filter(q => localStorage["solved:" + q.id]).length;
+    const label = document.createElement("label"), box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = !hidden.has(name);
+    box.onchange = () => { box.checked ? hidden.delete(name) : hidden.add(name); saveModules(); };
+    label.append(box, `${name} (${solved} of ${inside.length} solved)`);
+    $("modules").append(label);
+    $("module-names").append(new Option(name, name));
+  }
+}
+
+function saveModules() {
+  localStorage.hidden = JSON.stringify([...hidden]);
+  if (shown().length) return refresh();
+  $("picker").innerHTML = "";  // nothing ticked: keep the open question on screen
+  drawModules();
+}
+
+function saveChanges(id) {
+  localStorage.changes = JSON.stringify(changes);
+  rebuild();
+  refresh(id);
+}
+
+let editing = null;  // id of the question in the form, or null for a new one
+const FIELDS = ["module", "title", "difficulty", "description", "starter", "solution", "notes"];
+const SAMPLE = {
+  module: "", title: "", difficulty: "Easy", description: [], solution: [], notes: [],
+  starter: ["def add(a, b):", "    pass"],
+  tests: [{call: "add(2, 3)", expected: 5}, {setup: ["x = 1"], call: "add(x, x)", expected: 2}],
+};
+
+function fillForm(q, id) {
+  editing = id;
+  for (const f of FIELDS) $("f-" + f).value = Array.isArray(q[f]) ? text(q[f]) : q[f] || "";
+  $("f-tests").value = "[\n" + q.tests.map(t => "  " + JSON.stringify(t)).join(",\n") + "\n]";
+  $("undo").hidden = !changes[id];
+  $("undo").textContent = original.some(o => o.id === id) ? "Undo my changes to this question" : "Delete this question";
+  say(id ? `Editing ${id}. ${q.title}` : "");
+}
+
+function say(message) {
+  $("form-message").textContent = message;
+  $("form-message").hidden = !message;
+}
+
+function newId() {
+  let n = 1;
+  while (questions.some(q => q.id === "U" + n)) n++;
+  return "U" + n;
+}
+
+// Returns a problem in plain words, or "" if the question can be used.
+function problemWith(q) {
+  if (!q || typeof q !== "object") return "a question must be an object";
+  for (const f of ["id", "module", "title", "difficulty"])
+    if (typeof q[f] !== "string" || !q[f].trim()) return `"${f}" is missing`;
+  const lines = v => Array.isArray(v) && v.every(x => typeof x === "string");
+  for (const f of ["description", "starter", "solution", "notes"])
+    if (!lines(q[f])) return `"${f}" must be a list of lines`;
+  if (!Array.isArray(q.tests) || !q.tests.length) return "there must be at least one test";
+  for (const t of q.tests) {
+    if (!t || typeof t.call !== "string") return 'every test needs a "call"';
+    if (!("expected" in t) && typeof t.raises !== "string") return 'every test needs "expected" or "raises"';
+    if (t.setup && !lines(t.setup)) return '"setup" must be a list of lines';
+  }
+  return "";
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const q = {id: editing || newId()};
+  for (const f of ["title", "difficulty", "module"]) q[f] = $("f-" + f).value.trim();
+  for (const f of ["description", "starter"]) q[f] = $("f-" + f).value.trimEnd().split("\n");
+  try { q.tests = JSON.parse($("f-tests").value); }
+  catch (err) { return say("The tests are not valid JSON: " + err.message + "\nUse double quotes, and true, false or null for expected values."); }
+  for (const f of ["notes", "solution"]) q[f] = $("f-" + f).value.trimEnd() ? $("f-" + f).value.trimEnd().split("\n") : [];
+  const problem = problemWith(q);
+  if (problem) return say("Not saved: " + problem);
+  if (q.solution.length) {
+    if ($("run").disabled) return say("Wait for the current run to finish, then try again.");
+    say("Running the solution...");
+    $("save").disabled = $("run").disabled = true;
+    try {
+      await workerReady;
+      const data = await runTests(text(q.solution), q.tests);
+      const bad = data.results.findIndex(r => !r.ok);
+      if (data.load_error) return say("Not saved. The solution did not load:\n" + data.load_error);
+      if (bad >= 0) {
+        const r = data.results[bad], t = q.tests[bad];
+        return say(`Not saved. The solution fails test ${bad + 1}:\n${showCall(t)}\nExpected: ${showExpected(t)}\n${r.error || "Got:      " + r.got}`);
+      }
+    } catch (err) {
+      return say("Not saved: " + err.message);
+    } finally {
+      $("save").disabled = $("run").disabled = false;
+    }
+  }
+  changes[q.id] = q;
+  hidden.delete(q.module);
+  localStorage.hidden = JSON.stringify([...hidden]);
+  current = null;  // so the new version is shown
+  saveChanges(q.id);
+  fillForm(q, q.id);
+  say(`Saved ${q.id}. ${q.title}`);
+};
+
+$("undo").onclick = () => {
+  if (!confirm($("undo").textContent + "?")) return;
+  delete changes[editing];
+  const id = editing;
+  current = null;
+  saveChanges(id);
+  fillForm(SAMPLE, null);
+};
+$("new").onclick = () => fillForm(SAMPLE, null);
+$("edit").onclick = () => fillForm(current, current.id);
+
+$("download").onclick = () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(questions, null, 2) + "\n"], {type: "application/json"}));
+  link.download = "questions.json";
+  link.click();
+};
+$("import").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  $("file").value = "";
+  if (!file) return;
+  try {
+    const list = JSON.parse(await file.text());
+    if (!Array.isArray(list)) throw new Error("the file must hold a list of questions");
+    list.forEach((q, i) => { const p = problemWith(q); if (p) throw new Error(`question ${i + 1}: ${p}`); });
+    const now = new Map(questions.map(q => [q.id, JSON.stringify(q)]));
+    const fresh = list.filter(q => now.get(q.id) !== JSON.stringify(q));
+    const replaced = fresh.filter(q => now.has(q.id)).length;
+    if (replaced && !confirm(`This replaces ${replaced} question(s) that have the same id. Go on?`)) return;
+    for (const q of fresh) changes[q.id] = q;
+    if (fresh.length) { current = null; saveChanges(localStorage.last); }
+    $("file-message").textContent = `Imported ${fresh.length} new or changed question(s).`;
+  } catch (err) {
+    $("file-message").textContent = "Not imported: " + err.message;
+  }
+};
+
+$("admin").onclick = () => { drawModules(); fillForm(SAMPLE, null); $("panel").showModal(); };
+$("close").onclick = () => $("panel").close();
+$("all").onclick = () => { hidden.clear(); saveModules(); };
+$("none").onclick = () => { hidden = new Set(moduleNames()); saveModules(); };
+$("random").onclick = random;
 
 $("picker").onchange = e => open(questions.find(q => q.id === e.target.value));
 $("prev").onclick = () => step(-1);
@@ -227,9 +459,13 @@ $("timer").onclick = () => {
 };
 
 fetch("questions.json", {cache: "no-cache"}).then(r => r.json()).then(list => {
-  questions = list;
-  fillPicker();
-  open(questions.find(q => q.id === localStorage.last) || questions[0]);
+  original = list;
+  // Drop changes that are already in questions.json.
+  for (const q of original) if (JSON.stringify(changes[q.id]) === JSON.stringify(q)) delete changes[q.id];
+  localStorage.changes = JSON.stringify(changes);
+  rebuild();
+  if (!shown().length) hidden.clear();
+  refresh(localStorage.last);
 });
 </script>
 </body>
