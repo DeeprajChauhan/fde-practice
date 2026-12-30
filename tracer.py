@@ -10,6 +10,8 @@ import time
 import types
 
 MAX_STEPS = 5000        # stop recording after this many steps
+MAX_SIZE = 10_000_000   # or this many characters of values
+SMALL = (1500, 2_000_000)  # both limits on phones and tablets, which have less memory
 MAX_SECONDS = 5         # or after this long
 MAX_FRAMES = 10         # variables are kept for the innermost functions only
 CHUNK = 250             # steps per message to the page
@@ -160,7 +162,9 @@ def read_code(code):
 
 
 class Recorder:
-    def __init__(self, code, names, printed, send):
+    def __init__(self, code, names, printed, send, small):
+        self.max_steps, self.max_size = SMALL if small else (MAX_STEPS, MAX_SIZE)
+        self.size = 0
         self.source = code.splitlines()
         self.blocks, self.hints = read_code(code)
         self.names, self.printed, self.send = names, printed, send
@@ -179,6 +183,7 @@ class Recorder:
         if key not in self.known:
             self.known[key] = len(self.known)
             self.values.append(encoded)
+            self.size += len(key)
         return self.known[key]
 
     def variables(self, frame, is_test):
@@ -209,7 +214,7 @@ class Recorder:
                       if n and line <= frame.f_lineno <= self.blocks[line].end] if frames and frames[0]["name"] != "test" else [],
             "shared": shared, "out": len(self.printed.getvalue()), **extra})
         self.count += 1
-        if self.count >= MAX_STEPS or time.monotonic() - self.started > MAX_SECONDS:
+        if self.count >= self.max_steps or self.size > self.max_size or time.monotonic() - self.started > MAX_SECONDS:
             sys.settrace(None)
             self.full = True
         if self.full or len(self.steps) >= CHUNK:
@@ -361,9 +366,9 @@ class Recorder:
         self.frames.pop(id(frame), None)
 
 
-def record(code, names, shared, printed, send, run):
+def record(code, names, shared, printed, send, run, small=False):
     """Runs run() and sends every step. shared is the dict with the solution's own global variables."""
-    recorder = Recorder(code, names, printed, send)
+    recorder = Recorder(code, names, printed, send, small)
     recorder.shared = shared
     outer = sys.gettrace()
     sys.settrace(recorder.trace)

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
 <title>FDE Practice</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
@@ -12,19 +12,27 @@
 <script src="debug.js"></script>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; height: 100vh; display: flex; flex-direction: column;
+  html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column;
          background: #161616; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
-  header { display: flex; gap: 8px; padding: 8px 12px; align-items: center; border-bottom: 1px solid #333; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px; align-items: center; border-bottom: 1px solid #333; }
   main { flex: 1; display: flex; min-height: 0; }
-  #left { width: 42%; min-width: 280px; max-width: 75%; padding: 4px 20px 20px;
-          overflow: auto; resize: horizontal; border-right: 1px solid #333; }
+  #left { width: var(--left, 42%); padding: 4px 20px 20px; overflow: auto; overflow-wrap: anywhere; }
   #right { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  #editor { flex: 3; min-height: 0; }
-  #results, #debug { flex: 2; overflow: auto; padding: 10px 16px; border-top: 1px solid #333; }
+  #editor { flex: 1; min-height: 90px; min-width: 100px; }
+  #results, #debug { flex: 0 1 var(--results, 40%); min-width: 0; min-height: 0; overflow: auto; padding: 10px 16px; container-type: inline-size; }
+  #debug { flex-basis: var(--debug, 60%); }
+  /* The bars between panels. Drag them, use the arrow keys, or double-click to go back to the normal size. */
+  .bar { flex: 0 0 9px; background: #262626; cursor: col-resize; touch-action: none; position: relative; z-index: 4; }
+  .bar::after { content: ""; position: absolute; inset: 0; margin: auto; width: 3px; height: 36px; border-radius: 2px; background: #666; }
+  .bar:hover, .bar:focus-visible, .bar.active { background: #1f7a3f; outline: none; }
+  #bar-output { cursor: row-resize; } #bar-output::after { width: 36px; height: 3px; }
+  body.dragging { user-select: none; -webkit-user-select: none; }
   .CodeMirror { height: 100%; font-size: 14px; }
   button, select { background: #2a2a2a; color: #ddd; border: 1px solid #444; border-radius: 6px;
                    padding: 6px 12px; font: inherit; cursor: pointer; }
-  select { max-width: 380px; }
+  select { max-width: 380px; min-width: 0; }
+  #tabs { display: none; }
   #run { background: #1f7a3f; border-color: #1f7a3f; color: #fff; }
   .space { flex: 1; }
   .muted { color: #999; font-size: 13px; }
@@ -66,15 +74,15 @@
   .note { margin-left: 24px; color: #b9d8c4; font-size: 12px; font-style: italic; } .note.bad { color: #ffb3ad; }
 
   /* Debugger */
-  #right.debugging #editor { flex: 2; } #right.debugging #debug { flex: 3; padding-top: 0; }
+  #debug { padding-top: 0; }
   #debug .tools { position: sticky; top: 0; margin: 0 -16px; padding: 8px 16px; background: #161616; z-index: 3; gap: 6px; }
   #debug .tools button, #debug .tools select { padding: 4px 9px; font-size: 13px; }
   #debug input[type=range] { flex: 1; min-width: 120px; accent-color: #1f7a3f; }
   #debug.busy .columns { opacity: .6; }
   #debug h4 { margin: 14px 0 6px; font-size: 13px; color: #999; font-weight: 600; }
-  .legend { font-size: 12px; color: #999; } .legend span { padding: 1px 6px; border-radius: 3px; color: #eee; margin-left: 6px; }
+  .legend { font-size: 12px; color: #999; } .legend span { display: inline-block; padding: 0 6px; border-radius: 3px; color: #eee; margin-left: 6px; }
   .notice:not(:empty) { background: #3d3415; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
-  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; }
+  .columns { display: flex; gap: 8px; } .columns > :first-child { flex: 1; min-width: 0; }
   .story { background: #1b1b1b; border: 1px solid #333; border-radius: 6px; padding: 8px 12px; margin-top: 6px; min-height: 84px; overflow-wrap: anywhere; }
   .story .title { font-weight: 600; }
   code { font: 13px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -93,23 +101,60 @@
   .grid td, .rounds td, .rounds th { border: 1px solid #444; padding: 1px 7px; text-align: center; } .grid th { color: #888; font-size: 10px; padding: 1px 5px; }
   .pairs th { text-align: left; vertical-align: top; color: #b9b9b9; font-weight: 400; padding: 1px 10px 1px 0; } .pairs td { padding: 1px 6px; }
   .pairs tr.changed > td, .rounds tr.here { background: #5a4a12; }
-  .rounds { font-size: 12px; } .side { min-width: 0; overflow-x: auto; }
+  .rounds { font-size: 12px; } .side { flex: 0 0 var(--side, 32%); min-width: 0; overflow-x: auto; }
   .frame { display: block; width: 100%; text-align: left; padding: 3px 8px; margin: 2px 0; font: 12px ui-monospace, Consolas, monospace; }
   .frame.here { border-color: #82aaff; } mark { background: #5a4a12; color: inherit; }
   svg { display: block; } svg text { fill: #ddd; font: 12px ui-monospace, Consolas, monospace; } svg .edge { stroke: #666; }
   svg .small { font-size: 10px; fill: #999; } svg .name { fill: #82aaff; font-weight: 600; }
   svg .node { fill: #2a2a2a; stroke: #555; } svg .node.here { stroke: #82aaff; stroke-width: 2; }
-  @media (max-width: 800px) {
-    body { height: auto; } header { flex-wrap: wrap; } main { flex-direction: column; }
-    #left { width: 100%; max-width: none; resize: none; } #editor { flex: none; height: 50vh; } #results { min-height: 30vh; }
-    #right.debugging #editor { flex: none; height: 38vh; } .columns { grid-template-columns: minmax(0, 1fr); }
+
+  /* Narrow panels, on any screen */
+  @container (max-width: 560px) {
+    .columns { display: block; } .columns > .bar { display: none; }
     .test dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  /* Small screens: tabs for the question and the code */
+  @media (max-width: 800px), (max-height: 500px) {
+    header { padding: 6px 10px; gap: 6px; } header .space { display: none; }
+    header button { padding: 7px 9px; font-size: 13px; }
+    #picker { flex: 1 1 100%; max-width: none; }
+    #tabs { display: flex; flex: 1; order: 1; } #debug-button, #run { order: 2; font-size: 14px; padding: 8px 12px; }
+    #tabs button { flex: 1; max-width: 140px; border-radius: 0; background: none; border-width: 0 0 2px; font-size: 14px; }
+    #tabs [aria-selected=true] { border-color: #4cc77a; color: #fff; }
+    #left { width: 100%; padding: 4px 16px 20px; } #bar-left { display: none; }
+    .show-code #left, body:not(.show-code) #right { display: none; }
+    #debug, #results { padding-left: 10px; padding-right: 10px; }
+    #debug .tools { margin: 0 -10px; padding: 6px 10px; gap: 5px; }
+    #debug .tools button { flex: 1 0 auto; padding: 6px; } #debug .tools .space { display: none; }
+    dialog { padding: 12px 16px 20px; }
+  }
+  @media (max-width: 599px) {  /* a phone: three tidy rows of buttons */
+    header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    header button { grid-column: span 3; padding: 6px 2px !important; white-space: nowrap; }
+    #picker, #tabs { grid-column: span 6; }
+  }
+  @media (max-width: 370px) {
+    header button { font-size: 12px !important; }
+  }
+  @media (max-height: 500px) and (min-width: 600px) {  /* a phone on its side */
+    #picker { flex: 1 1 200px; } #right { flex-direction: row; } #bar-output { cursor: col-resize; } #bar-output::after { width: 3px; height: 36px; }
+  }
+  @media (pointer: coarse) and (max-height: 480px) and (max-width: 599px) {  /* typing on a phone: all room for the code */
+    body:has(.CodeMirror-focused) :is(#results, #bar-output) { display: none; }
+    body:has(.CodeMirror-focused) header > :not(#tabs, #debug-button, #run) { display: none; }
+  }
+  @media (pointer: coarse) {  /* fingers: bigger targets, and 16px text so that iPhones do not zoom in */
+    .bar { flex-basis: 18px; } header button, header select { min-height: 40px; } #debug .tools button, #debug .tools select { min-height: 36px; }
+    .small-button { min-height: 36px; } .frame { min-height: 34px; }
+    .CodeMirror, header select, #debug select, #form input, #form textarea, #form select, #form .code { font-size: 16px !important; }
+    #debug input[type=range] { height: 32px; } #modules label { min-height: 40px; } #modules input { width: 20px; height: 20px; }
   }
 </style>
 </head>
 <body>
 <header>
   <select id="picker" aria-label="Question"></select>
+  <div id="tabs" role="tablist"><button id="tab-question" role="tab">Question</button><button id="tab-code" role="tab">Code</button></div>
   <button id="prev">Prev</button>
   <button id="next">Next</button>
   <button id="random" title="Pick a random question you have not solved yet">Random</button>
@@ -128,11 +173,14 @@
     <p id="source" class="muted"></p>
     <h4 id="examples-title">Examples</h4>
     <div id="examples"></div>
-    <button id="toggle">Show solution</button>
+    <div class="row"><button id="toggle">Show solution</button>
+      <button id="insert" title="Put this solution in the code editor" hidden>Insert solution</button></div>
     <div id="answer" hidden><p id="notes"></p><pre id="solution"></pre></div>
   </section>
+  <div id="bar-left" class="bar" aria-label="Width of the question"></div>
   <section id="right">
     <div id="editor"></div>
+    <div id="bar-output" class="bar" aria-label="Size of the output"></div>
     <div id="results"></div>
     <div id="debug" hidden></div>
   </section>
@@ -283,28 +331,51 @@ function open(q) {
 
 function showAnswer(show) {
   $("answer").hidden = !show;
+  $("insert").hidden = !show || talk(current);
   $("toggle").textContent = (show ? "Hide " : "Show ") + (talk(current) ? "sample answer" : "solution");
 }
 
-// Python runs in a worker. If it takes too long, we stop that worker and start a new one.
+// Python runs in a worker. If it takes too long, we stop that worker.
+// Python needs a lot of memory. On phones and tablets it starts at the first run, not when the page opens,
+// and stops when you leave the page. Otherwise the browser may close the tab.
 const TIME_LIMIT = 10;  // seconds
-let worker, workerReady;
+const mobile = matchMedia("(pointer: coarse), (max-width: 800px)").matches;
+const crashed = Boolean(localStorage.loading);  // the page closed while Python was loading, and nobody closed it
+let worker = null, workerReady = null;
+function needPython() {
+  if (!worker) startWorker();
+  return workerReady;
+}
+function stopWorker() {
+  if (worker) worker.terminate();
+  worker = null;
+  delete localStorage.loading;
+}
+function resetWorker() {
+  stopWorker();
+  if (!mobile && !crashed) startWorker();
+}
 function startWorker() {
+  localStorage.loading = "1";
   worker = new Worker("worker.js", {type: "module"});
   workerReady = new Promise((ok, fail) => {
-    worker.onmessage = e => e.data.ready ? ok() : fail(new Error(e.data.fatal));
-    worker.onerror = () => fail(new Error("Python did not load. Are you online?"));
+    worker.onmessage = e => { delete localStorage.loading; e.data.ready ? ok() : fail(new Error(e.data.fatal)); };
+    worker.onerror = () => { delete localStorage.loading; fail(new Error("Python did not load. Are you online?")); };
   });
   workerReady.catch(() => {});  // shown when you press Run
 }
-startWorker();
+if (!mobile && !crashed) startWorker();
+addEventListener("pagehide", () => { delete localStorage.loading; });
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && mobile && !$("run").disabled) stopWorker();
+});
 
 // onTrace is only for the debugger: it gets the recorded steps of the test.
 function runTests(code, tests, onTrace) {
   return new Promise(resolve => {
     const results = [];
     const finish = extra => { clearTimeout(limit); resolve({results, ...extra}); };
-    const stop = error => { worker.terminate(); startWorker(); results.push({ok: false, stopped: true, error}); finish(); };
+    const stop = error => { resetWorker(); results.push({ok: false, stopped: true, error}); finish(); };
     const limit = setTimeout(() => stop(`Stopped after ${TIME_LIMIT} seconds. Endless loop, or too slow?`), TIME_LIMIT * 1000);
     worker.onmessage = ({data}) => {
       if (data.done) finish();
@@ -313,7 +384,7 @@ function runTests(code, tests, onTrace) {
       else if (data.trace) onTrace(data.trace);
       else results.push(data);
     };
-    worker.postMessage(JSON.stringify({code, tests, debug: Boolean(onTrace)}));
+    worker.postMessage(JSON.stringify({code, tests, debug: Boolean(onTrace), small: mobile}));
   });
 }
 
@@ -327,20 +398,23 @@ async function run() {
   }
   stepper.close();
   busy(true);
-  box.textContent = "Loading Python...";
+  hideKeyboard();
+  showTab("code");
+  box.textContent = LOADING;
   try {
-    await workerReady;
+    await needPython();
     box.textContent = "Running...";
     const data = await runTests(editor.getValue(), q.tests);
     if (q === current) showResults(q, data);
   } catch (err) {
     box.textContent = "Could not run: " + err.message;
-    worker.terminate();
-    startWorker();
+    resetWorker();
   } finally {
     busy(false);
   }
 }
+const hideKeyboard = () => { if (mobile) document.activeElement.blur(); };
+const LOADING = "Loading Python... This can take a few seconds the first time.";
 const busy = yes => { $("run").disabled = $("debug-button").disabled = yes; };
 
 function showLoadError(data) {
@@ -416,7 +490,7 @@ const stepper = makeDebugger({
   editor, runTests, hasBreakpoint, box: $("debug"),
   drawResult: (t, r, number) => resultCard(t, r, number, false),
   onOpen: index => startDebug(index),
-  onClose: () => { $("results").hidden = false; $("right").classList.remove("debugging"); editor.refresh(); },
+  onClose: () => { $("results").hidden = false; editor.refresh(); },
 });
 $("debug").querySelector(".tools").after(el("div", "legend", "In the code:", el("span", "line-next", "runs next"), el("span", "line-ran", "just ran"),
   el("span", "line-leaves", "returns"), el("span", "line-bad", "error"), "  Click a line number to add a breakpoint."));
@@ -426,14 +500,15 @@ async function startDebug(index) {
   if (index === undefined) index = Math.max(0, (lastRun || []).findIndex(r => !r.ok));
   const q = current;
   busy(true);
+  hideKeyboard();
+  showTab("code");
   try {
-    if (!stepper.isOpen()) $("results").textContent = "Loading Python...";
-    await workerReady;
+    if (!stepper.isOpen()) $("results").textContent = LOADING;
+    await needPython();
     if (q !== current) return;
     clearRan();
     $("results").textContent = "Press Run tests to see the results here.";
     $("results").hidden = true;
-    $("right").classList.add("debugging");
     editor.refresh();
     const problem = await stepper.start(q, index);
     if (!problem || q !== current) return;
@@ -442,12 +517,101 @@ async function startDebug(index) {
   } catch (err) {
     stepper.close();
     $("results").textContent = "Could not run: " + err.message;
-    worker.terminate();
-    startWorker();
+    resetWorker();
   } finally {
     busy(false);
   }
 }
+
+// ---- Layout ----
+// On small screens you see the question or the code, not both.
+function showTab(name) {
+  document.body.classList.toggle("show-code", name === "code");
+  $("tab-question").setAttribute("aria-selected", name !== "code");
+  $("tab-code").setAttribute("aria-selected", name === "code");
+  editor.refresh();
+}
+$("tab-question").onclick = () => showTab("question");
+$("tab-code").onclick = () => showTab("code");
+
+// Makes a bar resize the panel next to it. name() is the CSS variable with the size in percent. sign is 1 when
+// the panel comes before the bar, and -1 when it comes after.
+const sizes = stored("sizes", "{}");
+for (const k in sizes) document.body.style.setProperty(k, sizes[k] + "%");
+function makeBar(bar, name, sign, normal) {
+  const box = bar.parentElement, panel = () => sign > 0 ? bar.previousElementSibling : $("debug").contains(bar) ? bar.nextElementSibling : $("debug").hidden ? $("results") : $("debug");
+  const across = () => getComputedStyle(box).flexDirection === "row";
+  const total = () => across() ? box.clientWidth : box.clientHeight;
+  const size = () => { const r = panel().getBoundingClientRect(); return across() ? r.width : r.height; };
+  const set = percent => {
+    sizes[name()] = Math.round(Math.max(15, Math.min(85, percent)) * 10) / 10;
+    document.body.style.setProperty(name(), sizes[name()] + "%");
+    bar.setAttribute("aria-valuenow", Math.round(sizes[name()]));
+    editor.refresh();
+  };
+  const save = () => { localStorage.sizes = JSON.stringify(sizes); };
+  bar.tabIndex = 0;
+  bar.title = "Drag to resize. Double-click for the normal size.";
+  bar.setAttribute("role", "separator");
+  bar.setAttribute("aria-valuemin", 15);
+  bar.setAttribute("aria-valuemax", 85);
+  bar.setAttribute("aria-valuenow", normal);
+  bar.onmousedown = e => e.preventDefault();  // keeps the focus, so the debugger keys still work after a drag
+  bar.onpointerdown = e => {
+    if (e.button) return;
+    e.preventDefault();
+    bar.setPointerCapture(e.pointerId);
+    const from = across() ? e.clientX : e.clientY, before = size();
+    bar.classList.add("active");
+    document.body.classList.add("dragging");
+    bar.onpointermove = m => set((before + sign * ((across() ? m.clientX : m.clientY) - from)) / total() * 100);
+    bar.onlostpointercapture = () => {
+      bar.onpointermove = bar.onlostpointercapture = null;
+      bar.classList.remove("active");
+      document.body.classList.remove("dragging");
+      save();
+    };
+  };
+  bar.onkeydown = e => {
+    const by = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[e.key];
+    if (!by) return;
+    e.preventDefault();
+    set(size() / total() * 100 + sign * by * 3);
+    save();
+  };
+  bar.ondblclick = () => {
+    delete sizes[name()];
+    document.body.style.removeProperty(name());
+    bar.setAttribute("aria-valuenow", normal);
+    editor.refresh();
+    save();
+  };
+}
+makeBar($("bar-left"), () => "--left", 1, 42);
+makeBar($("bar-output"), () => $("debug").hidden ? "--results" : "--debug", -1, 40);
+makeBar($("debug").querySelector(".bar"), () => "--side", -1, 32);
+
+// iPhones do not shrink the page when the keyboard opens, so set the height by hand.
+if (mobile && window.visualViewport) {
+  const fit = () => {
+    if (visualViewport.scale > 1.01) return;  // zoomed in with two fingers
+    document.body.style.height = visualViewport.height + "px";
+    scrollTo(0, 0);
+    editor.refresh();
+  };
+  visualViewport.addEventListener("resize", fit);
+}
+addEventListener("resize", () => editor.refresh());
+
+$("insert").onclick = () => {
+  const solution = text(current.solution), now = editor.getValue();
+  if (now.trim() && now !== solution && !confirm("The editor already has code. Replace it with the solution?")) return;
+  stepper.close();
+  if (now !== solution) editor.setValue(solution);
+  lastRun = null;
+  $("results").textContent = "The solution is in the editor. Press Run tests or Debug. To get your own code back, click in the editor and press Ctrl+Z (Cmd+Z on a Mac).";
+  showTab("code");
+};
 
 function step(n) {
   const next = shown()[shown().indexOf(current) + n];
@@ -570,7 +734,7 @@ $("form").onsubmit = async e => {
     $("save").disabled = true;
     busy(true);
     try {
-      await workerReady;
+      await needPython();
       const data = await runTests(text(q.solution), q.tests);
       const bad = data.results.findIndex(r => !r.ok);
       if (data.load_error) return say("Not saved. The solution did not load:\n" + data.load_error);
@@ -664,6 +828,8 @@ fetch("questions.json", {cache: "no-cache"}).then(r => r.json()).then(list => {
   rebuild();
   if (!shown().length) hidden.clear();
   refresh(localStorage.last);
+  showTab("question");
+  if (crashed) $("results").textContent = "Last time, this page closed while Python was loading. Your device may be low on memory. Close other tabs or apps before you press Run tests. Your code is saved.";
 });
 </script>
 </body>

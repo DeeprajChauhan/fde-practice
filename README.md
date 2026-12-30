@@ -37,7 +37,7 @@ When there is an error:
 - An error while a test runs: Continue stops there, with the values at that moment. The next steps show if an `except` catches it or if it goes up to the caller.
 - An endless loop: Python is stopped after 10 seconds. You can still replay the steps up to that point.
 
-Limits: the first 5,000 steps (or 5 seconds) are recorded, and big values are cut short. Code outside functions runs before the test, so it is not stepped through.
+Limits: the first 5,000 steps (1,500 on phones and tablets, and 5 seconds at most) are recorded, and big values are cut short. Code outside functions runs before the test, so it is not stepped through.
 
 ## Add questions and topics
 
@@ -46,6 +46,14 @@ Changes stay in your browser. To keep them for good, click **Download questions.
 
 You can also edit `questions.json` directly. A module exists as soon as one question uses its name.
 A question with an empty `tests` list (`[]`) has no code: the app shows notes and a sample answer instead.
+
+## Panels, phones and tablets
+
+Drag the bars between the panels to resize them, or use the arrow keys on a bar. Double-click a bar for the normal size. The sizes are kept in your browser.
+
+On small screens, two tabs switch between the question and the code. On phones and tablets, Python starts at your first run and stops when you leave the page, and the debugger records at most 1,500 steps. This saves memory, because the browser can close a page that uses too much.
+
+**Insert solution** (under **Show solution**) puts the solution in the editor. It asks first if there is code in the editor.
 
 ## Run it on your computer
 

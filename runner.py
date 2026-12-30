@@ -164,7 +164,7 @@ def lines_run(found):
 
 
 def run_one(test, names, code, debug=None):
-    """debug is None, or (globals of the solution, function that sends a message) to record every step."""
+    """debug is None, or (globals of the solution, function that sends a message, small device or not) to record every step."""
     printed, lines = io.StringIO(), set()
     result = {"ok": False}
     if "raises" not in test:
@@ -186,7 +186,7 @@ def run_one(test, names, code, debug=None):
             pass
         try:
             if debug:
-                got = plain(tracer.record(code, names, debug[0], printed, debug[1], run))
+                got = plain(tracer.record(code, names, debug[0], printed, debug[1], run, debug[2]))
             else:
                 with lines_run(lines):
                     got = plain(run())
@@ -224,6 +224,6 @@ def start(job, post):
     except BaseException as exc:
         send({"load_error": explain(exc, code), "line": error_line(exc)})
         return
-    debug = (module.__dict__, send) if job.get("debug") else None
+    debug = (module.__dict__, send, job.get("small", False)) if job.get("debug") else None
     for test in job["tests"]:
         send(run_one(test, {"run_async": run_async, **module.__dict__}, code, debug))

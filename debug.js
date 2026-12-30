@@ -227,7 +227,7 @@ function makeDebugger(page) {
       button("restart", "Restart", "Go back to the first step (R)", () => go(0)),
       speed, el("span", "space"), button("close", "Close", "Close the debugger and edit your code (Esc)", close)),
     el("div", "row", slider, counter), notice,
-    el("div", "columns", el("div", "", story, variables), side));
+    el("div", "columns", el("div", "", story, variables), Object.assign(el("div", "bar"), {ariaLabel: "Width of the list of calls"}), side));
   slider.oninput = () => { const p = Number(slider.value); pause(); go(p); };
   picker.onchange = () => page.onOpen(Number(picker.value));
 
@@ -523,7 +523,7 @@ function makeDebugger(page) {
   // Keys work anywhere on the page, but not in form fields or while Admin is open.
   document.addEventListener("keydown", e => {
     if (!on || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
-    if (["SELECT", "INPUT"].includes(e.target.tagName)) return;
+    if (["SELECT", "INPUT"].includes(e.target.tagName) || e.target.classList.contains("bar")) return;
     const name = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (!name || (recording && name !== "close")) return;
     e.preventDefault();
