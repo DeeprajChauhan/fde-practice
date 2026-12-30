@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FDE Practice</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.css">
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column;
+         background: #161616; color: #ddd; font: 15px/1.5 system-ui, sans-serif; }
+  header { display: flex; gap: 8px; padding: 8px 12px; align-items: center; border-bottom: 1px solid #333; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #left { width: 42%; min-width: 280px; max-width: 75%; padding: 4px 20px 20px;
+          overflow: auto; resize: horizontal; border-right: 1px solid #333; }
+  #right { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #editor { flex: 3; min-height: 0; }
+  #results { flex: 2; overflow: auto; padding: 10px 16px; border-top: 1px solid #333; }
+  .CodeMirror { height: 100%; font-size: 14px; }
+  button, select { background: #2a2a2a; color: #ddd; border: 1px solid #444; border-radius: 6px;
+                   padding: 6px 12px; font: inherit; cursor: pointer; }
+  select { max-width: 380px; }
+  #run { background: #1f7a3f; border-color: #1f7a3f; color: #fff; }
+  .space { flex: 1; }
+  .muted { color: #999; font-size: 13px; }
+  pre { background: #222; padding: 10px; border-radius: 6px; margin: 6px 0 14px;
+        white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+  #description { white-space: pre-wrap; }
+  .pass { color: #4cc77a; } .fail { color: #ff7b72; }
+  @media (max-width: 800px) {
+    body { height: auto; } header { flex-wrap: wrap; } main { flex-direction: column; }
+    #left { width: 100%; max-width: none; resize: none; } #editor { flex: none; height: 50vh; } #results { min-height: 30vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <select id="picker" aria-label="Question"></select>
+  <button id="prev">Prev</button>
+  <button id="next">Next</button>
+  <span class="space"></span>
+  <button id="timer" title="Click to start, click again to reset">Start timer</button>
+  <button id="reset">Reset code</button>
+  <button id="run" title="Ctrl+Enter or Cmd+Enter">Run tests</button>
+</header>
+<main>
+  <section id="left">
+    <h2 id="title"></h2>
+    <div class="muted">Clarify → example → brute force → improve → code → test → complexity</div>
+    <p id="description"></p>
+    <h4>Examples</h4>
+    <div id="examples"></div>
+    <button id="toggle">Show solution</button>
+    <div id="answer" hidden><p id="notes"></p><pre id="solution"></pre></div>
+  </section>
+  <section id="right">
+    <div id="editor"></div>
+    <div id="results"></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const text = lines => (lines || []).join("\n");
+let questions = [], current = null, ticking = null;
+
+const editor = CodeMirror($("editor"), {
+  mode: "python", theme: "material-darker", lineNumbers: true, indentUnit: 4,
+  extraKeys: {
+    Tab: cm => cm.somethingSelected() ? cm.indentSelection("add") : cm.execCommand("insertSoftTab"),
+    "Shift-Tab": "indentLess", "Ctrl-Enter": run, "Cmd-Enter": run,
+  },
+});
+// Your code and solved ticks are kept in this browser.
+editor.on("change", () => { if (current) localStorage["code:" + current.id] = editor.getValue(); });
+
+function add(parent, tag, content, cls) {
+  const el = document.createElement(tag);
+  el.textContent = content;
+  if (cls) el.className = cls;
+  parent.append(el);
+}
+const showCall = t => text([...(t.setup || []), t.call]);
+const showExpected = t => t.raises ? "raises " + t.raises : python(t.expected);
+function python(v) {  // show JSON values the way Python prints them
+  if (v === null) return "None";
+  if (v === true) return "True";
+  if (v === false) return "False";
+  if (Array.isArray(v)) return `[${v.map(python).join(", ")}]`;
+  if (typeof v === "object") return `{${Object.entries(v).map(([k, x]) => `${python(k)}: ${python(x)}`).join(", ")}}`;
+  return typeof v === "string" ? `'${v}'` : String(v);
+}
+
+function fillPicker() {
+  $("picker").innerHTML = "";
+  for (const group of new Set(questions.map(q => q.group))) {
+    const box = document.createElement("optgroup");
+    box.label = group;
+    for (const q of questions.filter(q => q.group === group)) {
+      const done = localStorage["solved:" + q.id] ? "✓ " : "";
+      box.append(new Option(`${done}${q.id}. ${q.title} (${q.difficulty})`, q.id));
+    }
+    $("picker").append(box);
+  }
+  if (current) $("picker").value = current.id;
+}
+
+function open(q) {
+  current = null;                       // so loading code is not saved as an edit
+  editor.setValue(localStorage["code:" + q.id] ?? text(q.starter));
+  editor.clearHistory();
+  current = q;
+  localStorage.last = q.id;
+  $("picker").value = q.id;
+  $("title").textContent = `${q.id}. ${q.title} (${q.difficulty})`;
+  $("description").textContent = text(q.description);
+  $("examples").innerHTML = "";
+  for (const t of q.tests.slice(0, 2)) add($("examples"), "pre", `${showCall(t)}\n→ ${showExpected(t)}`);
+  $("notes").textContent = text(q.notes);
+  $("solution").textContent = text(q.solution);
+  showAnswer(false);
+  $("results").innerHTML = "";
+  add($("results"), "div", "Run your code to see results here.", "muted");
+  $("left").scrollTop = 0;
+}
+
+function showAnswer(show) {
+  $("answer").hidden = !show;
+  $("toggle").textContent = show ? "Hide solution" : "Show solution";
+}
+
+// Python runs in a worker. If it takes too long, we stop that worker and start a new one.
+const TIME_LIMIT = 10;  // seconds
+let worker, workerReady;
+function startWorker() {
+  worker = new Worker("worker.js", {type: "module"});
+  workerReady = new Promise((ok, fail) => {
+    worker.onmessage = e => e.data.ready ? ok() : fail(new Error(e.data.fatal));
+    worker.onerror = () => fail(new Error("Python did not load. Are you online?"));
+  });
+  workerReady.catch(() => {});  // shown when you press Run
+}
+startWorker();
+
+function runTests(code, tests) {
+  return new Promise(resolve => {
+    const results = [];
+    const finish = extra => { clearTimeout(limit); resolve({results, ...extra}); };
+    const stop = error => { worker.terminate(); startWorker(); results.push({ok: false, error}); finish(); };
+    const limit = setTimeout(() => stop(`Stopped after ${TIME_LIMIT} seconds. Endless loop, or too slow?`), TIME_LIMIT * 1000);
+    worker.onmessage = ({data}) => {
+      if (data.done) finish();
+      else if (data.fatal) stop(data.fatal);
+      else if (data.load_error) finish({load_error: data.load_error});
+      else results.push(data);
+    };
+    worker.postMessage(JSON.stringify({code, tests}));
+  });
+}
+
+async function run() {
+  if (!current || $("run").disabled) return;
+  const q = current, box = $("results");
+  $("run").disabled = true;
+  box.textContent = "Loading Python...";
+  try {
+    await workerReady;
+    box.textContent = "Running...";
+    const data = await runTests(editor.getValue(), q.tests);
+    if (q === current) showResults(q, data);
+  } catch (err) {
+    box.textContent = "Could not run: " + err.message;
+    worker.terminate();
+    startWorker();
+  } finally {
+    $("run").disabled = false;
+  }
+}
+
+function showResults(q, data) {
+  const box = $("results");
+  box.innerHTML = "";
+  if (data.load_error) {
+    add(box, "strong", "Your code did not load", "fail");
+    add(box, "pre", data.load_error);
+    return;
+  }
+  const passed = data.results.filter(r => r.ok).length, all = passed === q.tests.length;
+  add(box, "strong", `${passed} of ${q.tests.length} tests passed`, all ? "pass" : "fail");
+  data.results.forEach((r, i) => {
+    const t = q.tests[i];
+    add(box, "div", `${r.ok ? "✓ Pass" : "✗ Fail"}: test ${i + 1}`, r.ok ? "pass" : "fail");
+    const lines = [];
+    if (!r.ok) lines.push(showCall(t), "Expected: " + showExpected(t));
+    if (!r.ok && r.got !== undefined) lines.push("Got:      " + r.got);
+    if (r.error) lines.push(r.error);
+    if (r.printed) lines.push("Printed:\n" + r.printed);
+    if (lines.length) add(box, "pre", text(lines));
+  });
+  if (all) { localStorage["solved:" + q.id] = "1"; fillPicker(); }
+}
+
+function step(n) {
+  const i = questions.indexOf(current) + n;
+  if (questions[i]) open(questions[i]);
+}
+
+$("picker").onchange = e => open(questions.find(q => q.id === e.target.value));
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("run").onclick = run;
+$("toggle").onclick = () => showAnswer($("answer").hidden);
+$("reset").onclick = () => { if (confirm("Replace your code with the starter code?")) editor.setValue(text(current.starter)); };
+$("timer").onclick = () => {
+  if (ticking) { clearInterval(ticking); ticking = null; $("timer").textContent = "Start timer"; return; }
+  const start = Date.now();
+  const tick = () => {
+    const s = Math.floor((Date.now() - start) / 1000);
+    $("timer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+  tick();
+  ticking = setInterval(tick, 1000);
+};
+
+fetch("questions.json", {cache: "no-cache"}).then(r => r.json()).then(list => {
+  questions = list;
+  fillPicker();
+  open(questions.find(q => q.id === localStorage.last) || questions[0]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2211 @@
+[
+  {
+    "id": "C1",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "group": "Google-style coding",
+    "description": [
+      "Given a list of integers nums and an integer target, return the indices of the two numbers that add up to target.",
+      "",
+      "Return the indices in any order. Return [] if there is no such pair. You may not use the same element twice."
+    ],
+    "starter": [
+      "def two_sum(nums, target):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "sorted(two_sum([2, 7, 11, 15], 9))", "expected": [0, 1]},
+      {"call": "sorted(two_sum([3, 2, 4], 6))", "expected": [1, 2]},
+      {"call": "sorted(two_sum([3, 3], 6))", "expected": [0, 1]},
+      {"call": "two_sum([1, 2, 3], 100)", "expected": []},
+      {"call": "sorted(two_sum([-5, 1, 8, -3], -8))", "expected": [0, 3]}
+    ],
+    "notes": [
+      "Time O(n), space O(n). Follow-up: if the list is sorted, use two pointers for O(1) space."
+    ],
+    "solution": [
+      "def two_sum(nums, target):",
+      "    seen = {}",
+      "    for i, x in enumerate(nums):",
+      "        if target - x in seen:",
+      "            return [seen[target - x], i]",
+      "        seen[x] = i",
+      "    return []"
+    ]
+  },
+  {
+    "id": "C2",
+    "title": "Minimum Cars / Meeting Rooms",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "You get a list of rental requests as (start, end) pairs. Return the smallest number of cars needed to serve all of them.",
+      "",
+      "A car returned at time t can be used for a request that starts at t."
+    ],
+    "starter": [
+      "def min_cars(requests):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "min_cars([(0, 30), (5, 10), (15, 20)])", "expected": 2},
+      {"call": "min_cars([(1, 5), (5, 9)])", "expected": 1},
+      {"call": "min_cars([])", "expected": 0},
+      {"call": "min_cars([(9, 12), (1, 4), (2, 6), (3, 5)])", "expected": 3},
+      {"call": "min_cars([(1, 10), (2, 3), (3, 4), (4, 5)])", "expected": 2}
+    ],
+    "notes": [
+      "Sort by start. A min-heap holds the end times of busy cars. O(n log n).",
+      "In the interview, ask if an end at time t frees the car for a start at t."
+    ],
+    "solution": [
+      "import heapq",
+      "",
+      "def min_cars(requests):",
+      "    ends = []",
+      "    for start, end in sorted(requests):",
+      "        if ends and ends[0] <= start:",
+      "            heapq.heapreplace(ends, end)",
+      "        else:",
+      "            heapq.heappush(ends, end)",
+      "    return len(ends)"
+    ]
+  },
+  {
+    "id": "C3",
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Decode a string where k[text] means text repeated k times. Brackets can be nested, and k can have more than one digit. The input is always valid."
+    ],
+    "starter": [
+      "def decode_string(s):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "decode_string(\"3[a2[c]]\")", "expected": "accaccacc"},
+      {"call": "decode_string(\"2[abc]3[cd]ef\")", "expected": "abcabccdcdcdef"},
+      {"call": "decode_string(\"abc\")", "expected": "abc"},
+      {"call": "decode_string(\"10[x]\")", "expected": "xxxxxxxxxx"},
+      {"call": "decode_string(\"\")", "expected": ""}
+    ],
+    "notes": [
+      "Use a stack. Time grows with the output length. Follow-up: cap the output size so it cannot use up all memory."
+    ],
+    "solution": [
+      "def decode_string(s):",
+      "    stack, cur, num = [], \"\", 0",
+      "    for ch in s:",
+      "        if ch.isdigit():",
+      "            num = num * 10 + int(ch)",
+      "        elif ch == \"[\":",
+      "            stack.append((cur, num))",
+      "            cur, num = \"\", 0",
+      "        elif ch == \"]\":",
+      "            prev, k = stack.pop()",
+      "            cur = prev + cur * k",
+      "        else:",
+      "            cur += ch",
+      "    return cur"
+    ]
+  },
+  {
+    "id": "C4",
+    "title": "Weighted Job Scheduling",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "Each job is (start, end, profit). Pick jobs that do not overlap so that total profit is as large as possible. Return that profit.",
+      "",
+      "A job may start at the exact time another one ends."
+    ],
+    "starter": [
+      "def max_profit(jobs):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "max_profit([(1, 3, 50), (2, 4, 10), (3, 5, 40), (3, 6, 70)])", "expected": 120},
+      {"call": "max_profit([(1, 2, 50), (3, 5, 20), (6, 19, 100), (2, 100, 200)])", "expected": 250},
+      {"call": "max_profit([])", "expected": 0},
+      {"call": "max_profit([(1, 10, 5), (2, 3, 4), (4, 5, 4)])", "expected": 8},
+      {"call": "max_profit([(1, 10, 50), (2, 3, 4), (4, 5, 4)])", "expected": 50}
+    ],
+    "notes": [
+      "Sort by end time. dp[i] is the best profit using the first i jobs. Binary search finds the last job that fits. O(n log n)."
+    ],
+    "solution": [
+      "import bisect",
+      "",
+      "def max_profit(jobs):",
+      "    jobs = sorted(jobs, key=lambda j: j[1])",
+      "    ends, dp = [], [0]",
+      "    for start, end, profit in jobs:",
+      "        i = bisect.bisect_right(ends, start)",
+      "        dp.append(max(dp[-1], dp[i] + profit))",
+      "        ends.append(end)",
+      "    return dp[-1]"
+    ]
+  },
+  {
+    "id": "C5",
+    "title": "Earliest Time Everyone Is Connected",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "There are n people, numbered 0 to n-1. Each log is (time, a, b): at that time, a and b became connected. Connections carry over: if a knows b and b knows c, all three are in one group.",
+      "",
+      "Return the first time when all n people are in one group, or -1 if that never happens. Logs may be out of order. Assume n is at least 2."
+    ],
+    "starter": [
+      "def earliest_connected(n, logs):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "earliest_connected(4, [(1, 0, 1), (2, 1, 2), (3, 0, 2), (4, 2, 3)])", "expected": 4},
+      {"call": "earliest_connected(3, [(1, 0, 1)])", "expected": -1},
+      {"call": "earliest_connected(3, [(9, 1, 2), (4, 0, 1)])", "expected": 9},
+      {"call": "earliest_connected(2, [(7, 0, 1), (8, 0, 1)])", "expected": 7}
+    ],
+    "notes": [
+      "Sort the logs, then use union-find and stop when one group is left. O(m log m)."
+    ],
+    "solution": [
+      "class DSU:",
+      "    def __init__(self, n):",
+      "        self.p = list(range(n))",
+      "        self.size = [1] * n",
+      "        self.count = n",
+      "",
+      "    def find(self, x):",
+      "        while self.p[x] != x:",
+      "            self.p[x] = self.p[self.p[x]]",
+      "            x = self.p[x]",
+      "        return x",
+      "",
+      "    def union(self, a, b):",
+      "        a, b = self.find(a), self.find(b)",
+      "        if a == b:",
+      "            return False",
+      "        if self.size[a] < self.size[b]:",
+      "            a, b = b, a",
+      "        self.p[b] = a",
+      "        self.size[a] += self.size[b]",
+      "        self.count -= 1",
+      "        return True",
+      "",
+      "def earliest_connected(n, logs):",
+      "    dsu = DSU(n)",
+      "    for t, a, b in sorted(logs):",
+      "        dsu.union(a, b)",
+      "        if dsu.count == 1:",
+      "            return t",
+      "    return -1"
+    ]
+  },
+  {
+    "id": "C6",
+    "title": "First Removal That Disconnects the Graph",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "A graph has n nodes (0 to n-1) and a list of edges (a, b). removals is a list of different edge indices, removed one by one in that order.",
+      "",
+      "Return the position in removals of the first removal that leaves the graph disconnected. Return -1 if it stays connected.",
+      "",
+      "If the graph was never connected in the first place, also return -1. In a real interview, ask about that case.",
+      "",
+      "The union-find class from C5 is given."
+    ],
+    "starter": [
+      "class DSU:",
+      "    def __init__(self, n):",
+      "        self.p = list(range(n))",
+      "        self.size = [1] * n",
+      "        self.count = n",
+      "",
+      "    def find(self, x):",
+      "        while self.p[x] != x:",
+      "            self.p[x] = self.p[self.p[x]]",
+      "            x = self.p[x]",
+      "        return x",
+      "",
+      "    def union(self, a, b):",
+      "        a, b = self.find(a), self.find(b)",
+      "        if a == b:",
+      "            return False",
+      "        if self.size[a] < self.size[b]:",
+      "            a, b = b, a",
+      "        self.p[b] = a",
+      "        self.size[a] += self.size[b]",
+      "        self.count -= 1",
+      "        return True",
+      "",
+      "",
+      "def first_disconnecting_removal(n, edges, removals):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "first_disconnecting_removal(3, [(0, 1), (1, 2), (0, 2)], [0, 1])", "expected": 1},
+      {"call": "first_disconnecting_removal(3, [(0, 1), (1, 2), (0, 2)], [0])", "expected": -1},
+      {"call": "first_disconnecting_removal(3, [(0, 1), (1, 2)], [1, 0])", "expected": 0},
+      {"call": "first_disconnecting_removal(4, [(0, 1), (2, 3)], [0])", "expected": -1},
+      {"call": "first_disconnecting_removal(4, [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)], [4, 0, 2, 1])", "expected": 2}
+    ],
+    "notes": [
+      "Go backwards in time, so each removal becomes a union. Close to O(n + m)."
+    ],
+    "solution": [
+      "class DSU:",
+      "    def __init__(self, n):",
+      "        self.p = list(range(n))",
+      "        self.size = [1] * n",
+      "        self.count = n",
+      "",
+      "    def find(self, x):",
+      "        while self.p[x] != x:",
+      "            self.p[x] = self.p[self.p[x]]",
+      "            x = self.p[x]",
+      "        return x",
+      "",
+      "    def union(self, a, b):",
+      "        a, b = self.find(a), self.find(b)",
+      "        if a == b:",
+      "            return False",
+      "        if self.size[a] < self.size[b]:",
+      "            a, b = b, a",
+      "        self.p[b] = a",
+      "        self.size[a] += self.size[b]",
+      "        self.count -= 1",
+      "        return True",
+      "",
+      "",
+      "def first_disconnecting_removal(n, edges, removals):",
+      "    dsu = DSU(n)",
+      "    removed = set(removals)",
+      "    for i, (a, b) in enumerate(edges):",
+      "        if i not in removed:",
+      "            dsu.union(a, b)",
+      "    if dsu.count == 1:",
+      "        return -1",
+      "    for pos in range(len(removals) - 1, -1, -1):",
+      "        dsu.union(*edges[removals[pos]])",
+      "        if dsu.count == 1:",
+      "            return pos",
+      "    return -1             # never connected, even at the start"
+    ]
+  },
+  {
+    "id": "C7",
+    "title": "Merge Subsequences Into One Order",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Each list in seqs shows items in the order they must appear. Return one list with every item once that respects all the lists. Return [] if that is impossible because of a cycle.",
+      "",
+      "If several orders work, any of them is fine."
+    ],
+    "starter": [
+      "def merge_orders(seqs):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "merge_orders([[\"a\", \"b\", \"c\"], [\"b\", \"c\", \"d\"]])", "expected": ["a", "b", "c", "d"]},
+      {"call": "merge_orders([[\"a\", \"b\"], [\"b\", \"a\"]])", "expected": []},
+      {
+        "setup": [
+          "seqs = [[\"a\", \"c\"], [\"b\", \"c\"], [\"c\", \"d\"]]",
+          "def valid(out, seqs):",
+          "    items = {x for s in seqs for x in s}",
+          "    return sorted(out) == sorted(items) and all(",
+          "        out.index(a) < out.index(b) for s in seqs for a, b in zip(s, s[1:]))"
+        ],
+        "call": "valid(merge_orders(seqs), seqs)",
+        "expected": true
+      },
+      {"call": "merge_orders([[\"x\"]])", "expected": ["x"]},
+      {"call": "merge_orders([[\"a\", \"b\"], [\"b\", \"c\"], [\"c\", \"a\"]])", "expected": []}
+    ],
+    "notes": [
+      "Topological sort. O(V + E).",
+      "Follow-up: the order is unique only if the queue never holds more than one item. Same pattern as Course Schedule."
+    ],
+    "solution": [
+      "from collections import deque, defaultdict",
+      "",
+      "def merge_orders(seqs):",
+      "    graph, indeg = defaultdict(set), {}",
+      "    for s in seqs:",
+      "        for x in s:",
+      "            indeg.setdefault(x, 0)",
+      "        for a, b in zip(s, s[1:]):",
+      "            if b not in graph[a]:",
+      "                graph[a].add(b)",
+      "                indeg[b] += 1",
+      "    q = deque(x for x in indeg if indeg[x] == 0)",
+      "    out = []",
+      "    while q:",
+      "        x = q.popleft()",
+      "        out.append(x)",
+      "        for y in graph[x]:",
+      "            indeg[y] -= 1",
+      "            if indeg[y] == 0:",
+      "                q.append(y)",
+      "    return out if len(out) == len(indeg) else []"
+    ]
+  },
+  {
+    "id": "C8",
+    "title": "Subarrays With Exactly K Distinct Integers",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "Return how many contiguous subarrays of nums contain exactly k different integers. k is at least 1."
+    ],
+    "starter": [
+      "def subarrays_k_distinct(nums, k):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "subarrays_k_distinct([1, 2, 1, 2, 3], 2)", "expected": 7},
+      {"call": "subarrays_k_distinct([1, 2, 1, 3, 4], 3)", "expected": 3},
+      {"call": "subarrays_k_distinct([], 1)", "expected": 0},
+      {"call": "subarrays_k_distinct([5, 5, 5], 1)", "expected": 6},
+      {"call": "subarrays_k_distinct([1, 2], 3)", "expected": 0}
+    ],
+    "notes": [
+      "exactly(k) = at_most(k) - at_most(k - 1). Each at_most is a sliding window. O(n)."
+    ],
+    "solution": [
+      "from collections import defaultdict",
+      "",
+      "def subarrays_k_distinct(nums, k):",
+      "    def at_most(limit):",
+      "        count, left, total = defaultdict(int), 0, 0",
+      "        for right, x in enumerate(nums):",
+      "            count[x] += 1",
+      "            while len(count) > limit:",
+      "                count[nums[left]] -= 1",
+      "                if count[nums[left]] == 0:",
+      "                    del count[nums[left]]",
+      "                left += 1",
+      "            total += right - left + 1",
+      "        return total",
+      "    return at_most(k) - at_most(k - 1)"
+    ]
+  },
+  {
+    "id": "C9",
+    "title": "Combined People Schedule",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Each entry is (name, start, end). Return the time segments in order as (start, end, names), where names is the sorted list of people present.",
+      "",
+      "Skip gaps where nobody is present. If two touching segments have the same people, join them."
+    ],
+    "starter": [
+      "def schedule_segments(people):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "schedule_segments([(\"Ann\", 1, 5), (\"Bob\", 3, 7)])", "expected": [[1, 3, ["Ann"]], [3, 5, ["Ann", "Bob"]], [5, 7, ["Bob"]]]},
+      {"call": "schedule_segments([(\"Ann\", 1, 2), (\"Bob\", 4, 5)])", "expected": [[1, 2, ["Ann"]], [4, 5, ["Bob"]]]},
+      {"call": "schedule_segments([])", "expected": []},
+      {"call": "schedule_segments([(\"Ann\", 1, 3), (\"Ann\", 3, 6)])", "expected": [[1, 6, ["Ann"]]]},
+      {"call": "schedule_segments([(\"Bob\", 0, 4), (\"Ann\", 0, 4)])", "expected": [[0, 4, ["Ann", "Bob"]]]}
+    ],
+    "notes": [
+      "Sweep line over start and end events. O(n log n) to sort, plus the output size."
+    ],
+    "solution": [
+      "def schedule_segments(people):",
+      "    events = {}",
+      "    for name, s, e in people:",
+      "        events.setdefault(s, []).append((name, 1))",
+      "        events.setdefault(e, []).append((name, -1))",
+      "    active, out, prev = {}, [], None",
+      "    for t in sorted(events):",
+      "        if active:",
+      "            names = sorted(active)",
+      "            if out and out[-1][1] == prev and out[-1][2] == names:",
+      "                out[-1] = (out[-1][0], t, names)",
+      "            else:",
+      "                out.append((prev, t, names))",
+      "        for name, d in events[t]:",
+      "            active[name] = active.get(name, 0) + d",
+      "            if active[name] == 0:",
+      "                del active[name]",
+      "        prev = t",
+      "    return out"
+    ]
+  },
+  {
+    "id": "C10",
+    "title": "Top K Largest Files",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "files gives (path, size) pairs and may be a stream too big to hold in memory. Return the k largest as (path, size), biggest first. Sizes are all different."
+    ],
+    "starter": [
+      "def top_k_files(files, k=10):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "top_k_files([(\"a\", 5), (\"b\", 9), (\"c\", 1), (\"d\", 7)], 2)", "expected": [["b", 9], ["d", 7]]},
+      {"call": "top_k_files(iter([(\"a\", 1), (\"b\", 2)]), 5)", "expected": [["b", 2], ["a", 1]]},
+      {"call": "top_k_files([], 3)", "expected": []},
+      {"call": "top_k_files([(\"a\", 1)], 0)", "expected": []},
+      {"call": "top_k_files(((str(i), i) for i in range(1000)), 3)", "expected": [["999", 999], ["998", 998], ["997", 997]]}
+    ],
+    "notes": [
+      "Keep a min-heap of size k. O(n log k) time, O(k) space. Follow-up: across many machines, take the top k on each and merge."
+    ],
+    "solution": [
+      "import heapq",
+      "",
+      "def top_k_files(files, k=10):",
+      "    \"\"\"files: iterable of (path, size); works on a stream.\"\"\"",
+      "    heap = []",
+      "    for path, size in files:",
+      "        if len(heap) < k:",
+      "            heapq.heappush(heap, (size, path))",
+      "        elif k and size > heap[0][0]:",
+      "            heapq.heapreplace(heap, (size, path))",
+      "    return [(p, s) for s, p in sorted(heap, reverse=True)]"
+    ]
+  },
+  {
+    "id": "C11",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Build a cache that holds at most capacity items (capacity is at least 1).",
+      "",
+      "get(key) returns the value, or -1 if the key is missing.",
+      "put(key, value) adds or updates a key. If the cache is now over capacity, remove the least recently used key.",
+      "",
+      "Both get and put count as using a key. Both should be O(1)."
+    ],
+    "starter": [
+      "class LRUCache:",
+      "    def __init__(self, capacity):",
+      "        pass",
+      "",
+      "    def get(self, key):",
+      "        pass",
+      "",
+      "    def put(self, key, value):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "c = LRUCache(2)",
+          "c.put(1, 1)",
+          "c.put(2, 2)",
+          "c.get(1)",
+          "c.put(3, 3)"
+        ],
+        "call": "[c.get(1), c.get(2), c.get(3)]",
+        "expected": [
+          1,
+          -1,
+          3
+        ]
+      },
+      {
+        "setup": [
+          "c = LRUCache(2)",
+          "c.put(\"a\", 1)",
+          "c.put(\"b\", 2)",
+          "c.put(\"a\", 10)",
+          "c.put(\"c\", 3)"
+        ],
+        "call": "[c.get(\"a\"), c.get(\"b\"), c.get(\"c\")]",
+        "expected": [
+          10,
+          -1,
+          3
+        ]
+      },
+      {"call": "LRUCache(1).get(\"x\")", "expected": -1},
+      {"setup": ["c = LRUCache(1)", "c.put(1, 1)", "c.put(2, 2)"], "call": "[c.get(1), c.get(2)]", "expected": [-1, 2]}
+    ],
+    "notes": [
+      "O(1) per call. Be ready to build it by hand with a dict and a doubly linked list."
+    ],
+    "solution": [
+      "from collections import OrderedDict",
+      "",
+      "class LRUCache:",
+      "    def __init__(self, capacity):",
+      "        self.cap, self.d = capacity, OrderedDict()",
+      "",
+      "    def get(self, key):",
+      "        if key not in self.d:",
+      "            return -1",
+      "        self.d.move_to_end(key)",
+      "        return self.d[key]",
+      "",
+      "    def put(self, key, value):",
+      "        self.d[key] = value",
+      "        self.d.move_to_end(key)",
+      "        if len(self.d) > self.cap:",
+      "            self.d.popitem(last=False)"
+    ]
+  },
+  {
+    "id": "C12",
+    "title": "Logger Rate Limiter",
+    "difficulty": "Easy",
+    "group": "Google-style coding",
+    "description": [
+      "should_print(ts, msg) returns True if msg was not printed in the last 10 seconds, else False. A message printed at time t may print again at t + 10.",
+      "",
+      "Calls that return False do not count as prints. Timestamps never go down."
+    ],
+    "starter": [
+      "class Logger:",
+      "    def __init__(self):",
+      "        pass",
+      "",
+      "    def should_print(self, ts, msg):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "log = Logger()"
+        ],
+        "call": "[log.should_print(ts, m) for ts, m in [(1, \"foo\"), (2, \"bar\"), (3, \"foo\"), (11, \"foo\")]]",
+        "expected": [
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      {"setup": ["log = Logger()"], "call": "[log.should_print(ts, \"a\") for ts in [0, 9, 10, 19, 20]]", "expected": [true, false, true, false, true]}
+    ],
+    "notes": [
+      "Store the next allowed time for each message.",
+      "Follow-up: memory grows, so remove expired keys. One reported variant extends the window on every call, even rejected ones."
+    ],
+    "solution": [
+      "class Logger:",
+      "    def __init__(self):",
+      "        self.next_ok = {}",
+      "",
+      "    def should_print(self, ts, msg):",
+      "        if ts < self.next_ok.get(msg, 0):",
+      "            return False",
+      "        self.next_ok[msg] = ts + 10",
+      "        return True"
+    ]
+  },
+  {
+    "id": "C13",
+    "title": "Time-Based Key-Value Store",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "set(key, value, ts) stores a value at a time. For each key, ts always goes up.",
+      "",
+      "get(key, ts) returns the value with the latest time that is at or before ts, or \"\" if there is none."
+    ],
+    "starter": [
+      "class TimeMap:",
+      "    def __init__(self):",
+      "        pass",
+      "",
+      "    def set(self, key, value, ts):",
+      "        pass",
+      "",
+      "    def get(self, key, ts):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "m = TimeMap()",
+          "m.set(\"k\", \"a\", 1)",
+          "m.set(\"k\", \"b\", 4)"
+        ],
+        "call": "[m.get(\"k\", ts) for ts in [1, 3, 4, 5]]",
+        "expected": [
+          "a",
+          "a",
+          "b",
+          "b"
+        ]
+      },
+      {"setup": ["m = TimeMap()", "m.set(\"k\", \"a\", 5)"], "call": "m.get(\"k\", 4)", "expected": ""},
+      {"call": "TimeMap().get(\"missing\", 1)", "expected": ""}
+    ],
+    "notes": [
+      "Keep a sorted list of times per key and use binary search. set is O(1), get is O(log n)."
+    ],
+    "solution": [
+      "import bisect",
+      "from collections import defaultdict",
+      "",
+      "class TimeMap:",
+      "    def __init__(self):",
+      "        self.times = defaultdict(list)",
+      "        self.values = defaultdict(list)",
+      "",
+      "    def set(self, key, value, ts):      # ts strictly increasing per key",
+      "        self.times[key].append(ts)",
+      "        self.values[key].append(value)",
+      "",
+      "    def get(self, key, ts):",
+      "        i = bisect.bisect_right(self.times.get(key, []), ts)",
+      "        return self.values[key][i - 1] if i else \"\""
+    ]
+  },
+  {
+    "id": "C14",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "grid is a list of rows. \"1\" is land and \"0\" is water. An island is land joined up, down, left or right (not diagonally). Return the number of islands."
+    ],
+    "starter": [
+      "def num_islands(grid):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "num_islands([\"11000\", \"11000\", \"00100\", \"00011\"])", "expected": 3},
+      {"call": "num_islands([[\"1\", \"1\"], [\"0\", \"1\"]])", "expected": 1},
+      {"call": "num_islands([])", "expected": 0},
+      {"call": "num_islands([\"10\", \"01\"])", "expected": 2},
+      {"call": "num_islands([\"1\" * 200] * 200)", "expected": 1}
+    ],
+    "notes": [
+      "Visit every cell once. O(rows x columns). A loop with a stack avoids the recursion limit on big grids."
+    ],
+    "solution": [
+      "def num_islands(grid):",
+      "    if not grid:",
+      "        return 0",
+      "    R, C = len(grid), len(grid[0])",
+      "    seen, count = set(), 0",
+      "    for r in range(R):",
+      "        for c in range(C):",
+      "            if grid[r][c] != \"1\" or (r, c) in seen:",
+      "                continue",
+      "            count += 1",
+      "            stack = [(r, c)]",
+      "            seen.add((r, c))",
+      "            while stack:",
+      "                i, j = stack.pop()",
+      "                for x, y in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):",
+      "                    if 0 <= x < R and 0 <= y < C and grid[x][y] == \"1\" and (x, y) not in seen:",
+      "                        seen.add((x, y))",
+      "                        stack.append((x, y))",
+      "    return count"
+    ]
+  },
+  {
+    "id": "C15",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "h is a list of bar heights, each bar 1 wide. Return how much rain water is trapped between the bars."
+    ],
+    "starter": [
+      "def trap(h):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])", "expected": 6},
+      {"call": "trap([4, 2, 0, 3, 2, 5])", "expected": 9},
+      {"call": "trap([])", "expected": 0},
+      {"call": "trap([1, 2, 3])", "expected": 0},
+      {"call": "trap([5, 0, 5])", "expected": 5}
+    ],
+    "notes": [
+      "Water above a bar is min(tallest on the left, tallest on the right) minus the bar height.",
+      "Two pointers: always move the lower side. O(n) time, O(1) space."
+    ],
+    "solution": [
+      "def trap(h):",
+      "    l, r, lmax, rmax, water = 0, len(h) - 1, 0, 0, 0",
+      "    while l < r:",
+      "        if h[l] < h[r]:",
+      "            lmax = max(lmax, h[l])",
+      "            water += lmax - h[l]",
+      "            l += 1",
+      "        else:",
+      "            rmax = max(rmax, h[r])",
+      "            water += rmax - h[r]",
+      "            r -= 1",
+      "    return water"
+    ]
+  },
+  {
+    "id": "C16",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "Return the largest value in every window of size k as it moves across nums. k is between 1 and len(nums)."
+    ],
+    "starter": [
+      "def max_window(nums, k):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "max_window([1, 3, -1, -3, 5, 3, 6, 7], 3)", "expected": [3, 3, 5, 5, 6, 7]},
+      {"call": "max_window([4, 2], 1)", "expected": [4, 2]},
+      {"call": "max_window([9, 8, 7], 2)", "expected": [9, 8]},
+      {"call": "max_window([1, 2, 3], 3)", "expected": [3]},
+      {"call": "len(max_window(list(range(100000, 0, -1)), 50000))", "expected": 50001}
+    ],
+    "notes": [
+      "Keep a deque of indexes whose values go down. The front is the maximum. O(n). The last test is too slow for a brute-force answer."
+    ],
+    "solution": [
+      "from collections import deque",
+      "",
+      "def max_window(nums, k):",
+      "    q, out = deque(), []",
+      "    for i, x in enumerate(nums):",
+      "        while q and nums[q[-1]] <= x:",
+      "            q.pop()",
+      "        q.append(i)",
+      "        if q[0] <= i - k:",
+      "            q.popleft()",
+      "        if i >= k - 1:",
+      "            out.append(nums[q[0]])",
+      "    return out"
+    ]
+  },
+  {
+    "id": "C17",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "Return the shortest part of s that contains every character of t, counting repeats. Return \"\" if there is none. The tests have only one shortest answer."
+    ],
+    "starter": [
+      "def min_window(s, t):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "min_window(\"ADOBECODEBANC\", \"ABC\")", "expected": "BANC"},
+      {"call": "min_window(\"a\", \"aa\")", "expected": ""},
+      {"call": "min_window(\"a\", \"a\")", "expected": "a"},
+      {"call": "min_window(\"abc\", \"\")", "expected": ""},
+      {"call": "min_window(\"xaaby\", \"aab\")", "expected": "aab"}
+    ],
+    "notes": [
+      "Sliding window: grow on the right until all characters are in, then shrink from the left. O(len(s) + len(t))."
+    ],
+    "solution": [
+      "from collections import Counter",
+      "",
+      "def min_window(s, t):",
+      "    if not t:",
+      "        return \"\"",
+      "    need, missing = Counter(t), len(t)",
+      "    left, best = 0, (0, float(\"inf\"))",
+      "    for right, ch in enumerate(s):",
+      "        if need[ch] > 0:",
+      "            missing -= 1",
+      "        need[ch] -= 1",
+      "        while missing == 0:",
+      "            if right - left < best[1] - best[0]:",
+      "                best = (left, right)",
+      "            need[s[left]] += 1",
+      "            if need[s[left]] > 0:",
+      "                missing += 1",
+      "            left += 1",
+      "    return \"\" if best[1] == float(\"inf\") else s[best[0]:best[1] + 1]"
+    ]
+  },
+  {
+    "id": "C18",
+    "title": "Find Words in a Letter Grid",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "Return the words that can be spelled in the grid by moving up, down, left or right. One word may not use the same cell twice. Return each word once, in any order."
+    ],
+    "starter": [
+      "def find_words(board, words):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "board = [list(\"oaan\"), list(\"etae\"), list(\"ihkr\"), list(\"iflv\")]"
+        ],
+        "call": "sorted(find_words(board, [\"oath\", \"pea\", \"eat\", \"rain\"]))",
+        "expected": [
+          "eat",
+          "oath"
+        ]
+      },
+      {"call": "find_words([[\"a\", \"b\"], [\"c\", \"d\"]], [\"abcb\"])", "expected": []},
+      {"call": "sorted(find_words([[\"a\", \"a\"]], [\"a\", \"aa\", \"aaa\"]))", "expected": ["a", "aa"]}
+    ],
+    "notes": [
+      "Put the words in a trie so one DFS searches for all of them. Worst case O(R x C x 4 x 3^(L-1)). Pruning empty branches helps a lot."
+    ],
+    "solution": [
+      "def find_words(board, words):",
+      "    trie = {}",
+      "    for w in words:",
+      "        node = trie",
+      "        for ch in w:",
+      "            node = node.setdefault(ch, {})",
+      "        node[\"$\"] = w",
+      "    R, C, found = len(board), len(board[0]), []",
+      "",
+      "    def dfs(r, c, parent):",
+      "        ch = board[r][c]",
+      "        node = parent.get(ch)",
+      "        if node is None:",
+      "            return",
+      "        if \"$\" in node:",
+      "            found.append(node.pop(\"$\"))",
+      "        board[r][c] = \"#\"",
+      "        for x, y in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):",
+      "            if 0 <= x < R and 0 <= y < C:",
+      "                dfs(x, y, node)",
+      "        board[r][c] = ch",
+      "        if not node:",
+      "            parent.pop(ch)",
+      "",
+      "    for r in range(R):",
+      "        for c in range(C):",
+      "            dfs(r, c, trie)",
+      "    return found"
+    ]
+  },
+  {
+    "id": "C19",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Return the length of the longest run of consecutive integers (like 4, 5, 6) found in nums. The numbers can be in any order. Aim for O(n)."
+    ],
+    "starter": [
+      "def longest_consecutive(nums):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "longest_consecutive([100, 4, 200, 1, 3, 2])", "expected": 4},
+      {"call": "longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1])", "expected": 9},
+      {"call": "longest_consecutive([])", "expected": 0},
+      {"call": "longest_consecutive([1, 1, 1])", "expected": 1},
+      {"call": "longest_consecutive([-1, 0, 1])", "expected": 3}
+    ],
+    "notes": [
+      "Use a set, and only start counting at numbers with no left neighbour. O(n), since each run is walked once."
+    ],
+    "solution": [
+      "def longest_consecutive(nums):",
+      "    s, best = set(nums), 0",
+      "    for x in s:",
+      "        if x - 1 not in s:",
+      "            y = x",
+      "            while y + 1 in s:",
+      "                y += 1",
+      "            best = max(best, y - x + 1)",
+      "    return best"
+    ]
+  },
+  {
+    "id": "C20",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Return how many contiguous subarrays of nums add up to k. Numbers can be negative."
+    ],
+    "starter": [
+      "def subarray_sum(nums, k):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "subarray_sum([1, 1, 1], 2)", "expected": 2},
+      {"call": "subarray_sum([1, 2, 3], 3)", "expected": 2},
+      {"call": "subarray_sum([1, -1, 0], 0)", "expected": 3},
+      {"call": "subarray_sum([], 0)", "expected": 0},
+      {"call": "subarray_sum([3, 4, 7, 2, -3, 1, 4, 2], 7)", "expected": 4}
+    ],
+    "notes": [
+      "Prefix sums with a dict of counts. O(n). A sliding window fails here because of the negative numbers."
+    ],
+    "solution": [
+      "def subarray_sum(nums, k):",
+      "    seen, pre, total = {0: 1}, 0, 0",
+      "    for x in nums:",
+      "        pre += x",
+      "        total += seen.get(pre - k, 0)",
+      "        seen[pre] = seen.get(pre, 0) + 1",
+      "    return total"
+    ]
+  },
+  {
+    "id": "C21",
+    "title": "Network Delay Time (Dijkstra)",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "A network has n nodes, numbered 1 to n. times has (u, v, w): a signal takes w to go from u to v, one way. Weights are never negative.",
+      "",
+      "Send a signal from node k. Return the time until every node has it, or -1 if some node never gets it."
+    ],
+    "starter": [
+      "def network_delay(times, n, k):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "network_delay([(2, 1, 1), (2, 3, 1), (3, 4, 1)], 4, 2)", "expected": 2},
+      {"call": "network_delay([(1, 2, 1)], 2, 2)", "expected": -1},
+      {"call": "network_delay([], 1, 1)", "expected": 0},
+      {"call": "network_delay([(1, 2, 10), (1, 3, 1), (3, 2, 2)], 3, 1)", "expected": 3}
+    ],
+    "notes": [
+      "Dijkstra with a heap. O(E log E). It needs weights that are not negative."
+    ],
+    "solution": [
+      "import heapq",
+      "from collections import defaultdict",
+      "",
+      "def network_delay(times, n, k):",
+      "    g = defaultdict(list)",
+      "    for u, v, w in times:",
+      "        g[u].append((v, w))",
+      "    dist, pq = {}, [(0, k)]",
+      "    while pq:",
+      "        d, u = heapq.heappop(pq)",
+      "        if u in dist:",
+      "            continue",
+      "        dist[u] = d",
+      "        for v, w in g[u]:",
+      "            if v not in dist:",
+      "                heapq.heappush(pq, (d + w, v))",
+      "    return max(dist.values()) if len(dist) == n else -1"
+    ]
+  },
+  {
+    "id": "C22a",
+    "title": "Lowest Common Ancestor",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "p and q are two nodes in a binary tree. Return the lowest node that has both of them below it. A node counts as being below itself."
+    ],
+    "starter": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def lca(root, p, q):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "five = Node(5, Node(6), Node(2))",
+          "one = Node(1, Node(0), Node(8))",
+          "root = Node(3, five, one)"
+        ],
+        "call": "lca(root, five, one).val",
+        "expected": 3
+      },
+      {
+        "setup": [
+          "four = Node(4)",
+          "five = Node(5, Node(6), Node(2, None, four))",
+          "root = Node(3, five, Node(1))"
+        ],
+        "call": "lca(root, five, four).val",
+        "expected": 5
+      },
+      {"setup": ["six, two = Node(6), Node(2)", "root = Node(3, Node(5, six, two), Node(1))"], "call": "lca(root, six, two).val", "expected": 5}
+    ],
+    "notes": [
+      "O(n). For very deep trees, switch to a version without recursion."
+    ],
+    "solution": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def lca(root, p, q):",
+      "    if root in (None, p, q):",
+      "        return root",
+      "    l, r = lca(root.left, p, q), lca(root.right, p, q)",
+      "    return root if l and r else l or r"
+    ]
+  },
+  {
+    "id": "C22b",
+    "title": "Serialize a Binary Tree",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "Write serialize(root), which turns a binary tree into a string, and deserialize(data), which turns the string back into the same tree. Node values are integers. The string format is up to you."
+    ],
+    "starter": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def serialize(root):",
+      "    pass",
+      "",
+      "",
+      "def deserialize(data):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "def shape(n):",
+          "    return n and [n.val, shape(n.left), shape(n.right)]",
+          "data = serialize(Node(1, Node(2), Node(3, Node(4))))",
+          "assert isinstance(data, str), \"serialize must return a string\""
+        ],
+        "call": "shape(deserialize(data))",
+        "expected": [
+          1,
+          [
+            2,
+            null,
+            null
+          ],
+          [
+            3,
+            [
+              4,
+              null,
+              null
+            ],
+            null
+          ]
+        ]
+      },
+      {"call": "deserialize(serialize(None))", "expected": null},
+      {
+        "setup": [
+          "def shape(n):",
+          "    return n and [n.val, shape(n.left), shape(n.right)]"
+        ],
+        "call": "shape(deserialize(serialize(Node(-10, None, Node(25)))))",
+        "expected": [
+          -10,
+          null,
+          [
+            25,
+            null,
+            null
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "Write the tree in preorder and mark empty spots. O(n). For very deep trees, switch to a version without recursion."
+    ],
+    "solution": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def serialize(root):",
+      "    if not root:",
+      "        return \"#\"",
+      "    return f\"{root.val},{serialize(root.left)},{serialize(root.right)}\"",
+      "",
+      "def deserialize(data):",
+      "    it = iter(data.split(\",\"))",
+      "    def build():",
+      "        v = next(it)",
+      "        if v == \"#\":",
+      "            return None",
+      "        node = Node(int(v))",
+      "        node.left = build()",
+      "        node.right = build()",
+      "        return node",
+      "    return build()"
+    ]
+  },
+  {
+    "id": "C23",
+    "title": "Median From a Data Stream",
+    "difficulty": "Hard",
+    "group": "Google-style coding",
+    "description": [
+      "add(x) adds a number. median() returns the median of all numbers so far. With an even count, that is the average of the two middle numbers.",
+      "",
+      "median() is only called after at least one add."
+    ],
+    "starter": [
+      "class MedianFinder:",
+      "    def __init__(self):",
+      "        pass",
+      "",
+      "    def add(self, x):",
+      "        pass",
+      "",
+      "    def median(self):",
+      "        pass"
+    ],
+    "tests": [
+      {"setup": ["m = MedianFinder()"], "call": "[(m.add(x), m.median())[1] for x in [1, 2, 3]]", "expected": [1, 1.5, 2]},
+      {"setup": ["m = MedianFinder()"], "call": "[(m.add(x), m.median())[1] for x in [5, -2, 9, 9]]", "expected": [5, 1.5, 5, 7]}
+    ],
+    "notes": [
+      "Two heaps: one for the lower half, one for the upper half. add is O(log n), median is O(1)."
+    ],
+    "solution": [
+      "import heapq",
+      "",
+      "class MedianFinder:",
+      "    def __init__(self):",
+      "        self.lo, self.hi = [], []   # max-heap (negated), min-heap",
+      "",
+      "    def add(self, x):",
+      "        heapq.heappush(self.lo, -x)",
+      "        heapq.heappush(self.hi, -heapq.heappop(self.lo))",
+      "        if len(self.hi) > len(self.lo):",
+      "            heapq.heappush(self.lo, -heapq.heappop(self.hi))",
+      "",
+      "    def median(self):               # call after at least one add",
+      "        if len(self.lo) > len(self.hi):",
+      "            return -self.lo[0]",
+      "        return (-self.lo[0] + self.hi[0]) / 2"
+    ]
+  },
+  {
+    "id": "C24a",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Return the fewest coins that add up to amount, or -1 if it cannot be done. You can use each coin value as many times as you like."
+    ],
+    "starter": [
+      "def coin_change(coins, amount):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "coin_change([1, 2, 5], 11)", "expected": 3},
+      {"call": "coin_change([2], 3)", "expected": -1},
+      {"call": "coin_change([1], 0)", "expected": 0},
+      {"call": "coin_change([1, 3, 4], 6)", "expected": 2}
+    ],
+    "notes": [
+      "Dynamic programming: the best for each amount from 0 up. O(amount x coins). The last test breaks the greedy answer."
+    ],
+    "solution": [
+      "def coin_change(coins, amount):",
+      "    dp = [0] + [float(\"inf\")] * amount",
+      "    for a in range(1, amount + 1):",
+      "        for c in coins:",
+      "            if c <= a:",
+      "                dp[a] = min(dp[a], dp[a - c] + 1)",
+      "    return -1 if dp[amount] == float(\"inf\") else dp[amount]"
+    ]
+  },
+  {
+    "id": "C24b",
+    "title": "Edit Distance",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "Return the fewest single-character inserts, deletes or replaces needed to turn string a into string b."
+    ],
+    "starter": [
+      "def edit_distance(a, b):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "edit_distance(\"horse\", \"ros\")", "expected": 3},
+      {"call": "edit_distance(\"intention\", \"execution\")", "expected": 5},
+      {"call": "edit_distance(\"\", \"abc\")", "expected": 3},
+      {"call": "edit_distance(\"same\", \"same\")", "expected": 0}
+    ],
+    "notes": [
+      "Dynamic programming, keeping only one row at a time. O(m x n) time, O(n) space."
+    ],
+    "solution": [
+      "def edit_distance(a, b):",
+      "    prev = list(range(len(b) + 1))",
+      "    for i, x in enumerate(a, 1):",
+      "        cur = [i]",
+      "        for j, y in enumerate(b, 1):",
+      "            cur.append(min(prev[j] + 1, cur[-1] + 1, prev[j - 1] + (x != y)))",
+      "        prev = cur",
+      "    return prev[-1]"
+    ]
+  },
+  {
+    "id": "C25",
+    "title": "Evaluate a Prefix Expression",
+    "difficulty": "Medium",
+    "group": "Google-style coding",
+    "description": [
+      "In a prefix expression the operator comes first: \"+ 2 3\" means 2 + 3. Tokens are integers and + - * /, split by spaces. Division drops the decimal part (rounds toward zero). The input is valid and never divides by zero."
+    ],
+    "starter": [
+      "def eval_prefix(expr):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "eval_prefix(\"* + 2 3 4\")", "expected": 20},
+      {"call": "eval_prefix(\"- 10 3\")", "expected": 7},
+      {"call": "eval_prefix(\"/ -7 2\")", "expected": -3},
+      {"call": "eval_prefix(\"42\")", "expected": 42},
+      {"call": "eval_prefix(\"/ 8 - 5 3\")", "expected": 4}
+    ],
+    "notes": [
+      "Read the tokens from right to left with a stack. O(n). In the interview, ask how to handle bad input and division by zero."
+    ],
+    "solution": [
+      "def eval_prefix(expr):",
+      "    stack = []",
+      "    for tok in reversed(expr.split()):",
+      "        if tok in {\"+\", \"-\", \"*\", \"/\"}:",
+      "            a, b = stack.pop(), stack.pop()",
+      "            if tok == \"+\":",
+      "                stack.append(a + b)",
+      "            elif tok == \"-\":",
+      "                stack.append(a - b)",
+      "            elif tok == \"*\":",
+      "                stack.append(a * b)",
+      "            else:                       # truncate toward zero",
+      "                q = abs(a) // abs(b)",
+      "                stack.append(q if (a >= 0) == (b > 0) else -q)",
+      "        else:",
+      "            stack.append(int(tok))",
+      "    return stack[0]"
+    ]
+  },
+  {
+    "id": "P1",
+    "title": "Rate Limiter With User and Global Limits",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "Build a token-bucket rate limiter. Each user has a bucket, and one global bucket is shared by all. A bucket starts full, holds at most its cap, and refills at rate tokens per second.",
+      "",
+      "allow(user, cost) returns True and takes cost tokens from both buckets if both have enough. Otherwise it returns False and takes nothing from either.",
+      "",
+      "Use clock() for the time in seconds. The tests pass a fake clock."
+    ],
+    "starter": [
+      "import time",
+      "",
+      "",
+      "class RateLimiter:",
+      "    def __init__(self, user_rate, user_cap, global_rate, global_cap, clock=time.monotonic):",
+      "        pass",
+      "",
+      "    def allow(self, user, cost=1):",
+      "        pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "now = [0]",
+          "rl = RateLimiter(1, 2, 10, 100, clock=lambda: now[0])"
+        ],
+        "call": "[rl.allow(\"ann\") for _ in range(3)]",
+        "expected": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "setup": [
+          "now = [0]",
+          "rl = RateLimiter(1, 5, 1, 2, clock=lambda: now[0])"
+        ],
+        "call": "[rl.allow(\"ann\"), rl.allow(\"bob\"), rl.allow(\"cat\")]",
+        "expected": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "setup": [
+          "now = [0]",
+          "rl = RateLimiter(1, 2, 10, 100, clock=lambda: now[0])",
+          "rl.allow(\"ann\", 2)",
+          "now[0] = 1"
+        ],
+        "call": "[rl.allow(\"ann\"), rl.allow(\"ann\")]",
+        "expected": [
+          true,
+          false
+        ]
+      },
+      {
+        "setup": [
+          "now = [0]",
+          "rl = RateLimiter(1, 2, 1, 3, clock=lambda: now[0])"
+        ],
+        "call": "[rl.allow(\"ann\", 3), rl.allow(\"ann\", 2)]",
+        "expected": [
+          false,
+          true
+        ]
+      },
+      {
+        "setup": [
+          "now = [0]",
+          "rl = RateLimiter(1, 2, 10, 100, clock=lambda: now[0])",
+          "rl.allow(\"ann\")",
+          "now[0] = 1000"
+        ],
+        "call": "[rl.allow(\"ann\", 3), rl.allow(\"ann\", 2)]",
+        "expected": [
+          false,
+          true
+        ]
+      },
+      {
+        "setup": [
+          "now = [0]",
+          "rl = RateLimiter(1, 1, 0, 1, clock=lambda: now[0])"
+        ],
+        "call": "[rl.allow(\"ann\", 2), rl.allow(\"bob\", 1)]",
+        "expected": [
+          false,
+          true
+        ]
+      }
+    ],
+    "notes": [
+      "Follow-ups: add a lock for threads. Across servers, use Redis with an atomic Lua script. For LLM calls, charge by tokens, not by number of requests."
+    ],
+    "solution": [
+      "import time",
+      "",
+      "class TokenBucket:",
+      "    def __init__(self, rate, capacity, clock=time.monotonic):",
+      "        self.rate, self.cap, self.clock = rate, capacity, clock",
+      "        self.tokens, self.last = capacity, clock()",
+      "",
+      "    def refill(self):",
+      "        now = self.clock()",
+      "        self.tokens = min(self.cap, self.tokens + (now - self.last) * self.rate)",
+      "        self.last = now",
+      "",
+      "class RateLimiter:",
+      "    def __init__(self, user_rate, user_cap, global_rate, global_cap, clock=time.monotonic):",
+      "        self.clock, self.args, self.users = clock, (user_rate, user_cap), {}",
+      "        self.glob = TokenBucket(global_rate, global_cap, clock)",
+      "",
+      "    def allow(self, user, cost=1):",
+      "        if user not in self.users:",
+      "            self.users[user] = TokenBucket(*self.args, self.clock)",
+      "        u = self.users[user]",
+      "        u.refill()",
+      "        self.glob.refill()",
+      "        if u.tokens < cost or self.glob.tokens < cost:",
+      "            return False            # charge neither bucket",
+      "        u.tokens -= cost",
+      "        self.glob.tokens -= cost",
+      "        return True"
+    ]
+  },
+  {
+    "id": "P2",
+    "title": "Retry With Backoff and Jitter",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "Call fn() and return its result. If it raises TransientError, wait and try again, up to attempts calls in total. After the last failed call, let the error through. Do not retry any other error.",
+      "",
+      "Before retry number i (starting at 0), wait a random time between 0 and min(cap, base * 2 ** i). Wait by calling sleep(seconds). The tests pass a fake sleep."
+    ],
+    "starter": [
+      "import random",
+      "import time",
+      "",
+      "",
+      "class TransientError(Exception):",
+      "    pass",
+      "",
+      "",
+      "def with_retry(fn, attempts=4, base=0.5, cap=8.0, sleep=time.sleep):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "calls, waits = [], []",
+          "def fn():",
+          "    calls.append(1)",
+          "    if len(calls) < 3:",
+          "        raise TransientError(\"429\")",
+          "    return \"ok\""
+        ],
+        "call": "[with_retry(fn, sleep=waits.append), len(calls), len(waits)]",
+        "expected": [
+          "ok",
+          3,
+          2
+        ]
+      },
+      {"setup": ["def fn():", "    raise TransientError(\"503\")"], "call": "with_retry(fn, attempts=3, sleep=lambda s: None)", "raises": "TransientError"},
+      {
+        "setup": [
+          "calls, waits = [], []",
+          "def fn():",
+          "    calls.append(1)",
+          "    raise ValueError(\"bad request\")",
+          "try:",
+          "    with_retry(fn, sleep=waits.append)",
+          "except ValueError:",
+          "    pass"
+        ],
+        "call": "[len(calls), len(waits)]",
+        "expected": [
+          1,
+          0
+        ]
+      },
+      {
+        "setup": [
+          "waits = []",
+          "def fn():",
+          "    raise TransientError(\"timeout\")",
+          "try:",
+          "    with_retry(fn, attempts=6, base=1, cap=5, sleep=waits.append)",
+          "except TransientError:",
+          "    pass"
+        ],
+        "call": "[len(waits), all(0 <= w <= m for w, m in zip(waits, [1, 2, 4, 5, 5])), len(set(waits)) > 1]",
+        "expected": [
+          5,
+          true,
+          true
+        ]
+      }
+    ],
+    "notes": [
+      "Retry only 429, 5xx and timeouts. Writes need an idempotency key so a retry does not repeat them."
+    ],
+    "solution": [
+      "import random, time",
+      "",
+      "class TransientError(Exception):",
+      "    pass",
+      "",
+      "def with_retry(fn, attempts=4, base=0.5, cap=8.0, sleep=time.sleep):",
+      "    for i in range(attempts):",
+      "        try:",
+      "            return fn()",
+      "        except TransientError:",
+      "            if i == attempts - 1:",
+      "                raise",
+      "            sleep(random.uniform(0, min(cap, base * 2 ** i)))"
+    ]
+  },
+  {
+    "id": "P3",
+    "title": "Chunk Text With Overlap",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "Split text into chunks of size words. Each chunk starts with the last overlap words of the one before. Stop once a chunk reaches the end of the text. Join words with one space.",
+      "",
+      "Raise ValueError unless 0 <= overlap < size. Empty text gives []."
+    ],
+    "starter": [
+      "def chunk(text, size=200, overlap=40):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "chunk(\"a b c d e\", size=3, overlap=1)", "expected": ["a b c", "c d e"]},
+      {"call": "chunk(\"a b c d\", size=2, overlap=0)", "expected": ["a b", "c d"]},
+      {"call": "chunk(\"a b\", size=5, overlap=2)", "expected": ["a b"]},
+      {"call": "chunk(\"\", size=3, overlap=1)", "expected": []},
+      {"call": "chunk(\"a b c\", size=2, overlap=2)", "raises": "ValueError"},
+      {"call": "chunk(\"a b c d e f\", size=3, overlap=1)", "expected": ["a b c", "c d e", "e f"]}
+    ],
+    "notes": [
+      "In the interview, say that real chunking should follow headings, tables and token counts."
+    ],
+    "solution": [
+      "def chunk(text, size=200, overlap=40):",
+      "    if not 0 <= overlap < size:",
+      "        raise ValueError(\"need 0 <= overlap < size\")",
+      "    words, out = text.split(), []",
+      "    for start in range(0, len(words), size - overlap):",
+      "        out.append(\" \".join(words[start:start + size]))",
+      "        if start + size >= len(words):",
+      "            break",
+      "    return out"
+    ]
+  },
+  {
+    "id": "P4",
+    "title": "Hybrid Search With Rank Fusion",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "Merge several ranked lists of document ids with Reciprocal Rank Fusion. For each list a document is in, it scores 1 / (k + rank), where the first rank is 1. Add up the scores.",
+      "",
+      "Return the top ids, best first. If scores tie, sort by id."
+    ],
+    "starter": [
+      "def rrf(rankings, k=60, top=5):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "rrf([[\"a\", \"b\", \"c\"], [\"b\", \"c\", \"d\"]])", "expected": ["b", "c", "a", "d"]},
+      {"call": "rrf([[\"x\", \"y\"], [\"y\", \"x\"]])", "expected": ["x", "y"]},
+      {"call": "rrf([[\"a\", \"b\", \"c\"]], top=2)", "expected": ["a", "b"]},
+      {"call": "rrf([])", "expected": []}
+    ],
+    "notes": [
+      "RRF merges keyword and vector results without comparing their raw scores, which are on different scales."
+    ],
+    "solution": [
+      "def rrf(rankings, k=60, top=5):",
+      "    scores = {}",
+      "    for ranking in rankings:",
+      "        for rank, doc in enumerate(ranking, 1):",
+      "            scores[doc] = scores.get(doc, 0) + 1 / (k + rank)",
+      "    return sorted(scores, key=lambda d: (-scores[d], d))[:top]"
+    ]
+  },
+  {
+    "id": "P5",
+    "title": "Permission-Aware Retrieval",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "docs is a list of dicts with \"id\", \"vec\" (a list of numbers) and \"acl\" (a list of groups). Return the top docs closest to query_vec by cosine similarity, best first.",
+      "",
+      "Only return docs that share at least one group with user_groups. A doc with an empty or missing acl must never be returned. A zero vector has similarity 0."
+    ],
+    "starter": [
+      "def secure_search(query_vec, docs, user_groups, top=3):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "docs = [",
+          "    {\"id\": \"hr\", \"vec\": [1, 0], \"acl\": [\"hr\"]},",
+          "    {\"id\": \"all\", \"vec\": [1, 1], \"acl\": [\"hr\", \"staff\"]},",
+          "    {\"id\": \"eng\", \"vec\": [0, 5], \"acl\": [\"staff\"]},",
+          "    {\"id\": \"empty\", \"vec\": [1, 0], \"acl\": []},",
+          "    {\"id\": \"none\", \"vec\": [1, 0]},",
+          "]",
+          "def ids(found):",
+          "    return [d[\"id\"] for d in found]"
+        ],
+        "call": "ids(secure_search([1, 0], docs, [\"staff\"]))",
+        "expected": [
+          "all",
+          "eng"
+        ]
+      },
+      {
+        "setup": [
+          "docs = [",
+          "    {\"id\": \"hr\", \"vec\": [1, 0], \"acl\": [\"hr\"]},",
+          "    {\"id\": \"all\", \"vec\": [1, 1], \"acl\": [\"hr\", \"staff\"]},",
+          "    {\"id\": \"eng\", \"vec\": [0, 5], \"acl\": [\"staff\"]},",
+          "    {\"id\": \"empty\", \"vec\": [1, 0], \"acl\": []},",
+          "    {\"id\": \"none\", \"vec\": [1, 0]},",
+          "]",
+          "def ids(found):",
+          "    return [d[\"id\"] for d in found]"
+        ],
+        "call": "ids(secure_search([1, 0], docs, [\"hr\"], top=1))",
+        "expected": [
+          "hr"
+        ]
+      },
+      {
+        "setup": [
+          "docs = [",
+          "    {\"id\": \"hr\", \"vec\": [1, 0], \"acl\": [\"hr\"]},",
+          "    {\"id\": \"all\", \"vec\": [1, 1], \"acl\": [\"hr\", \"staff\"]},",
+          "    {\"id\": \"eng\", \"vec\": [0, 5], \"acl\": [\"staff\"]},",
+          "    {\"id\": \"empty\", \"vec\": [1, 0], \"acl\": []},",
+          "    {\"id\": \"none\", \"vec\": [1, 0]},",
+          "]",
+          "def ids(found):",
+          "    return [d[\"id\"] for d in found]"
+        ],
+        "call": "secure_search([1, 0], docs, [])",
+        "expected": []
+      },
+      {
+        "setup": [
+          "docs = [{\"id\": \"a\", \"vec\": [0, 0], \"acl\": [\"g\"]}, {\"id\": \"b\", \"vec\": [2, 1], \"acl\": [\"g\"]}]",
+          "def ids(found):",
+          "    return [d[\"id\"] for d in found]"
+        ],
+        "call": "ids(secure_search([1, 0], docs, [\"g\"]))",
+        "expected": [
+          "b",
+          "a"
+        ]
+      }
+    ],
+    "notes": [
+      "Filter before the model sees anything. A missing ACL means deny.",
+      "Use d.get(\"acl\", []), because d[\"acl\"] crashes when the key is missing."
+    ],
+    "solution": [
+      "def secure_search(query_vec, docs, user_groups, top=3):",
+      "    def cosine(a, b):",
+      "        dot = sum(x * y for x, y in zip(a, b))",
+      "        na = sum(x * x for x in a) ** 0.5",
+      "        nb = sum(y * y for y in b) ** 0.5",
+      "        return dot / (na * nb) if na and nb else 0.0",
+      "    allowed = [d for d in docs if set(d.get(\"acl\", [])) & set(user_groups)]  # filter first",
+      "    return sorted(allowed, key=lambda d: cosine(query_vec, d[\"vec\"]), reverse=True)[:top]"
+    ]
+  },
+  {
+    "id": "P6",
+    "title": "A Safe Agent Tool Loop",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "Write the loop that runs an agent. history starts as [(\"user\", task)].",
+      "",
+      "Each step, call model(history). It returns one of:",
+      "- {\"final\": text}: return the text.",
+      "- {\"tool\": name, \"args\": dict}: run the tool, then add (\"tool\", name, result) to history.",
+      "",
+      "tools maps a name to {\"fn\": function, \"writes\": bool}. The result is what fn(**args) returns, except:",
+      "- Unknown tool: \"error: unknown tool NAME\"",
+      "- The tool writes and approve(name, args) is False: \"error: not approved\" (do not run it)",
+      "- The tool raises: \"error: MESSAGE\"",
+      "",
+      "After max_steps steps with no final answer, return a string that starts with \"Stopped\"."
+    ],
+    "starter": [
+      "def run_agent(model, tools, task, approve, max_steps=5):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "ran, seen = [], []",
+          "def model_from(steps):",
+          "    steps = iter(steps)",
+          "    def model(history):",
+          "        seen[:] = history",
+          "        return next(steps)",
+          "    return model",
+          "def refund(order):",
+          "    ran.append(order)",
+          "    return \"refunded\"",
+          "def broken():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {",
+          "    \"add\": {\"fn\": lambda a, b: a + b, \"writes\": False},",
+          "    \"refund\": {\"fn\": refund, \"writes\": True},",
+          "    \"broken\": {\"fn\": broken, \"writes\": False},",
+          "}",
+          "yes, no = (lambda n, a: True), (lambda n, a: False)",
+          "model = model_from([{\"tool\": \"add\", \"args\": {\"a\": 2, \"b\": 3}}, {\"final\": \"5\"}])"
+        ],
+        "call": "[run_agent(model, tools, \"2+3?\", no), seen]",
+        "expected": [
+          "5",
+          [
+            [
+              "user",
+              "2+3?"
+            ],
+            [
+              "tool",
+              "add",
+              5
+            ]
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "ran, seen = [], []",
+          "def model_from(steps):",
+          "    steps = iter(steps)",
+          "    def model(history):",
+          "        seen[:] = history",
+          "        return next(steps)",
+          "    return model",
+          "def refund(order):",
+          "    ran.append(order)",
+          "    return \"refunded\"",
+          "def broken():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {",
+          "    \"add\": {\"fn\": lambda a, b: a + b, \"writes\": False},",
+          "    \"refund\": {\"fn\": refund, \"writes\": True},",
+          "    \"broken\": {\"fn\": broken, \"writes\": False},",
+          "}",
+          "yes, no = (lambda n, a: True), (lambda n, a: False)",
+          "model = model_from([{\"tool\": \"refund\", \"args\": {\"order\": 7}}, {\"final\": \"ok\"}])"
+        ],
+        "call": "[run_agent(model, tools, \"hi\", no), seen[-1], ran]",
+        "expected": [
+          "ok",
+          [
+            "tool",
+            "refund",
+            "error: not approved"
+          ],
+          []
+        ]
+      },
+      {
+        "setup": [
+          "ran, seen = [], []",
+          "def model_from(steps):",
+          "    steps = iter(steps)",
+          "    def model(history):",
+          "        seen[:] = history",
+          "        return next(steps)",
+          "    return model",
+          "def refund(order):",
+          "    ran.append(order)",
+          "    return \"refunded\"",
+          "def broken():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {",
+          "    \"add\": {\"fn\": lambda a, b: a + b, \"writes\": False},",
+          "    \"refund\": {\"fn\": refund, \"writes\": True},",
+          "    \"broken\": {\"fn\": broken, \"writes\": False},",
+          "}",
+          "yes, no = (lambda n, a: True), (lambda n, a: False)",
+          "model = model_from([{\"tool\": \"refund\", \"args\": {\"order\": 7}}, {\"final\": \"ok\"}])"
+        ],
+        "call": "[run_agent(model, tools, \"hi\", yes), seen[-1], ran]",
+        "expected": [
+          "ok",
+          [
+            "tool",
+            "refund",
+            "refunded"
+          ],
+          [
+            7
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "ran, seen = [], []",
+          "def model_from(steps):",
+          "    steps = iter(steps)",
+          "    def model(history):",
+          "        seen[:] = history",
+          "        return next(steps)",
+          "    return model",
+          "def refund(order):",
+          "    ran.append(order)",
+          "    return \"refunded\"",
+          "def broken():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {",
+          "    \"add\": {\"fn\": lambda a, b: a + b, \"writes\": False},",
+          "    \"refund\": {\"fn\": refund, \"writes\": True},",
+          "    \"broken\": {\"fn\": broken, \"writes\": False},",
+          "}",
+          "yes, no = (lambda n, a: True), (lambda n, a: False)",
+          "model = model_from([{\"tool\": \"nope\", \"args\": {}}, {\"tool\": \"broken\", \"args\": {}}, {\"final\": \"ok\"}])"
+        ],
+        "call": "[run_agent(model, tools, \"hi\", no), seen[1:]]",
+        "expected": [
+          "ok",
+          [
+            [
+              "tool",
+              "nope",
+              "error: unknown tool nope"
+            ],
+            [
+              "tool",
+              "broken",
+              "error: db down"
+            ]
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "ran, seen = [], []",
+          "def model_from(steps):",
+          "    steps = iter(steps)",
+          "    def model(history):",
+          "        seen[:] = history",
+          "        return next(steps)",
+          "    return model",
+          "def refund(order):",
+          "    ran.append(order)",
+          "    return \"refunded\"",
+          "def broken():",
+          "    raise RuntimeError(\"db down\")",
+          "tools = {",
+          "    \"add\": {\"fn\": lambda a, b: a + b, \"writes\": False},",
+          "    \"refund\": {\"fn\": refund, \"writes\": True},",
+          "    \"broken\": {\"fn\": broken, \"writes\": False},",
+          "}",
+          "yes, no = (lambda n, a: True), (lambda n, a: False)",
+          "calls = []",
+          "def model(history):",
+          "    calls.append(1)",
+          "    return {\"tool\": \"add\", \"args\": {\"a\": 1, \"b\": 1}}"
+        ],
+        "call": "[run_agent(model, tools, \"hi\", no, max_steps=3)[:7], len(calls)]",
+        "expected": [
+          "Stopped",
+          3
+        ]
+      }
+    ],
+    "notes": [
+      "Also mention: check arguments against a schema, use the user's own credentials, add timeouts and tracing."
+    ],
+    "solution": [
+      "def run_agent(model, tools, task, approve, max_steps=5):",
+      "    \"\"\"model(history) returns {'final': str} or {'tool': name, 'args': dict}.\"\"\"",
+      "    history = [(\"user\", task)]",
+      "    for _ in range(max_steps):",
+      "        action = model(history)",
+      "        if \"final\" in action:",
+      "            return action[\"final\"]",
+      "        name, args = action.get(\"tool\"), action.get(\"args\", {})",
+      "        tool = tools.get(name)",
+      "        if tool is None:",
+      "            result = f\"error: unknown tool {name}\"",
+      "        elif tool[\"writes\"] and not approve(name, args):",
+      "            result = \"error: not approved\"",
+      "        else:",
+      "            try:",
+      "                result = tool[\"fn\"](**args)",
+      "            except Exception as exc:",
+      "                result = f\"error: {exc}\"",
+      "        history.append((\"tool\", name, result))",
+      "    return \"Stopped: step limit reached, escalating to a human.\""
+    ]
+  },
+  {
+    "id": "P7",
+    "title": "Retrieval Evaluation",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "dataset is a list of (question, relevant), where relevant is a set of document ids with at least one id. retrieve(question) returns a ranked list of ids. Look only at the first k.",
+      "",
+      "Return {\"recall@k\": x, \"mrr\": y}, averaged over all questions:",
+      "- recall: the share of relevant ids that were found",
+      "- mrr: 1 / position of the first relevant id, or 0 if there is none",
+      "",
+      "The key is the text \"recall@k\", not the number k."
+    ],
+    "starter": [
+      "def evaluate(dataset, retrieve, k=5):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "data = [(\"q1\", {\"a\", \"b\"}), (\"q2\", {\"c\"})]",
+          "found = {\"q1\": [\"a\", \"x\"], \"q2\": [\"x\", \"c\"]}"
+        ],
+        "call": "evaluate(data, found.get)",
+        "expected": {
+          "recall@k": 0.75,
+          "mrr": 0.75
+        }
+      },
+      {"call": "evaluate([(\"q\", {\"a\"})], lambda q: [\"x\", \"a\"], k=1)", "expected": {"recall@k": 0, "mrr": 0}},
+      {
+        "call": "evaluate([(\"q\", {\"a\", \"b\", \"c\"})], lambda q: [\"x\", \"y\", \"b\"])",
+        "expected": {
+          "recall@k": 0.3333333333333333,
+          "mrr": 0.3333333333333333
+        }
+      }
+    ],
+    "notes": [
+      "Score retrieval apart from the generated answer, so you know which part to fix."
+    ],
+    "solution": [
+      "def evaluate(dataset, retrieve, k=5):",
+      "    \"\"\"dataset: list of (question, set_of_relevant_ids).\"\"\"",
+      "    recall = mrr = 0.0",
+      "    for question, relevant in dataset:",
+      "        got = retrieve(question)[:k]",
+      "        recall += len(set(got) & relevant) / len(relevant)",
+      "        mrr += next((1 / i for i, d in enumerate(got, 1) if d in relevant), 0)",
+      "    n = len(dataset)",
+      "    return {\"recall@k\": recall / n, \"mrr\": mrr / n}"
+    ]
+  },
+  {
+    "id": "P8",
+    "title": "Parse Messy Records",
+    "difficulty": "Practical",
+    "group": "FDE practical coding",
+    "description": [
+      "Each line should be a JSON object with \"id\" and \"text\". Return (good, bad).",
+      "",
+      "good: list of {\"id\": id, \"text\": text}. Turn id into a string. Strip spaces from both. If an id repeats, keep the first and skip the rest.",
+      "bad: one entry (line number, reason) for each line that is not valid JSON, has a missing or empty field, or has a text that is not a string. Line numbers start at 1. The reason can be any text.",
+      "",
+      "Skip blank lines, but still count them in the line numbers."
+    ],
+    "starter": [
+      "import json",
+      "",
+      "",
+      "def load_records(lines):",
+      "    pass"
+    ],
+    "tests": [
+      {
+        "setup": [
+          "lines = ['{\"id\": 1, \"text\": \" hi \"}', '', '{\"id\": \"b\", \"text\": \"yo\"}']"
+        ],
+        "call": "load_records(lines)",
+        "expected": [
+          [
+            {
+              "id": "1",
+              "text": "hi"
+            },
+            {
+              "id": "b",
+              "text": "yo"
+            }
+          ],
+          []
+        ]
+      },
+      {
+        "setup": [
+          "lines = ['not json', '', '{\"id\": 1}', '{\"id\": 2, \"text\": \"  \"}', '{\"id\": 3, \"text\": 5}', '[1, 2]', '{\"id\": 9, \"text\": \"ok\"}']",
+          "good, bad = load_records(lines)"
+        ],
+        "call": "[good, [entry[0] for entry in bad]]",
+        "expected": [
+          [
+            {
+              "id": "9",
+              "text": "ok"
+            }
+          ],
+          [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        ]
+      },
+      {
+        "setup": [
+          "lines = ['{\"id\": 1, \"text\": \"first\"}', '{\"id\": \"1\", \"text\": \"second\"}']"
+        ],
+        "call": "load_records(lines)",
+        "expected": [
+          [
+            {
+              "id": "1",
+              "text": "first"
+            }
+          ],
+          []
+        ]
+      },
+      {"call": "load_records([])", "expected": [[], []]}
+    ],
+    "notes": [
+      "Never drop bad data silently. Show the customer the reject report."
+    ],
+    "solution": [
+      "import json",
+      "",
+      "def load_records(lines):",
+      "    good, bad, seen = [], [], set()",
+      "    for no, line in enumerate(lines, 1):",
+      "        if not line.strip():",
+      "            continue",
+      "        try:",
+      "            rec = json.loads(line)",
+      "            rid = str(rec[\"id\"]).strip()",
+      "            text = rec[\"text\"].strip()",
+      "            if not rid or not text:",
+      "                raise ValueError(\"empty field\")",
+      "        except (ValueError, KeyError, TypeError, AttributeError) as exc:",
+      "            bad.append((no, f\"{type(exc).__name__}: {exc}\"))",
+      "            continue",
+      "        if rid not in seen:",
+      "            seen.add(rid)",
+      "            good.append({\"id\": rid, \"text\": text})",
+      "    return good, bad"
+    ]
+  },
+  {
+    "id": "W1",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "group": "Warm-ups",
+    "description": [
+      "s contains only ( ) { } [ ]. Return True if every bracket is closed by the same type and in the right order. An empty string is valid."
+    ],
+    "starter": [
+      "def is_valid(s):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "is_valid(\"()[]{}\")", "expected": true},
+      {"call": "is_valid(\"(]\")", "expected": false},
+      {"call": "is_valid(\"([{}])\")", "expected": true},
+      {"call": "is_valid(\"([)]\")", "expected": false},
+      {"call": "is_valid(\"((\")", "expected": false},
+      {"call": "is_valid(\"]\")", "expected": false}
+    ],
+    "notes": [
+      "Push opening brackets on a stack. Each closing one must match the top. The stack must end empty. O(n) time and space."
+    ],
+    "solution": [
+      "def is_valid(s):",
+      "    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}",
+      "    stack = []",
+      "    for ch in s:",
+      "        if ch not in pairs:",
+      "            stack.append(ch)",
+      "        elif not stack or stack.pop() != pairs[ch]:",
+      "            return False",
+      "    return not stack"
+    ]
+  },
+  {
+    "id": "W2",
+    "title": "Longest Substring Without Repeats",
+    "difficulty": "Medium",
+    "group": "Warm-ups",
+    "description": [
+      "Return the length of the longest part of s that has no repeated character."
+    ],
+    "starter": [
+      "def longest_unique(s):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "longest_unique(\"abcabcbb\")", "expected": 3},
+      {"call": "longest_unique(\"bbbbb\")", "expected": 1},
+      {"call": "longest_unique(\"\")", "expected": 0},
+      {"call": "longest_unique(\"abba\")", "expected": 2},
+      {"call": "longest_unique(\"pwwkew\")", "expected": 3}
+    ],
+    "notes": [
+      "Sliding window. Remember where each character was last seen and move the left edge past it, never backwards. O(n)."
+    ],
+    "solution": [
+      "def longest_unique(s):",
+      "    last, left, best = {}, 0, 0",
+      "    for right, ch in enumerate(s):",
+      "        if last.get(ch, -1) >= left:",
+      "            left = last[ch] + 1",
+      "        last[ch] = right",
+      "        best = max(best, right - left + 1)",
+      "    return best"
+    ]
+  },
+  {
+    "id": "W3",
+    "title": "Level Order Traversal",
+    "difficulty": "Medium",
+    "group": "Warm-ups",
+    "description": [
+      "Return the values of a binary tree level by level, top to bottom and left to right, as a list of lists. An empty tree gives []."
+    ],
+    "starter": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def level_order(root):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "level_order(Node(3, Node(9), Node(20, Node(15), Node(7))))", "expected": [[3], [9, 20], [15, 7]]},
+      {"call": "level_order(None)", "expected": []},
+      {"call": "level_order(Node(1, None, Node(2, Node(3))))", "expected": [[1], [2], [3]]}
+    ],
+    "notes": [
+      "BFS, one level at a time. O(n)."
+    ],
+    "solution": [
+      "class Node:",
+      "    def __init__(self, val, left=None, right=None):",
+      "        self.val, self.left, self.right = val, left, right",
+      "",
+      "",
+      "def level_order(root):",
+      "    level, out = [root] if root else [], []",
+      "    while level:",
+      "        out.append([node.val for node in level])",
+      "        level = [kid for node in level for kid in (node.left, node.right) if kid]",
+      "    return out"
+    ]
+  },
+  {
+    "id": "W4",
+    "title": "Maximum Sum Subarray",
+    "difficulty": "Medium",
+    "group": "Warm-ups",
+    "description": [
+      "Return the largest sum of any contiguous subarray of nums. The subarray must have at least one number."
+    ],
+    "starter": [
+      "def max_subarray(nums):",
+      "    pass"
+    ],
+    "tests": [
+      {"call": "max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4])", "expected": 6},
+      {"call": "max_subarray([-3, -1, -2])", "expected": -1},
+      {"call": "max_subarray([5])", "expected": 5},
+      {"call": "max_subarray([5, 4, -1, 7, 8])", "expected": 23}
+    ],
+    "notes": [
+      "Kadane's algorithm: at each number, either extend the last subarray or start a new one. O(n) time, O(1) space."
+    ],
+    "solution": [
+      "def max_subarray(nums):",
+      "    best = current = nums[0]",
+      "    for x in nums[1:]:",
+      "        current = max(x, current + x)",
+      "        best = max(best, current)",
+      "    return best"
+    ]
+  }
+]
