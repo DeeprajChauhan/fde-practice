@@ -63,9 +63,10 @@
 <main>
   <section id="left">
     <h2 id="title"></h2>
-    <div class="muted">Clarify → example → brute force → improve → code → test → complexity</div>
+    <div class="muted" id="steps">Clarify → example → brute force → improve → code → test → complexity</div>
     <p id="description"></p>
-    <h4>Examples</h4>
+    <p id="source" class="muted"></p>
+    <h4 id="examples-title">Examples</h4>
     <div id="examples"></div>
     <button id="toggle">Show solution</button>
     <div id="answer" hidden><p id="notes"></p><pre id="solution"></pre></div>
@@ -94,6 +95,7 @@
     <label>Description <textarea id="f-description" rows="4" required></textarea></label>
     <label>Starter code <textarea id="f-starter" class="code" rows="4" required></textarea></label>
     <label>Tests, as a JSON list. "setup" lines are optional. Use "raises" in place of "expected" to test for an error.
+      Use [] for a question without code, such as system design.
       <textarea id="f-tests" class="code" rows="8" required></textarea></label>
     <label>Solution. It must pass the tests. Leave it empty to skip that check.
       <textarea id="f-solution" class="code" rows="5"></textarea></label>
@@ -112,6 +114,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
+const talk = q => !q.tests.length;  // no tests: a question you answer out loud
 const text = lines => (lines || []).join("\n");
 let questions = [], current = null, ticking = null;
 let original = [];  // questions.json as loaded. questions = original + your changes.
@@ -163,6 +166,8 @@ function fillPicker() {
 }
 
 function open(q) {
+  editor.setOption("mode", talk(q) ? null : "python");
+  editor.setOption("lineWrapping", talk(q));
   current = null;                       // so loading code is not saved as an edit
   editor.setValue(localStorage["code:" + q.id] ?? text(q.starter));
   editor.clearHistory();
@@ -171,19 +176,24 @@ function open(q) {
   $("picker").value = q.id;
   $("title").textContent = `${q.id}. ${q.title} (${q.difficulty})`;
   $("description").textContent = text(q.description);
+  $("source").textContent = q.source ? "Where this comes from: " + q.source : "";
+  $("steps").hidden = $("examples-title").hidden = talk(q);
+  $("run").textContent = talk(q) ? "Mark as done" : "Run tests";
   $("examples").innerHTML = "";
   for (const t of q.tests.slice(0, 2)) add($("examples"), "pre", `${showCall(t)}\n→ ${showExpected(t)}`);
   $("notes").textContent = text(q.notes);
   $("solution").textContent = text(q.solution);
   showAnswer(false);
   $("results").innerHTML = "";
-  add($("results"), "div", "Run your code to see results here.", "muted");
+  add($("results"), "div", talk(q)
+    ? "No code here. Start the timer, answer out loud, and use the space above for notes. Then compare with the sample answer."
+    : "Run your code to see results here.", "muted");
   $("left").scrollTop = 0;
 }
 
 function showAnswer(show) {
   $("answer").hidden = !show;
-  $("toggle").textContent = show ? "Hide solution" : "Show solution";
+  $("toggle").textContent = (show ? "Hide " : "Show ") + (talk(current) ? "sample answer" : "solution");
 }
 
 // Python runs in a worker. If it takes too long, we stop that worker and start a new one.
@@ -218,6 +228,11 @@ function runTests(code, tests) {
 async function run() {
   if (!current || $("run").disabled) return;
   const q = current, box = $("results");
+  if (talk(q)) {
+    localStorage["solved:" + q.id] = "1";
+    box.textContent = "Marked as done.";
+    return fillPicker();
+  }
   $("run").disabled = true;
   box.textContent = "Loading Python...";
   try {
@@ -326,6 +341,7 @@ function fillForm(q, id) {
   editing = id;
   for (const f of FIELDS) $("f-" + f).value = Array.isArray(q[f]) ? text(q[f]) : q[f] || "";
   $("f-tests").value = "[\n" + q.tests.map(t => "  " + JSON.stringify(t)).join(",\n") + "\n]";
+  if (!q.tests.length) $("f-tests").value = "[]";
   $("undo").hidden = !changes[id];
   $("undo").textContent = original.some(o => o.id === id) ? "Undo my changes to this question" : "Delete this question";
   say(id ? `Editing ${id}. ${q.title}` : "");
@@ -350,7 +366,7 @@ function problemWith(q) {
   const lines = v => Array.isArray(v) && v.every(x => typeof x === "string");
   for (const f of ["description", "starter", "solution", "notes"])
     if (!lines(q[f])) return `"${f}" must be a list of lines`;
-  if (!Array.isArray(q.tests) || !q.tests.length) return "there must be at least one test";
+  if (!Array.isArray(q.tests)) return "the tests must be a list";
   for (const t of q.tests) {
     if (!t || typeof t.call !== "string") return 'every test needs a "call"';
     if (!("expected" in t) && typeof t.raises !== "string") return 'every test needs "expected" or "raises"';
@@ -369,7 +385,9 @@ $("form").onsubmit = async e => {
   for (const f of ["notes", "solution"]) q[f] = $("f-" + f).value.trimEnd() ? $("f-" + f).value.trimEnd().split("\n") : [];
   const problem = problemWith(q);
   if (problem) return say("Not saved: " + problem);
-  if (q.solution.length) {
+  const old = questions.find(o => o.id === q.id);
+  if (old && old.source) q.source = old.source;
+  if (q.solution.length && q.tests.length) {
     if ($("run").disabled) return say("Wait for the current run to finish, then try again.");
     say("Running the solution...");
     $("save").disabled = $("run").disabled = true;

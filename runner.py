@@ -1,4 +1,5 @@
 """Runs your code against the tests. worker.js loads this file; you never run it yourself."""
+import asyncio
 import contextlib
 import io
 import json
@@ -40,6 +41,40 @@ def explain(exc, code):
     return "\n".join(where + ["".join(traceback.format_exception_only(exc)).strip()])
 
 
+class FakeClock:
+    """Stands in for real waiting: time jumps straight to the next thing due."""
+    now = 0.0
+
+    def select(self, timeout):
+        if timeout is None:
+            raise RuntimeError("The async code is stuck: every task is waiting for something that never happens")
+        self.now += timeout
+        return []
+
+
+class FakeLoop(asyncio.BaseEventLoop):
+    def __init__(self):
+        super().__init__()
+        self._selector = FakeClock()
+        self._clock_resolution = 1e-9
+
+    def time(self):
+        return self._selector.now
+
+    def _process_events(self, events):
+        pass
+
+
+def run_async(coro):
+    """For tests of async code. Returns (result, seconds on the fake clock)."""
+    loop, outer = FakeLoop(), asyncio._get_running_loop()
+    asyncio._set_running_loop(None)      # the browser already has a loop running
+    try:
+        return loop.run_until_complete(coro), round(loop.time(), 3)
+    finally:
+        asyncio._set_running_loop(outer)
+
+
 def run_one(test, names, code):
     printed = io.StringIO()
     result = {"ok": False}
@@ -75,4 +110,4 @@ def start(job, post):
         send({"load_error": explain(exc, code)})
         return
     for test in job["tests"]:
-        send(run_one(test, dict(module.__dict__), code))
+        send(run_one(test, {"run_async": run_async, **module.__dict__}, code))
