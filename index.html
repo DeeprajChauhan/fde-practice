@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.css">
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script>
+<script src="debug.js"></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; height: 100vh; display: flex; flex-direction: column;
@@ -19,7 +20,7 @@
           overflow: auto; resize: horizontal; border-right: 1px solid #333; }
   #right { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   #editor { flex: 3; min-height: 0; }
-  #results { flex: 2; overflow: auto; padding: 10px 16px; border-top: 1px solid #333; }
+  #results, #debug { flex: 2; overflow: auto; padding: 10px 16px; border-top: 1px solid #333; }
   .CodeMirror { height: 100%; font-size: 14px; }
   button, select { background: #2a2a2a; color: #ddd; border: 1px solid #444; border-radius: 6px;
                    padding: 6px 12px; font: inherit; cursor: pointer; }
@@ -42,9 +43,67 @@
   #form .code { font: 13px/1.5 ui-monospace, Consolas, monospace; white-space: pre; }
   #description { white-space: pre-wrap; }
   .pass { color: #4cc77a; } .fail { color: #ff7b72; }
+  button:disabled { opacity: .4; cursor: default; }
+  [hidden] { display: none !important; }
+
+  /* Test results */
+  .test { border: 1px solid #333; border-left: 3px solid #ff7b72; border-radius: 6px; margin: 10px 0; padding: 0 12px; background: #1b1b1b; }
+  .test.ok { border-left-color: #4cc77a; } .test.skipped { border-left-color: #777; }
+  .test summary { padding: 8px 0; cursor: pointer; }
+  .test dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0 0 10px; }
+  .test dt { color: #999; font-size: 13px; padding-top: 3px; }
+  .test dd { margin: 0; }
+  .test pre { margin: 0; padding: 4px 8px; }
+  .test pre.good { box-shadow: inset 2px 0 #4cc77a; } .test pre.wrong { box-shadow: inset 2px 0 #ff7b72; }
+  .small-button { padding: 3px 10px; font-size: 13px; }
+
+  /* Lines in the editor */
+  .ran-gutter .CodeMirror-gutter-elt, .ran-gutter.CodeMirror-gutter-wrapper { box-shadow: inset 3px 0 #4cc77a; }
+  .spots { width: 14px; cursor: pointer; } .spot { color: #ff7b72; padding-left: 2px; }
+  .CodeMirror-linenumber { cursor: pointer; }
+  .line-next { background: #6b5a1a; } .line-ran { background: #1d3a2a; } .line-bad { background: #6b2525; }
+  .line-leaves { background: #1f4a6b; } .line-caller { background: #3a3a3a; }
+  .note { margin-left: 24px; color: #b9d8c4; font-size: 12px; font-style: italic; } .note.bad { color: #ffb3ad; }
+
+  /* Debugger */
+  #right.debugging #editor { flex: 2; } #right.debugging #debug { flex: 3; padding-top: 0; }
+  #debug .tools { position: sticky; top: 0; margin: 0 -16px; padding: 8px 16px; background: #161616; z-index: 3; gap: 6px; }
+  #debug .tools button, #debug .tools select { padding: 4px 9px; font-size: 13px; }
+  #debug input[type=range] { flex: 1; min-width: 120px; accent-color: #1f7a3f; }
+  #debug.busy .columns { opacity: .6; }
+  #debug h4 { margin: 14px 0 6px; font-size: 13px; color: #999; font-weight: 600; }
+  .legend { font-size: 12px; color: #999; } .legend span { padding: 1px 6px; border-radius: 3px; color: #eee; margin-left: 6px; }
+  .notice:not(:empty) { background: #3d3415; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; }
+  .story { background: #1b1b1b; border: 1px solid #333; border-radius: 6px; padding: 8px 12px; margin-top: 6px; min-height: 84px; overflow-wrap: anywhere; }
+  .story .title { font-weight: 600; }
+  code { font: 13px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .variable { border-left: 3px solid #333; padding: 3px 10px; margin: 4px 0; overflow-x: auto; }
+  .variable.changed { border-left-color: #e3b341; }
+  .name { font: 600 13px ui-monospace, Consolas, monospace; color: #82aaff; }
+  .tag { background: #5a4a12; border-radius: 4px; padding: 0 6px; margin-left: 8px; font-size: 12px; }
+  .cells { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin: 3px 0; }
+  .cell { display: flex; flex-direction: column; align-items: center; min-width: 26px; }
+  .cell b { font: 13px/1.4 ui-monospace, Consolas, monospace; background: #2a2a2a; border: 1px solid #444; border-radius: 4px;
+            padding: 1px 7px; min-width: 26px; min-height: 22px; text-align: center; white-space: pre; }
+  .cell small { font-size: 10px; color: #888; } .cell i { font: 600 11px ui-monospace, Consolas, monospace; color: #82aaff; min-height: 14px; }
+  .cell.changed b, td.changed { background: #5a4a12; } .cell.here b, td.here { outline: 2px solid #82aaff; outline-offset: -1px; }
+  .chain .cell b { border-radius: 12px; } .arrow { color: #888; margin-bottom: 12px; } .chain > .muted { margin-bottom: 12px; }
+  .grid, .pairs, .rounds { border-collapse: collapse; font: 13px/1.4 ui-monospace, Consolas, monospace; margin: 3px 0; }
+  .grid td, .rounds td, .rounds th { border: 1px solid #444; padding: 1px 7px; text-align: center; } .grid th { color: #888; font-size: 10px; padding: 1px 5px; }
+  .pairs th { text-align: left; vertical-align: top; color: #b9b9b9; font-weight: 400; padding: 1px 10px 1px 0; } .pairs td { padding: 1px 6px; }
+  .pairs tr.changed > td, .rounds tr.here { background: #5a4a12; }
+  .rounds { font-size: 12px; } .side { min-width: 0; overflow-x: auto; }
+  .frame { display: block; width: 100%; text-align: left; padding: 3px 8px; margin: 2px 0; font: 12px ui-monospace, Consolas, monospace; }
+  .frame.here { border-color: #82aaff; } mark { background: #5a4a12; color: inherit; }
+  svg { display: block; } svg text { fill: #ddd; font: 12px ui-monospace, Consolas, monospace; } svg .edge { stroke: #666; }
+  svg .small { font-size: 10px; fill: #999; } svg .name { fill: #82aaff; font-weight: 600; }
+  svg .node { fill: #2a2a2a; stroke: #555; } svg .node.here { stroke: #82aaff; stroke-width: 2; }
   @media (max-width: 800px) {
     body { height: auto; } header { flex-wrap: wrap; } main { flex-direction: column; }
     #left { width: 100%; max-width: none; resize: none; } #editor { flex: none; height: 50vh; } #results { min-height: 30vh; }
+    #right.debugging #editor { flex: none; height: 38vh; } .columns { grid-template-columns: minmax(0, 1fr); }
+    .test dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
 </style>
 </head>
@@ -58,6 +117,7 @@
   <button id="admin">Admin</button>
   <button id="timer" title="Click to start, click again to reset">Start timer</button>
   <button id="reset">Reset code</button>
+  <button id="debug-button" title="Run one test step by step">Debug</button>
   <button id="run" title="Ctrl+Enter or Cmd+Enter">Run tests</button>
 </header>
 <main>
@@ -74,6 +134,7 @@
   <section id="right">
     <div id="editor"></div>
     <div id="results"></div>
+    <div id="debug" hidden></div>
   </section>
 </main>
 
@@ -125,14 +186,40 @@ const shown = () => questions.filter(q => !hidden.has(q.module));
 const moduleNames = () => [...new Set(questions.map(q => q.module))];
 
 const editor = CodeMirror($("editor"), {
-  mode: "python", theme: "material-darker", lineNumbers: true, indentUnit: 4,
+  mode: "python", theme: "material-darker", lineNumbers: true, indentUnit: 4, gutters: ["spots", "CodeMirror-linenumbers"],
   extraKeys: {
     Tab: cm => cm.somethingSelected() ? cm.indentSelection("add") : cm.execCommand("insertSoftTab"),
     "Shift-Tab": "indentLess", "Ctrl-Enter": run, "Cmd-Enter": run,
   },
 });
 // Your code and solved ticks are kept in this browser.
-editor.on("change", () => { if (current) localStorage["code:" + current.id] = editor.getValue(); });
+editor.on("change", () => {
+  if (current) localStorage["code:" + current.id] = editor.getValue();
+  clearRan();
+  stepper.close();
+});
+
+// Breakpoints: click next to a line. Continue in the debugger stops there.
+editor.on("gutterClick", (cm, line) => {
+  const has = (cm.lineInfo(line).gutterMarkers || {}).spots;
+  cm.setGutterMarker(line, "spots", has || talk(current) ? null : Object.assign(el("div", "spot", "●"), {title: "Breakpoint"}));
+});
+const hasBreakpoint = line => Boolean((editor.lineInfo(line - 1).gutterMarkers || {}).spots);
+
+// After a run: a green bar next to the lines that one test ran, and red for the line with the error.
+let ranMarks = [];
+function clearRan() {
+  for (const [line, where, cls] of ranMarks) editor.removeLineClass(line, where, cls);
+  ranMarks = [];
+}
+function showRan(r, scroll) {
+  clearRan();
+  const mark = (n, where, cls) => { if (n <= editor.lineCount()) ranMarks.push([editor.addLineClass(n - 1, where, cls), where, cls]); };
+  for (const n of r.lines || []) mark(n, "gutter", "ran-gutter");
+  if (r.line) mark(r.line, "background", "line-bad");
+  const first = r.line || (r.lines || [])[0];
+  if (scroll && first) editor.scrollIntoView({line: first - 1, ch: 0}, 80);
+}
 
 function add(parent, tag, content, cls) {
   const el = document.createElement(tag);
@@ -166,6 +253,7 @@ function fillPicker() {
 }
 
 function open(q) {
+  stepper.close();
   editor.setOption("mode", talk(q) ? null : "python");
   editor.setOption("lineWrapping", talk(q));
   current = null;                       // so loading code is not saved as an edit
@@ -179,6 +267,8 @@ function open(q) {
   $("source").textContent = q.source ? "Where this comes from: " + q.source : "";
   $("steps").hidden = $("examples-title").hidden = talk(q);
   $("run").textContent = talk(q) ? "Mark as done" : "Run tests";
+  $("debug-button").hidden = talk(q);
+  lastRun = null;
   $("examples").innerHTML = "";
   for (const t of q.tests.slice(0, 2)) add($("examples"), "pre", `${showCall(t)}\n→ ${showExpected(t)}`);
   $("notes").textContent = text(q.notes);
@@ -187,7 +277,7 @@ function open(q) {
   $("results").innerHTML = "";
   add($("results"), "div", talk(q)
     ? "No code here. Start the timer, answer out loud, and use the space above for notes. Then compare with the sample answer."
-    : "Run your code to see results here.", "muted");
+    : "Run your tests to see the results here, or press Debug to go through your code line by line.", "muted");
   $("left").scrollTop = 0;
 }
 
@@ -209,19 +299,21 @@ function startWorker() {
 }
 startWorker();
 
-function runTests(code, tests) {
+// onTrace is only for the debugger: it gets the recorded steps of the test.
+function runTests(code, tests, onTrace) {
   return new Promise(resolve => {
     const results = [];
     const finish = extra => { clearTimeout(limit); resolve({results, ...extra}); };
-    const stop = error => { worker.terminate(); startWorker(); results.push({ok: false, error}); finish(); };
+    const stop = error => { worker.terminate(); startWorker(); results.push({ok: false, stopped: true, error}); finish(); };
     const limit = setTimeout(() => stop(`Stopped after ${TIME_LIMIT} seconds. Endless loop, or too slow?`), TIME_LIMIT * 1000);
     worker.onmessage = ({data}) => {
       if (data.done) finish();
       else if (data.fatal) stop(data.fatal);
-      else if (data.load_error) finish({load_error: data.load_error});
+      else if (data.load_error) finish({load_error: data.load_error, line: data.line});
+      else if (data.trace) onTrace(data.trace);
       else results.push(data);
     };
-    worker.postMessage(JSON.stringify({code, tests}));
+    worker.postMessage(JSON.stringify({code, tests, debug: Boolean(onTrace)}));
   });
 }
 
@@ -233,7 +325,8 @@ async function run() {
     box.textContent = "Marked as done.";
     return fillPicker();
   }
-  $("run").disabled = true;
+  stepper.close();
+  busy(true);
   box.textContent = "Loading Python...";
   try {
     await workerReady;
@@ -245,31 +338,115 @@ async function run() {
     worker.terminate();
     startWorker();
   } finally {
-    $("run").disabled = false;
+    busy(false);
   }
+}
+const busy = yes => { $("run").disabled = $("debug-button").disabled = yes; };
+
+function showLoadError(data) {
+  const box = $("results");
+  box.innerHTML = "";
+  add(box, "strong", "Your code did not load, so no test ran", "fail");
+  add(box, "pre", data.load_error);
+  showRan({line: data.line}, true);
 }
 
 function showResults(q, data) {
   const box = $("results");
+  if (data.load_error) return showLoadError(data);
   box.innerHTML = "";
-  if (data.load_error) {
-    add(box, "strong", "Your code did not load", "fail");
-    add(box, "pre", data.load_error);
-    return;
-  }
+  lastRun = data.results;
   const passed = data.results.filter(r => r.ok).length, all = passed === q.tests.length;
-  add(box, "strong", `${passed} of ${q.tests.length} tests passed`, all ? "pass" : "fail");
-  data.results.forEach((r, i) => {
-    const t = q.tests[i];
-    add(box, "div", `${r.ok ? "✓ Pass" : "✗ Fail"}: test ${i + 1}`, r.ok ? "pass" : "fail");
-    const lines = [];
-    if (!r.ok) lines.push(showCall(t), "Expected: " + showExpected(t));
-    if (!r.ok && r.got !== undefined) lines.push("Got:      " + r.got);
-    if (r.error) lines.push(r.error);
-    if (r.printed) lines.push("Printed:\n" + r.printed);
-    if (lines.length) add(box, "pre", text(lines));
-  });
+  const fold = el("button", "small-button", "Close all");
+  fold.onclick = () => {
+    const cards = [...box.querySelectorAll("details")], close = cards.some(d => d.open);
+    for (const d of cards) d.open = !close;
+    fold.textContent = close ? "Open all" : "Close all";
+  };
+  box.append(el("div", "row", el("strong", all ? "pass" : "fail", `${passed} of ${q.tests.length} tests passed`), el("span", "space"), fold));
+  q.tests.forEach((t, i) => box.append(resultCard(t, data.results[i], i + 1, true)));
+  const firstBad = data.results.find(r => !r.ok);
+  if (firstBad || data.results[0]) showRan(firstBad || data.results[0], Boolean(firstBad && firstBad.line));
   if (all) { localStorage["solved:" + q.id] = "1"; fillPicker(); }
+}
+
+function lineRanges(lines) {  // [2, 3, 4, 7] -> "2 to 4, 7"
+  const parts = [];
+  for (const n of lines) {
+    const last = parts[parts.length - 1];
+    if (last && last[1] === n - 1) last[1] = n; else parts.push([n, n]);
+  }
+  return parts.map(([a, b]) => a === b ? a : `${a} to ${b}`).join(", ");
+}
+
+// One test: what went in, what should come out, what came out. The debugger uses it too, without the buttons.
+function resultCard(t, r, number, buttons) {
+  const card = el("details", "test" + (!r ? " skipped" : r.ok ? " ok" : ""));
+  card.open = true;
+  card.append(el("summary", "", el("b", !r ? "muted" : r.ok ? "pass" : "fail", `${!r ? "– Not run" : r.ok ? "✓ Pass" : "✗ Fail"}: test ${number}`),
+    el("span", "muted", r && r.ms !== undefined ? `   ${r.ms} ms` : "")));
+  const list = el("dl"), row = (name, content, cls = "") => list.append(el("dt", "", name), el("dd", "", el("pre", cls, content)));
+  row("Test code", showCall(t));
+  if (r && r.inputs && r.inputs.length) row("Input", r.inputs.map(([k, v]) => `${k} = ${v}`).join("\n"));
+  row("Expected", r && r.want !== undefined ? r.want : showExpected(t));
+  if (r) {
+    if (r.got !== undefined) row("Your result", r.got, r.ok ? "good" : "wrong");
+    if (r.hint) row("Difference", r.hint);
+    if (r.error) row("Error", r.error, "wrong");
+    if (r.printed) row("Printed", r.printed);
+  } else row("Your result", "The run stopped before this test.");
+  if (r && buttons) {
+    const cell = el("dd"), debug = el("button", "small-button", "Debug this test");
+    debug.onclick = () => startDebug(number - 1);
+    if ((r.lines || []).length) {
+      const show = el("button", "small-button", "Show in the code");
+      show.title = "Puts a green bar next to these lines";
+      show.onclick = () => showRan(r, true);
+      list.append(el("dt", "", "Lines that ran"), el("dd", "row", lineRanges(r.lines), show));
+    }
+    cell.append(debug);
+    list.append(el("dt"), cell);
+  }
+  card.append(list);
+  return card;
+}
+
+let lastRun = null;  // results of the last run, so Debug can start with the first test that failed
+const stepper = makeDebugger({
+  editor, runTests, hasBreakpoint, box: $("debug"),
+  drawResult: (t, r, number) => resultCard(t, r, number, false),
+  onOpen: index => startDebug(index),
+  onClose: () => { $("results").hidden = false; $("right").classList.remove("debugging"); editor.refresh(); },
+});
+$("debug").querySelector(".tools").after(el("div", "legend", "In the code:", el("span", "line-next", "runs next"), el("span", "line-ran", "just ran"),
+  el("span", "line-leaves", "returns"), el("span", "line-bad", "error"), "  Click a line number to add a breakpoint."));
+
+async function startDebug(index) {
+  if (!current || talk(current) || $("run").disabled) return;
+  if (index === undefined) index = Math.max(0, (lastRun || []).findIndex(r => !r.ok));
+  const q = current;
+  busy(true);
+  try {
+    if (!stepper.isOpen()) $("results").textContent = "Loading Python...";
+    await workerReady;
+    if (q !== current) return;
+    clearRan();
+    $("results").textContent = "Press Run tests to see the results here.";
+    $("results").hidden = true;
+    $("right").classList.add("debugging");
+    editor.refresh();
+    const problem = await stepper.start(q, index);
+    if (!problem || q !== current) return;
+    if (problem.load_error) showLoadError(problem);
+    else $("results").replaceChildren(resultCard(q.tests[index], problem.results[0], index + 1, true));
+  } catch (err) {
+    stepper.close();
+    $("results").textContent = "Could not run: " + err.message;
+    worker.terminate();
+    startWorker();
+  } finally {
+    busy(false);
+  }
 }
 
 function step(n) {
@@ -390,7 +567,8 @@ $("form").onsubmit = async e => {
   if (q.solution.length && q.tests.length) {
     if ($("run").disabled) return say("Wait for the current run to finish, then try again.");
     say("Running the solution...");
-    $("save").disabled = $("run").disabled = true;
+    $("save").disabled = true;
+    busy(true);
     try {
       await workerReady;
       const data = await runTests(text(q.solution), q.tests);
@@ -403,7 +581,8 @@ $("form").onsubmit = async e => {
     } catch (err) {
       return say("Not saved: " + err.message);
     } finally {
-      $("save").disabled = $("run").disabled = false;
+      $("save").disabled = false;
+      busy(false);
     }
   }
   changes[q.id] = q;
@@ -463,6 +642,7 @@ $("picker").onchange = e => open(questions.find(q => q.id === e.target.value));
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 $("run").onclick = run;
+$("debug-button").onclick = () => startDebug();
 $("toggle").onclick = () => showAnswer($("answer").hidden);
 $("reset").onclick = () => { if (confirm("Replace your code with the starter code?")) editor.setValue(text(current.starter)); };
 $("timer").onclick = () => {
